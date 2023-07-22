@@ -6,7 +6,6 @@ import { Post } from "@/types";
 export default async function Home() {
   const posts = await getPosts();
 
-  console.log({ posts });
   return (
     <>
       <div className="flex flex-col gap-4 mt-8 not-prose">
@@ -34,7 +33,7 @@ export default async function Home() {
   );
 }
 
-export async function getPosts() {
+async function getPosts() {
   const posts = await getAllMdx<Post>("posts");
 
   return posts;

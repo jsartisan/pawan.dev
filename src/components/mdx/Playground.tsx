@@ -4,7 +4,7 @@ import compilePlayground from "@/lib/playground";
 import React, { FunctionComponent, useEffect, useState } from "react";
 import styled from "styled-components";
 import Editor from "react-simple-code-editor";
-import { highlight, languages } from "prismjs/components/prism-core";
+import { highlight, languages } from "prismjs";
 import "prismjs/components/prism-clike";
 import "prismjs/components/prism-javascript";
 import "prismjs/themes/prism.css"; //
@@ -23,7 +23,7 @@ export const Playground: FunctionComponent<IPlaygroundProps> = (props: IPlaygrou
         className="flex-grow"
         value={code}
         onValueChange={(value) => setCode(value)}
-        highlight={(code) => highlight(code, languages.js)}
+        highlight={(code) => highlight(code, languages.js, "js")}
         padding={10}
         placeholder={"WRITE YOUR CSS HERE"}
       />
