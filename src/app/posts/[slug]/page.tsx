@@ -40,3 +40,9 @@ export default async function Post(params: any) {
     </div>
   );
 }
+
+export async function generateMetadata({ params }: { params: any }) {
+  const post = await getMdxBySlug<Post>("posts", params.slug);
+
+  return { title: post.title };
+}

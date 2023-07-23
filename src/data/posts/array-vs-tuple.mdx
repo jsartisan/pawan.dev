@@ -7,7 +7,7 @@ status: published
 ---
 
 
-> TLDR: Array's length is `number` where tuple is length is a finite static number.
+> TLDR: Type of Array's length is `number` wheras tuple is length is a finite static number.
  
 So I was solving the typescript challenge [isTuple](https://tsch.js.org/4484/play) and I failed because I didn't know the key distinctions between a tuple and array. So Here I am sharing the learning i had. We will solving the challenge as well once we know the difference
 
@@ -84,8 +84,8 @@ type IsTuple<T> =
 3.  `number extends T['length']` - checks if `T['length']` is `number`, if it s number, it means is an array, otherwise a tuple
 
 ### 📚 Resources
-- https://www.youtube.com/watch?v=HXSUJpSic_A
-- https://www.typescriptlang.org/docs/handbook/2/objects.html#tuple-types
+- [https://www.youtube.com/watch?v=HXSUJpSic_A](https://www.youtube.com/watch?v=HXSUJpSic_A)
+- [https://www.typescriptlang.org/docs/handbook/2/objects.html#tuple-types](https://www.typescriptlang.org/docs/handbook/2/objects.html#tuple-types)
 
 
 

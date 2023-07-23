@@ -20,15 +20,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <body className={`${inter.className} dark:bg-slate-800`}>
           <div className="relative z-10 flex flex-col max-w-3xl min-h-screen mx-auto prose dark:prose-invert">
             <main className="flex-grow">
-              <nav className="flex items-center mx-auto">
+              <nav className="flex items-center mx-auto min-h-[60px]">
                 <div className="flex-grow">
                   <Link href="/">pawan.dev</Link>
                 </div>
-                <ul className="flex gap-6">
+                {/* <ul className="flex gap-6">
                   <li>home</li>
                   <li>about</li>
                   <li>projects</li>
-                </ul>
+                </ul> */}
               </nav>
               {children}
             </main>
