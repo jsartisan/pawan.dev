@@ -1,7 +1,8 @@
 import React from "react";
-import { getAllMdx } from "@/lib/mdx";
 import Link from "next/link";
 import { Post } from "@/types";
+import { getAllMdx } from "@/lib/mdx";
+import PronouncePawan from "@/components/PronouncePawan";
 
 export default async function Home() {
   const posts = await getPosts();
@@ -9,7 +10,10 @@ export default async function Home() {
   return (
     <>
       <div className="flex flex-col gap-4 mt-8 not-prose">
-        <span className="text-sm text-gray-500">puh · vuhn ku · maar</span>
+        <div className="flex items-center gap-2">
+          <span className="text-sm text-gray-500">puh · vuhn ku · maar</span>
+          <PronouncePawan />
+        </div>
         <h1 className="text-5xl font-bold not-prose">पवन कुमार</h1>
         <p className="text-blue-600 text-md">Software Engineer</p>
         <p className="text-base">Just another guy who edit text files for living.</p>
