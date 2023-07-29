@@ -18,7 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <Providers>
         <body className={`${inter.className} dark:bg-slate-800`}>
-          <div className="relative z-10 flex flex-col max-w-3xl min-h-screen mx-auto prose dark:prose-invert">
+          <div className="relative z-10 flex flex-col w-[calc(min(60ch,80%))]  min-h-screen mx-auto prose dark:prose-invert">
             <main className="flex-grow">
               <nav className="flex items-center mx-auto min-h-[60px]">
                 <div className="flex-grow">
