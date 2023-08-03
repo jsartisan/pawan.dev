@@ -34,3 +34,15 @@ body {
     filter: hue-rotate(360deg);
   }
 }
+
+code::after, code::before {
+  content: "" !important;
+}
+
+code {
+  background-color: rgba(29,28,29,.04);
+  border: 1px solid rgba(29,28,29,0.13);
+  border-radius: 3px;
+  color: rgba(224,30,90,1) !important;
+  padding: 2px 3px 1px !important
+}
