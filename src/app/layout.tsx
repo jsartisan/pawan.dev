@@ -22,7 +22,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="relative z-10 flex flex-col max-w-full prose dark:prose-invert">
             <nav className="flex items-center mx-auto w-[calc(min(80ch,80%))] min-h-[60px]">
               <div className="flex-grow">
-                <Link href="/">pawan.dev</Link>
+                <Link href="/" className="font-bold">
+                  pawan.dev
+                </Link>
               </div>
               {/* <ul className="flex gap-6">
                   <li>home</li>
@@ -31,13 +33,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </ul> */}
             </nav>
             {children}
-          </div>
-          {/* noise */}
-          <div className="absolute inset-0 z-0 bg-repeat pointer-events-none opacity-[0.05]">
-            <div
-              className="absolute inset-0 w-full h-full bg-repeat opacity-[0.3]"
-              style={{ background: "url(/home-bg-noise.png)" }}
-            ></div>
           </div>
           {/* gradient */}
           {/* <img

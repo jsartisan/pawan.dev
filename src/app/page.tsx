@@ -9,17 +9,23 @@ export default async function Home() {
 
   return (
     <>
-      <div className="flex flex-col gap-4 mt-8 not-prose mx-auto w-[calc(min(80ch,80%))]">
-        <div className="flex items-center gap-2">
-          <span className="text-sm text-gray-500">puh · vuhn ku · maar</span>
-          <PronouncePawan />
+      <div className="flex gap-4 mt-8 not-prose mx-auto w-[calc(min(80ch,80%))]">
+        <div className="flex flex-col flex-grow gap-4 mt-8 not-prose">
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-gray-500">puh · vuhn ku · maar</span>
+            <PronouncePawan />
+          </div>
+          <h1 className="text-5xl font-bold not-prose">पवन कुमार</h1>
+          <p className="text-blue-600 text-md">Software Engineer</p>
+          <p className="text-base">Just another guy who edit text files for living.</p>
         </div>
-        <h1 className="text-5xl font-bold not-prose">पवन कुमार</h1>
-        <p className="text-blue-600 text-md">Software Engineer</p>
-        <p className="text-base">Just another guy who edit text files for living.</p>
+        <div className="relative">
+          <img src="/mandala.svg" className="mandala animate-spin-slow" alt="" />
+          <img src="/avatar.png" alt="" width="300px" className="relative z-10" />
+        </div>
       </div>
 
-      <section className="mt-10 not-prose mx-auto w-[calc(min(80ch,80%))]">
+      <section className="-mt-20 not-prose mx-auto w-[calc(min(80ch,80%))]">
         <h2 className="text-2xl font-bold">Recent Posts</h2>
         <ul className="flex flex-col gap-4 py-4">
           {posts.map((post) => (

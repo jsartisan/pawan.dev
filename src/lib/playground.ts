@@ -17,7 +17,7 @@ function compilePlayground(props: CompilerProps) {
    * render(<App />) => ReactDOM.render(<App />, document.getElementById('app'))
    */
   const mutateRenderFunction = (js = "") => {
-    if (isReact) return js;
+    if (!isReact) return js;
 
     const renderFunction = js.match(/render\((.*)\)/);
 
@@ -53,6 +53,8 @@ function compilePlayground(props: CompilerProps) {
   `;
 
   function constructJavaScript() {
+    if (!js) return "";
+
     return `
       <script type="module"> 
         const code = Babel.transform(decodeURI(\`${encodeURI(isReact ? mutatedJS : js)}\`), {
@@ -73,7 +75,12 @@ function compilePlayground(props: CompilerProps) {
         <meta charset="UTF-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
         <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
-        <title>Document</title>        
+        <title>Document</title>
+        <style>
+          body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+          }      
+        </style>
         <style>${css}</style>
       </head>
       <body>

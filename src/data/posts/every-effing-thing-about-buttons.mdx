@@ -9,11 +9,35 @@ status: published
 There might be a thousands of articles/videos on the internet on how create a button with html and css, but in every other articles, they are missing some important points. So, I thought of writing an article on how to create a button with html and css with all the important points. Let's start.
 
 ## The default Button
-There is a `button` markup avalable in html that renders a button and this buttons comes with default styles. Depending on the Browser you are using, you will see different styles.
-Not only that, the default button also comes with default styling/behaviour of few states like `hover`, `focus`, `active` and `disabled`.
+In HTML, we can use the `<button>` tag to render out a the default button. The default buttons comes up with some styling that depends on the browser you are using.
+Not only that, the default button also comes with extra behaviour/styles for few states like `hover`, `focus`, `active` and `disabled`.
+Few behaviour of default button to notice:
+1. Button styles changes when we hover or click on it.
+2. When button is passed a `disabled`, you won't be able to click it.
 
-<HTMLCSSPlayground
-  htmlOnly 
+<HTMLCSSPlayground 
   html={`<button>Default Button</button>
 <button disabled>Disabled Button</button>`} 
 />
+
+We can reset the default styles with a bit of CSS:
+
+<HTMLCSSPlayground
+  css={`button {
+    border-radius: 6px;
+    font-weight: 500;
+    border-width: 1px;
+    padding: 8px 16px;
+    border-color: rgba(31, 35, 40, 0.15);
+    box-shadow: rgba(31, 35, 40, 0.04) 0px 1px 0px, 
+      rgba(255, 255, 255, 0.25) 0px 1px 0px inset;
+}`}
+  html={`<button>Default Button</button>
+<button disabled>Disabled Button</button>`} 
+/>
+
+That's better. But we need different styles for our button like filled, outlined or transparent. Also we need our buttons in semantic colors like success, danger, warning etc. Let's first tackle the buttons styles.
+
+## Styles
+There are two main naming conventions that people use to define styles for the buttons. One is using names like primary, secondary and tertiary. and the Other is using name like filled, outlined and subtle. 
+I prefer the latter. Reason being is you can't tell if primary will be filled or outline. But with second appraoch, we exactly know what will be style of our button.

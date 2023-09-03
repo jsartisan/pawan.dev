@@ -14,6 +14,7 @@ module.exports = {
       },
       animation: {
         "gradient-1": "gradient-1 20s linear infinite",
+        "spin-slow": "spin 150s linear infinite",
       },
     },
   },

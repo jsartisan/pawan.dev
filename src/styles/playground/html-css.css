@@ -6,26 +6,35 @@
 }
 
 .playground {
-  &.html-only {
-    display: flex;
+  display: flex;
 
-    .playground-html, iframe {
-      flex: 1;
-    }
+  .playground-editor, .playground-iframe {
+    flex: 1;
+  }
+}
+
+.playground-editor-tab {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+.playground-editor-tab li {
+  margin: 0;
+  color: var(--color-fg-neutral-subtle);
+  padding-inline: 0.8rem;
+  padding-top: 0.5rem;
+  font-size: 0.8rem;
+
+  &.active {
+    color: white;
   }
 }
 
 .playground-html {
   border-radius: var(--radius);
   flex: 1;
-
-  & h4 {
-    margin: 0;
-    color: var(--color-fg-neutral-subtle);
-    padding-inline: 0.8rem;
-    padding-top: 0.5rem;
-    font-size: 0.8rem;
-  }
 }
 
 .playground-iframe {

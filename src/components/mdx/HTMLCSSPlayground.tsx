@@ -13,50 +13,66 @@ import clsx from "clsx";
 export interface IPlaygroundProps {
   html: string;
   css: string;
-  htmlOnly?: boolean;
   iframeHeight?: string;
+  defaultActiveTab?: "html" | "css" | "js";
 }
 
 export const HTMLCSSPlayground: FunctionComponent<IPlaygroundProps> = (props: IPlaygroundProps) => {
-  const { html: initialHTML, css: initialCSS, htmlOnly, iframeHeight } = props;
+  const { html: initialHTML, css: initialCSS = "", iframeHeight, defaultActiveTab = "html" } = props;
   const [html, setHTML] = useState(initialHTML);
   const [css, setCSS] = useState(initialCSS);
+  const [activeTab, setActiveTab] = useState<IPlaygroundProps["defaultActiveTab"]>(defaultActiveTab);
+
+  const htmlEditor = (() => {
+    if (activeTab == "html") {
+      return (
+        <Editor
+          className="playground-html-editor"
+          value={html}
+          onValueChange={(value) => setHTML(value)}
+          highlight={(code) => highlight(code, languages.html, "html")}
+          padding={10}
+          placeholder={"WRITE YOUR CSS HERE"}
+        />
+      );
+    }
+
+    return null;
+  })();
 
   const cssEditor = (() => {
-    if (htmlOnly) return null;
+    if (activeTab === "css") {
+      return (
+        <Editor
+          className="playground-css-editor"
+          value={css}
+          onValueChange={(value) => setCSS(value)}
+          highlight={(code) => highlight(code, languages.css, "css")}
+          padding={10}
+          placeholder={"WRITE YOUR CSS HERE"}
+        />
+      );
+    }
 
-    <Editor
-      className="flex-grow min-h-[400px] bg-[var(--tw-prose-pre-bg)]"
-      value={html}
-      onValueChange={(value) => setHTML(value)}
-      highlight={(code) => highlight(code, languages.html, "html")}
-      padding={10}
-      placeholder={"WRITE YOUR CSS HERE"}
-    />;
-
-    return;
+    return null;
   })();
 
   return (
     <div className="playground-wrapper">
-      <div
-        className={clsx({
-          playground: true,
-          "html-only": htmlOnly,
-        })}
-      >
-        <div className="playground-html">
-          <h4>HTML</h4>
-          <Editor
-            className="playground-html-editor"
-            value={html}
-            onValueChange={(value) => setHTML(value)}
-            highlight={(code) => highlight(code, languages.html, "html")}
-            padding={10}
-            placeholder={"WRITE YOUR CSS HERE"}
-          />
+      <div className="playground">
+        <div className="playground-editor">
+          <ul className="playground-editor-tab">
+            <li onClick={() => setActiveTab("html")} className={clsx(activeTab === "html" && "active")}>
+              HTML
+            </li>
+            <li onClick={() => setActiveTab("css")} className={clsx(activeTab === "css" && "active")}>
+              CSS
+            </li>
+          </ul>
+          {htmlEditor}
+          {cssEditor}
         </div>
-        {cssEditor}
+
         <iframe
           className="flex-grow playground-iframe"
           id="playground"
