@@ -32,12 +32,32 @@ We can reset the default styles with a bit of CSS:
     box-shadow: rgba(31, 35, 40, 0.04) 0px 1px 0px, 
       rgba(255, 255, 255, 0.25) 0px 1px 0px inset;
 }`}
-  html={`<button>Default Button</button>
-<button disabled>Disabled Button</button>`} 
+  html={`<button>Default Button</button>`} 
 />
 
 That's better. But we need different styles for our button like filled, outlined or transparent. Also we need our buttons in semantic colors like success, danger, warning etc. Let's first tackle the buttons styles.
 
-## Styles
-There are two main naming conventions that people use to define styles for the buttons. One is using names like primary, secondary and tertiary. and the Other is using name like filled, outlined and subtle. 
-I prefer the latter. Reason being is you can't tell if primary will be filled or outline. But with second appraoch, we exactly know what will be style of our button.
+## Variants/Styles
+There are two main naming conventions that people use to define different kind of variants for the buttons. One is using names like primary, secondary and tertiary. and the other is using name like filled, outlined and subtle. 
+I prefer the latter. Reason being is you can't tell from just the name if primary button will be filled or outlined. But with second appraoch, we exactly know what will be style of our button.
+
+<HTMLCSSPlayground
+  defaultActiveTab="css"
+  css={`button {
+    border-radius: 6px;
+    font-weight: 500;
+    border-width: 1px;
+    padding: 8px 16px;
+    border-color: rgba(31, 35, 40, 0.15);
+    box-shadow: rgba(31, 35, 40, 0.04) 0px 1px 0px, 
+      rgba(255, 255, 255, 0.25) 0px 1px 0px inset;
+
+    &[data-variant="filled"] {
+      background-color: #622ea5;
+      color: #fff;
+      box-shadow: rgba(31, 35, 40, 1) 0px 1px 0px;
+    }
+}`}
+  html={`<button data-variant="filled">Filled</button>
+<button data-variant="outlined">Outlined</button>`} 
+/>
