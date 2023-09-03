@@ -9,7 +9,7 @@ export default async function Home() {
 
   return (
     <>
-      <div className="flex flex-col gap-4 mt-8 not-prose">
+      <div className="flex flex-col gap-4 mt-8 not-prose mx-auto w-[calc(min(80ch,80%))]">
         <div className="flex items-center gap-2">
           <span className="text-sm text-gray-500">puh · vuhn ku · maar</span>
           <PronouncePawan />
@@ -19,7 +19,7 @@ export default async function Home() {
         <p className="text-base">Just another guy who edit text files for living.</p>
       </div>
 
-      <section className="mt-10 not-prose">
+      <section className="mt-10 not-prose mx-auto w-[calc(min(80ch,80%))]">
         <h2 className="text-2xl font-bold">Recent Posts</h2>
         <ul className="flex flex-col gap-4 py-4">
           {posts.map((post) => (

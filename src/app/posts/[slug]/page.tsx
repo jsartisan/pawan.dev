@@ -2,6 +2,7 @@ import React from "react";
 import { Post } from "@/types";
 import { CodePen } from "@/components/mdx/Codepen";
 import { Playground } from "@/components/mdx/Playground";
+import { HTMLCSSPlayground } from "@/components/mdx/HTMLCSSPlayground";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypePrettyCode from "rehype-pretty-code";
 import { getAllMdx, getMdxBySlug } from "@/lib/mdx";
@@ -24,6 +25,7 @@ export default async function Post(params: any) {
     components: {
       CodePen,
       Playground,
+      HTMLCSSPlayground,
     },
     options: {
       mdxOptions: {
@@ -35,8 +37,10 @@ export default async function Post(params: any) {
 
   return (
     <div>
-      <h1 className="mt-8">{post.title}</h1>
-      <main>{content}</main>
+      <div className="mx-auto w-[calc(min(80ch,80%))]">
+        <h1 className="mt-8 text-6xl text-[color:var(--color-text)] mb-0">{post.title}</h1>
+      </div>
+      <main className="post-wrapper">{content}</main>
     </div>
   );
 }

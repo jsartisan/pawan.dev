@@ -1,0 +1,21 @@
+---
+title: "My favorite way of styling React components"
+description: "My favorite way of styling React components"
+publishedAt: "2023-07-12"
+tags: ['css', 'react', 'styled-components']
+status: draft 
+---
+
+Let's create a simple button component and style it with data attribute.
+
+<Playground code={`const Button = styled.button\`
+  background-color: \${props => props['data-color']};
+  padding-inline: 1rem;
+\`;
+
+render(<Button data-color="red">Click me</Button>)`}>
+</Playground>
+
+```js
+const name = "Pawan";
+```

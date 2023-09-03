@@ -3,32 +3,17 @@ title: "Every Effing thing about Buttons"
 description: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum, ex!"
 date: "2022-01-15"
 tags: ['css', 'design-systems']
-status: draft
+status: published
 ---
 
-There might be a thousands of articles on the internet about buttons, but trust me, this one will only the one you will need to create the perfect button.I won't bore you with all the jargons about what is a button and all. 
+There might be a thousands of articles/videos on the internet on how create a button with html and css, but in every other articles, they are missing some important points. So, I thought of writing an article on how to create a button with html and css with all the important points. Let's start.
 
-Let's design our API first.
+## The default Button
+There is a `button` markup avalable in html that renders a button and this buttons comes with default styles. Depending on the Browser you are using, you will see different styles.
+Not only that, the default button also comes with default styling/behaviour of few states like `hover`, `focus`, `active` and `disabled`.
 
-```js
-type ButtonProps = {
-  variant?: "filled" | "outlined" | "ghost" | "link"; 
-  size?: "sm" | "md" | "lg";
-  color?: "accent" | "secondary" | "danger" | "success" | "warning";
-  isDisabled?: boolean;
-  isLoading?: boolean;
-  children: React.ReactNode;
-  icon?: React.ReactNode;
-  onClick?: () => void;
-  iconPosition?: "start" | "end";
-}
-```
-
-<Playground code={`const Heading = styled.h1\`
-    background: red;
-    font-size: 400px;
-  \`
-
-  render(<Heading>hello</Heading>);
-`}>
-</Playground>
+<HTMLCSSPlayground
+  htmlOnly 
+  html={`<button>Default Button</button>
+<button disabled>Disabled Button</button>`} 
+/>

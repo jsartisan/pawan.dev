@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*------------------------------------------------------------------
+| TOKENS
+|------------------------------------------------------------------*/
+
+:root {
+  --radius: 0.25rem;
+
+  --color-bg: #fff;
+  --color-fg: #000;
+  --color-fg-neutral-subtle: #6b7280;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+  
+  }
+}
+
+/*------------------------------------------------------------------
+| POST PAGE
+|------------------------------------------------------------------*/
+
+code::after, code::before {
+  content: "" !important;
+}
+
+code {
+  background-color: rgba(29,28,29,.04);
+  border: 1px solid rgba(29,28,29,0.13);
+  border-radius: 3px;
+  color: rgba(224,30,90,1) !important;
+  padding: 2px 3px 1px !important
+}
+
+.npm__react-simple-code-editor__textarea {
+  caret-color: white;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.post-wrapper {
+  display: grid;
+  grid-template-columns:
+    1fr
+    min(80ch, 100%)
+    1fr;
+}
+.post-wrapper > * {
+  grid-column: 2;
+}
+
+.full-bleed {
+  width: 80%;
+  grid-column: 1 / 4;
+  margin-inline: auto;
+}

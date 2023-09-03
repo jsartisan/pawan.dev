@@ -1,9 +1,10 @@
 import React from "react";
-import "./globals.css";
-import { Inter } from "next/font/google";
 import Link from "next/link";
+import { Inter } from "next/font/google";
+
+import "@/styles/tokens.css";
+import "@/styles/globals.css";
 import { Providers } from "./providers";
-import { ThemeSelector } from "@/components/ThemeSelector";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -17,21 +18,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // <MDXProvider components={components}>
     <html lang="en" suppressHydrationWarning>
       <Providers>
-        <body className={`${inter.className} dark:bg-slate-800`}>
-          <div className="relative z-10 flex flex-col w-[calc(min(80ch,80%))]  min-h-screen mx-auto prose dark:prose-invert">
-            <main className="flex-grow">
-              <nav className="flex items-center mx-auto min-h-[60px]">
-                <div className="flex-grow">
-                  <Link href="/">pawan.dev</Link>
-                </div>
-                {/* <ul className="flex gap-6">
+        <body className={`${inter.className} bg-[color:var(--color-bg)]`}>
+          <div className="relative z-10 flex flex-col max-w-full prose dark:prose-invert">
+            <nav className="flex items-center mx-auto w-[calc(min(80ch,80%))] min-h-[60px]">
+              <div className="flex-grow">
+                <Link href="/">pawan.dev</Link>
+              </div>
+              {/* <ul className="flex gap-6">
                   <li>home</li>
                   <li>about</li>
                   <li>projects</li>
                 </ul> */}
-              </nav>
-              {children}
-            </main>
+            </nav>
+            {children}
           </div>
           {/* noise */}
           <div className="absolute inset-0 z-0 bg-repeat pointer-events-none opacity-[0.05]">

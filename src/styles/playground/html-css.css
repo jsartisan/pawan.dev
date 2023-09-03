@@ -1,0 +1,34 @@
+.playground-wrapper {
+  background: var(--tw-prose-pre-bg);
+  border-radius: var(--radius);
+  padding: 0.5rem;
+  padding-left: 0;
+}
+
+.playground {
+  &.html-only {
+    display: flex;
+
+    .playground-html, iframe {
+      flex: 1;
+    }
+  }
+}
+
+.playground-html {
+  border-radius: var(--radius);
+  flex: 1;
+
+  & h4 {
+    margin: 0;
+    color: var(--color-fg-neutral-subtle);
+    padding-inline: 0.8rem;
+    padding-top: 0.5rem;
+    font-size: 0.8rem;
+  }
+}
+
+.playground-iframe {
+  background-color: white;
+  border-radius: var(--radius);
+}

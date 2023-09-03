@@ -1,20 +1,24 @@
 type CompilerProps = {
   id: string;
   css?: string;
-  js: string;
+  js?: string;
+  html?: string;
+  isReact?: boolean;
 };
 
 const presets = ["react"];
 
 function compilePlayground(props: CompilerProps) {
-  const { js, css = "", id } = props;
+  const { html, js = "", css = "", id, isReact = false } = props;
 
   /**
    * transform render function if it exists
    *
    * render(<App />) => ReactDOM.render(<App />, document.getElementById('app'))
    */
-  const mutateRenderFunction = (js: string) => {
+  const mutateRenderFunction = (js = "") => {
+    if (isReact) return js;
+
     const renderFunction = js.match(/render\((.*)\)/);
 
     if (renderFunction) {
@@ -32,18 +36,26 @@ function compilePlayground(props: CompilerProps) {
   };
 
   // add react, reat-dom, styled component
-  const mutatedJS = `
-    import React from 'https://cdn.skypack.dev/react';
-    import ReactDOM from 'https://cdn.skypack.dev/react-dom';
-    import styled from 'https://cdn.skypack.dev/styled-components';
+  const mutatedJS = (() => {
+    if (!isReact) return js;
 
-    ${mutateRenderFunction(js)}
+    return `
+      import React from 'https://cdn.skypack.dev/react';
+      import ReactDOM from 'https://cdn.skypack.dev/react-dom';
+      import styled from 'https://cdn.skypack.dev/styled-components';
+
+      ${mutateRenderFunction(js)}
+  `;
+  })();
+
+  const mutatedHTML = `
+    ${isReact ? `<div id="app"></div>` : html}
   `;
 
   function constructJavaScript() {
     return `
       <script type="module"> 
-        const code = Babel.transform(decodeURI(\`${encodeURI(mutatedJS)}\`), {
+        const code = Babel.transform(decodeURI(\`${encodeURI(isReact ? mutatedJS : js)}\`), {
           presets: ${JSON.stringify(presets)}
         }).code;
         const script = document.createElement("script");
@@ -61,12 +73,11 @@ function compilePlayground(props: CompilerProps) {
         <meta charset="UTF-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
         <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
-        <title>Document</title>
-        <link rel="stylesheet" href="https://unpkg.com/tailwindcss@2.2.4/dist/tailwind.min.css?v=0" />
+        <title>Document</title>        
         <style>${css}</style>
       </head>
       <body>
-        <div id="app"></div>
+        ${mutatedHTML} 
         <span></span>
         <script>
           var _privateLog = console.log;
