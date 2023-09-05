@@ -12,19 +12,12 @@ import * as semanticButton from "./snippets/semantic-button"
 import * as focusStateButton from "./snippets/focus-state-button"
 import * as defaultStyledButton from "./snippets/default-styled-button"
 
-There might be a thousands of articles/videos on the internet on how create a button with html and css, but in every other articles, they are missing some important points. So, I thought of writing an article on how to create a button with html and css with all the important points. Let's start.
+Button is the most basic UI component but there are many scenarios that one has to consider while developing it in html. With this article, I will try to cover all the scenarios that you have consider while developing buttons.
 
 ## The default Button
-In HTML, we can use the `<button>` tag to render out a the default button. The default buttons comes up with some styling that depends on the browser you are using.
-Not only that, the default button also comes with extra behaviour/styles for few states like `hover`, `focus`, `active` and `disabled`.
-Few behaviour of default button to notice:
-1. Button styles changes when we hover or click on it.
-2. When button is passed a `disabled`, you won't be able to click it.
+In HTML, we can use the `<button>` tag to render out a the default button. The default buttons comes up with some styling ( for hover, active, focus and disabled state ) that depends on the browser you are using.
 
-<HTMLCSSPlayground
-  resultOnly
-  {...defaultButton} 
-/>
+<HTMLCSSPlayground resultOnly {...defaultButton} />
 
 We can reset the default styles with a bit of CSS:
 
@@ -39,32 +32,31 @@ button {
 }
 ```
 
-<HTMLCSSPlayground
-  resultOnly
-  {...defaultStyledButton}
-/>
+<HTMLCSSPlayground resultOnly {...defaultStyledButton} />
 
-That's better. But we need different styles for our button like filled, outlined or transparent. Also we need our buttons in semantic colors like success, danger, warning etc. Let's first tackle the buttons styles.
+That's better.
 
-## Variants/Styles
-There are two main naming conventions that people use to define different kind of variants for the buttons. One is using names like primary, secondary and tertiary. and the other is using name like filled, outlined and subtle. 
-Personally, I prefer the latter. Reason being is you can't tell from just the name if primary button will be filled or outlined. But with second appraoch, we exactly know what will be style of our button. Also, it's easier to add new variants in the future
+## Variants
+Now that we have our default button, let's add some variants to it. Variants are different styles of the same component. For example, a button can have filled variant, outlined variant, subtle variant etc.
+Most products needs 2-3 types of variants. Let's call them primary, secondary and tertiary. 
+
+Primary variant is the most important variant of the button. It's the variant that is used for the most important actions. Secondary variant is used for the secondary actions and tertiary variant is used for the least important actions.
 
 So Let's add our button's variant styles.
 
 ```css
-&[data-variant="filled"] {
+&[data-variant="primary"] {
   background-color: #622ea5;
   color: #fff;
 }
 
-&[data-variant="outlined"] {
+&[data-variant="secondary"] {
   background-color: transparent;
   color: #622ea5;
-  border-color: #622ea5;
+  border-color: #e1e1e1;
 }
 
-&[data-variant="subtle"] {
+&[data-variant="tertiary"] {
   background-color: transparent;
   color: #622ea5;
   border-color: transparent;
@@ -72,6 +64,29 @@ So Let's add our button's variant styles.
 ```
 
 <HTMLCSSPlayground resultOnly {...variantButtons} />
+
+## Semantic Buttons
+What about destructive actions? Or success like actions? We can add semantic colors to our button to convey meaning. Semantic colors are colors that are used to convey meaning. For example, red color is used to convey danger, green color is used to convey success etc.
+
+```css
+&[data-semantic="success"] {
+  background-color: #e6f6f1;
+  color: #0f5132;
+  border-color: #b7f1d1;
+}
+
+&[data-semantic="danger"] {
+  background-color: #fef2f2;
+  color: #7f1d1d;
+  border-color: #fca5a5;
+}
+
+&[data-semantic="warning"] {
+  background-color: #fffbeb;
+  color: #664d03;
+  border-color: #f3d9a8;
+}
+```
 
 ## Focus State
 
@@ -86,7 +101,7 @@ Every variants with semantic colors for each of them looks nice now but we are s
 
 <HTMLCSSPlayground resultOnly isSass {...focusStateButton} />
 
-You might be thinking why focus-visible instead of focus
+You might be thinking why focus-visible instead of focus.
 
 ## Hover and Active State
 Let's add styles for hover state and active state of our button so that it looks more interactive.

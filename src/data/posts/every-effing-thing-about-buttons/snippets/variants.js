@@ -7,27 +7,27 @@ export const css = `button {
   padding: 8px 16px;
   border-width: 2px;
   border-style: solid;
-  border-color: rgba(31, 35, 40, 0.15);
-
-&[data-variant="filled"] {
-  background-color: #622ea5;
-  color: #fff;
-}
-
-&[data-variant="outlined"] {
-  background-color: transparent;
-  color: #622ea5;
-  border-color: #622ea5;
-}
-
-&[data-variant="subtle"] {
-  background-color: transparent;
-  color: #622ea5;
   border-color: transparent;
-}
+  
+  &, &[data-variant="primary"] {
+    background-color: #1d83f7;
+    color: #fff;
+  }
+  
+  &[data-variant="secondary"] {
+    background-color: transparent;
+    color: #1d83f7;
+    border-color: #e1e1e1;
+  }
+  
+  &[data-variant="tertiary"] {
+    background-color: transparent;
+    color: #1d83f7;
+    border-color: transparent;
+  }
 }`;
 
-export const html = `<button data-variant="filled">Filled</button>
-<button data-variant="outlined">Outlined</button>
-<button data-variant="subtle">Subtle</button>
+export const html = `<button data-variant="primary">Filled</button>
+<button data-variant="secondary">Outlined</button>
+<button data-variant="tertiary">Subtle</button>
 `;

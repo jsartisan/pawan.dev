@@ -96,8 +96,7 @@ function compilePlayground(props: CompilerProps) {
         ${compileSas}
       </head>
       <body>
-        ${isReact ? `<div id="app"></div>` : html}
-        <span></span>
+        ${isReact ? `<div id="app"></div>` : html} 
         <script>
           var _privateLog = console.log;
           console.log = function(...rest) {
