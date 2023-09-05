@@ -4,53 +4,55 @@ type CompilerProps = {
   js?: string;
   html?: string;
   isReact?: boolean;
+  isSass?: boolean;
+  extraStyles?: string;
 };
 
 const presets = ["react"];
 
 function compilePlayground(props: CompilerProps) {
-  const { html, js = "", css = "", id, isReact = false } = props;
+  const { html, js = "", css = "", id, isReact = false, isSass } = props;
 
-  /**
-   * transform render function if it exists
-   *
-   * render(<App />) => ReactDOM.render(<App />, document.getElementById('app'))
-   */
-  const mutateRenderFunction = (js = "") => {
+  // add react, reat-dom, styled component
+  const mutatedJS = (() => {
     if (!isReact) return js;
+
+    let mutatedJS = js;
 
     const renderFunction = js.match(/render\((.*)\)/);
 
     if (renderFunction) {
       const mutatedRenderFunction = renderFunction[0].replace("render", "ReactDOM.render");
 
-      js = js.replace(renderFunction[0], mutatedRenderFunction);
+      mutatedJS = mutatedJS.replace(renderFunction[0], mutatedRenderFunction);
 
       // add root element if it doesn't exist
       if (!js.match(/document.getElementById\('app'\)/)) {
-        js = js.replace(renderFunction[1], `${renderFunction[1]}, document.getElementById('app')`);
+        mutatedJS = mutatedJS.replace(renderFunction[1], `${renderFunction[1]}, document.getElementById('app')`);
       }
     }
-
-    return js;
-  };
-
-  // add react, reat-dom, styled component
-  const mutatedJS = (() => {
-    if (!isReact) return js;
 
     return `
       import React from 'https://cdn.skypack.dev/react';
       import ReactDOM from 'https://cdn.skypack.dev/react-dom';
       import styled from 'https://cdn.skypack.dev/styled-components';
 
-      ${mutateRenderFunction(js)}
+      ${mutatedJS}
   `;
   })();
 
-  const mutatedHTML = `
-    ${isReact ? `<div id="app"></div>` : html}
+  const compileSas = (() => {
+    if (!isSass) return "";
+
+    return `<script type="module">
+      import * as sass from 'https://jspm.dev/sass';
+  
+      const result = sass.compileString(\`${css}\`);
+      const style = document.getElementById('style');
+      style.innerHTML = result.css;
+    </script>
   `;
+  })();
 
   function constructJavaScript() {
     if (!js) return "";
@@ -79,12 +81,22 @@ function compilePlayground(props: CompilerProps) {
         <style>
           body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-          }      
+          }
+          
+          html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+          }
         </style>
-        <style>${css}</style>
+        ${!isSass ? `<style>${css}</style>` : ""}
+        <style id="style"></style>
+        ${props.extraStyles ? `<style>${props.extraStyles}</style>` : ""}
+        ${compileSas}
       </head>
       <body>
-        ${mutatedHTML} 
+        ${isReact ? `<div id="app"></div>` : html}
         <span></span>
         <script>
           var _privateLog = console.log;

@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import glob from "fast-glob";
 import matter from "gray-matter";
+import { bundleMDX } from "mdx-bundler";
 import rehypePrettyCode from "rehype-pretty-code";
 
 export type MDXFrontMatter = {
@@ -27,7 +28,7 @@ export const getAllMdx = <T>(fromPath: string) => {
 
       return {
         ...data,
-        slug: filePath.replace(`${DATA_PATH}/`, "").replace(".mdx", ""),
+        slug: filePath.replace(`${DATA_PATH}/`, "").replace("/index.mdx", ""),
       };
     })
     .filter((post: any) => post.status === "published")
@@ -35,12 +36,32 @@ export const getAllMdx = <T>(fromPath: string) => {
 };
 
 export const getMdxBySlug = async <T>(basePath: string, slug: string) => {
-  const source = fs.readFileSync(path.join(DATA_PATH, basePath, `${slug}.mdx`), "utf8");
-  const { data, content } = matter(source);
+  const source = fs.readFileSync(path.join(DATA_PATH, basePath, `${slug}/index.mdx`), "utf8");
+  const { code, frontmatter } = await bundleMDX({
+    source: source,
+    cwd: path.join(DATA_PATH, basePath, slug),
+    mdxOptions(options, frontmatter) {
+      // this is the recommended way to add custom remark/rehype plugins:
+      // The syntax might look weird, but it protects you in case we add/remove
+      // plugins in the future.
+      options.remarkPlugins = [...(options.remarkPlugins ?? [])];
+      options.rehypePlugins = [
+        ...(options.rehypePlugins ?? []),
+        [
+          rehypePrettyCode,
+          {
+            theme: "github-light",
+          },
+        ],
+      ];
+
+      return options;
+    },
+  });
 
   return {
-    ...data,
-    content,
+    ...frontmatter,
+    code,
   } as T;
 };
 

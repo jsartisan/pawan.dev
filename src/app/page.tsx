@@ -9,8 +9,8 @@ export default async function Home() {
 
   return (
     <>
-      <div className="flex gap-4 mt-8 not-prose mx-auto w-[calc(min(80ch,80%))]">
-        <div className="flex flex-col flex-grow gap-4 mt-8 not-prose">
+      <div className="relative flex gap-4 mt-8 not-prose">
+        <div className="flex flex-col flex-grow gap-2 mt-8 not-prose">
           <div className="flex items-center gap-2">
             <span className="text-sm text-gray-500">puh · vuhn ku · maar</span>
             <PronouncePawan />
@@ -19,13 +19,17 @@ export default async function Home() {
           <p className="text-blue-600 text-md">Software Engineer</p>
           <p className="text-base">Just another guy who edit text files for living.</p>
         </div>
-        <div className="relative">
-          <img src="/mandala.svg" className="mandala animate-spin-slow" alt="" />
-          <img src="/avatar.png" alt="" width="300px" className="relative z-10" />
+        <div className="absolute right-0">
+          <div className="relative">
+            <div className="mandala-container">
+              <img src="/mandala.svg" className="mandala animate-spin-slow" alt="" />
+            </div>
+            <img src="/avatar.png" alt="" width="300px" className="relative z-10" />
+          </div>
         </div>
       </div>
 
-      <section className="-mt-20 not-prose mx-auto w-[calc(min(80ch,80%))]">
+      <section className="mt-20 not-prose">
         <h2 className="text-2xl font-bold">Recent Posts</h2>
         <ul className="flex flex-col gap-4 py-4">
           {posts.map((post) => (

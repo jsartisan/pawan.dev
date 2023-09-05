@@ -1,0 +1,119 @@
+---
+title: "Every Effing thing about Buttons"
+description: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum, ex!"
+date: "2022-01-15"
+tags: ['css', 'design-systems']
+status: published
+---
+
+import * as variantButtons from "./snippets/variants"
+import * as defaultButton from "./snippets/default-button"
+import * as semanticButton from "./snippets/semantic-button"
+import * as focusStateButton from "./snippets/focus-state-button"
+import * as defaultStyledButton from "./snippets/default-styled-button"
+
+There might be a thousands of articles/videos on the internet on how create a button with html and css, but in every other articles, they are missing some important points. So, I thought of writing an article on how to create a button with html and css with all the important points. Let's start.
+
+## The default Button
+In HTML, we can use the `<button>` tag to render out a the default button. The default buttons comes up with some styling that depends on the browser you are using.
+Not only that, the default button also comes with extra behaviour/styles for few states like `hover`, `focus`, `active` and `disabled`.
+Few behaviour of default button to notice:
+1. Button styles changes when we hover or click on it.
+2. When button is passed a `disabled`, you won't be able to click it.
+
+<HTMLCSSPlayground
+  resultOnly
+  {...defaultButton} 
+/>
+
+We can reset the default styles with a bit of CSS:
+
+```css showLineNumbers
+button {
+  border-radius: 6px;
+  font-weight: 500;
+  border-width: 1px;
+  padding: 8px 16px;
+  border-style: solid;
+  border-color: transparent;
+}
+```
+
+<HTMLCSSPlayground
+  resultOnly
+  {...defaultStyledButton}
+/>
+
+That's better. But we need different styles for our button like filled, outlined or transparent. Also we need our buttons in semantic colors like success, danger, warning etc. Let's first tackle the buttons styles.
+
+## Variants/Styles
+There are two main naming conventions that people use to define different kind of variants for the buttons. One is using names like primary, secondary and tertiary. and the other is using name like filled, outlined and subtle. 
+Personally, I prefer the latter. Reason being is you can't tell from just the name if primary button will be filled or outlined. But with second appraoch, we exactly know what will be style of our button. Also, it's easier to add new variants in the future
+
+So Let's add our button's variant styles.
+
+```css
+&[data-variant="filled"] {
+  background-color: #622ea5;
+  color: #fff;
+}
+
+&[data-variant="outlined"] {
+  background-color: transparent;
+  color: #622ea5;
+  border-color: #622ea5;
+}
+
+&[data-variant="subtle"] {
+  background-color: transparent;
+  color: #622ea5;
+  border-color: transparent;
+}
+```
+
+<HTMLCSSPlayground resultOnly {...variantButtons} />
+
+## Focus State
+
+Every variants with semantic colors for each of them looks nice now but we are still using the default focus style and it does not look good. Let's add our own focus state.
+
+```css
+&:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(98, 46, 165, 0.3);
+}
+```
+
+<HTMLCSSPlayground resultOnly isSass {...focusStateButton} />
+
+You might be thinking why focus-visible instead of focus
+
+## Hover and Active State
+Let's add styles for hover state and active state of our button so that it looks more interactive.
+
+<HTMLCSSPlayground resultOnly isSass {...focusStateButton} />
+
+## Semantic Colors
+Our button styles look great. 
+Now that we have our button styles, let's add semantic colors to our button. Semantic colors are colors that are used to convey meaning. For example, red color is used to convey danger, green color is used to convey success etc.
+The semantic colors we need for our button are:
+1. Brand
+2. Success - used to convey successful actions
+3. Danger - used to convey destructive actions
+4. Warning - used to convey warning actions
+5. Neutral - used to convey neutral actions
+
+
+<HTMLCSSPlayground resultOnly isSass {...semanticButton} />
+
+
+## Cursor Pointer ?
+You might have noticed that when you hover over the button, the cursor doesn't change to pointer. Well that's intentional. There are historical reasons
+
+## Disabled State
+Disabled State is the most interesting state of the button. It's the state where you can't click the button. But there are few things to notice here.
+
+## Loading State
+## Icon Button 
+
+## Button Group
