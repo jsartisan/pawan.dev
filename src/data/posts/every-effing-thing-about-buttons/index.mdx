@@ -12,9 +12,13 @@ import * as semanticButton from "./snippets/semantic-button"
 import * as focusStateButton from "./snippets/focus-state-button"
 import * as defaultStyledButton from "./snippets/default-styled-button"
 
-Button is the most basic UI component but there are many scenarios that one has to consider while developing it in html. With this article, I will try to cover all the scenarios that you have consider while developing buttons.
+Button might be the most basic UI element but there are many scenarios that a developer has to consider while developing it in html and css. With this article, I will try to cover all the scenarios that you have consider while developing buttons.
 
 ## The default Button
+
+```html
+<button>Default Button</button>
+```
 In HTML, we can use the `<button>` tag to render out a the default button. The default buttons comes up with some styling ( for hover, active, focus and disabled state ) that depends on the browser you are using.
 
 <HTMLCSSPlayground resultOnly {...defaultButton} />
@@ -32,6 +36,10 @@ button {
 }
 ```
 
+Note: As soon you change background-color, border-style, border-color or border-width on default button, you will lose the default hover and active state's styles.
+
+Record a video here.
+
 <HTMLCSSPlayground resultOnly {...defaultStyledButton} />
 
 That's better.
@@ -39,6 +47,12 @@ That's better.
 ## Variants
 Now that we have our default button, let's add some variants to it. Variants are different styles of the same component. For example, a button can have filled variant, outlined variant, subtle variant etc.
 Most products needs 2-3 types of variants. Let's call them primary, secondary and tertiary. 
+
+```html
+<button data-variant="primary">Primary</button>
+<button data-variant="secondary">Secondary</button>
+<button data-variant="tertiary">Tertiary</button>
+```
 
 Primary variant is the most important variant of the button. It's the variant that is used for the most important actions. Secondary variant is used for the secondary actions and tertiary variant is used for the least important actions.
 
@@ -63,30 +77,50 @@ So Let's add our button's variant styles.
 }
 ```
 
+You might be thinking why i went with `data-variant="filled"` instead of classes like `button--primary` or `btn primary`. The reason for it .
 <HTMLCSSPlayground resultOnly {...variantButtons} />
 
 ## Semantic Buttons
 What about destructive actions? Or success like actions? We can add semantic colors to our button to convey meaning. Semantic colors are colors that are used to convey meaning. For example, red color is used to convey danger, green color is used to convey success etc.
 
 ```css
-&[data-semantic="success"] {
-  background-color: #e6f6f1;
-  color: #0f5132;
-  border-color: #b7f1d1;
-}
+  &, &[data-variant="primary"] {
+    background-color: #1d83f7;
+    color: #fff;
+  }
+  
+  &[data-variant="secondary"] {
+    background-color: transparent;
+    color: #1d83f7;
+    border-color: #e1e1e1;
+  }
+  
+  &[data-variant="tertiary"] {
+    background-color: transparent;
+    color: #1d83f7;
+    border-color: transparent;
+  }
 
-&[data-semantic="danger"] {
-  background-color: #fef2f2;
-  color: #7f1d1d;
-  border-color: #fca5a5;
-}
-
-&[data-semantic="warning"] {
-  background-color: #fffbeb;
-  color: #664d03;
-  border-color: #f3d9a8;
-}
+  &[data-variant="success"] {
+    background-color: #12834e;
+    color: #e6f6f1;
+  }
+  
+  &[data-variant="danger"] {
+    background-color: #c32323;
+    color: #fef2f2;
+  }
+  
+  &[data-variant="warning"] {
+    background-color: #cda42b;
+    color: #664d03;
+  }
 ```
+
+<HTMLCSSPlayground resultOnly isSass {...semanticButton} />
+
+## Hover and Active State
+Let's add styles for hover state and active state of our button so that it looks more interactive.
 
 ## Focus State
 
@@ -101,34 +135,23 @@ Every variants with semantic colors for each of them looks nice now but we are s
 
 <HTMLCSSPlayground resultOnly isSass {...focusStateButton} />
 
-You might be thinking why focus-visible instead of focus.
-
-## Hover and Active State
-Let's add styles for hover state and active state of our button so that it looks more interactive.
-
-<HTMLCSSPlayground resultOnly isSass {...focusStateButton} />
-
-## Semantic Colors
-Our button styles look great. 
-Now that we have our button styles, let's add semantic colors to our button. Semantic colors are colors that are used to convey meaning. For example, red color is used to convey danger, green color is used to convey success etc.
-The semantic colors we need for our button are:
-1. Brand
-2. Success - used to convey successful actions
-3. Danger - used to convey destructive actions
-4. Warning - used to convey warning actions
-5. Neutral - used to convey neutral actions
-
-
-<HTMLCSSPlayground resultOnly isSass {...semanticButton} />
-
+You might be thinking why we `:focus-visible` instead of `:focus`. 
 
 ## Cursor Pointer ?
-You might have noticed that when you hover over the button, the cursor doesn't change to pointer. Well that's intentional. There are historical reasons
+You might have noticed that we are using `cursor:pointer` ( the hand-cusor ). The reason is hand cursor is meant for links. A well designed button does not need a hand cursor to tell user that it can be clicked. So it's not needed on buttons.
 
 ## Disabled State
-Disabled State is the most interesting state of the button. It's the state where you can't click the button. But there are few things to notice here.
+Disabled State is the most interesting state of the button. It's the state where you can't click the button. Usually what people do to mark a button disabled is use `disabled` attribute.
+```html
+<button disabled>Disalabed</button>
 
 ## Loading State
 ## Icon Button 
 
 ## Button Group
+
+## Best Practices
+
+## Resources
+
+- https://medium.com/simple-human/buttons-shouldnt-have-a-hand-cursor-b11e99ca374b

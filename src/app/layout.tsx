@@ -18,7 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     // <MDXProvider components={components}>
     <html lang="en" suppressHydrationWarning>
       <Providers>
-        <body className={`${inter.className} mx-auto w-[calc(min(80ch,80%))] bg-[color:var(--color-bg)]`}>
+        <body className="mx-auto w-[calc(min(80ch,80%))] bg-[color:var(--color-bg)]">
           <div className="relative z-10 flex flex-col max-w-full prose dark:prose-invert">
             <nav className="flex items-center min-h-[60px]">
               <div className="flex-grow">

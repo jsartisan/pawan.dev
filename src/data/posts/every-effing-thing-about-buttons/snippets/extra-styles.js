@@ -1,6 +1,5 @@
 const extraStyles = `body {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
   width: 60%;
   margin: 0 auto;
   justify-content: center;

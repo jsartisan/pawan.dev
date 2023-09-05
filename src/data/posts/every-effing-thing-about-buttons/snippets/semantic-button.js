@@ -27,18 +27,18 @@ export const css = `button {
   }
 
   &[data-variant="success"] {
-    background-color: #0f5132;
+    background-color: #12834e;
     color: #e6f6f1;
   }
   
   &[data-variant="danger"] {
-    background-color: #7f1d1d;
+    background-color: #c32323;
     color: #fef2f2;
   }
   
   &[data-variant="warning"] {
-    background-color: #664d03;
-    color: #fffbeb;
+    background-color: #cda42b;
+    color: #664d03;
   }
 }`;
 
