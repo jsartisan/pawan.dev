@@ -1,12 +1,9 @@
 import React from "react";
 import Link from "next/link";
-import { Inter } from "next/font/google";
 
 import "@/styles/tokens.css";
 import "@/styles/globals.css";
 import { Providers } from "./providers";
-
-const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
   title: "Pawan Kumar",

@@ -27,7 +27,7 @@ export const css = `button {
   }
 }`;
 
-export const html = `<button data-variant="primary">Filled</button>
-<button data-variant="secondary">Outlined</button>
-<button data-variant="tertiary">Subtle</button>
+export const html = `<button data-variant="primary">Primary</button>
+<button data-variant="secondary">Secondary</button>
+<button data-variant="tertiary">Tertiary</button>
 `;
