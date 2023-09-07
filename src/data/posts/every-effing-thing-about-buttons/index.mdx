@@ -12,20 +12,20 @@ import * as semanticButton from "./snippets/semantic-button"
 import * as focusStateButton from "./snippets/focus-state-button"
 import * as defaultStyledButton from "./snippets/default-styled-button"
 
-Button might be the most basic UI element but there are many scenarios that a developer has to consider while developing it in html and css. With this article, I will try to cover all the scenarios that you have consider while developing buttons.
+Button might be the most basic UI element and it seems very easy to built on the surface but there are many scenarios that a developer has to consider while developing it. With this article, I will try to cover all the scenarios that you have consider while developing buttons. Let's start.
 
 ## The default Button
 
 ```html
 <button>Default Button</button>
 ```
-In HTML, we can use the `<button>` tag to render out a the default button. The default buttons comes up with some styling ( for hover, active, focus and disabled state ) that depends on the browser you are using.
+In HTML, we can use the `<button>` tag to render out a button. Depending on the browser you are seeing, you will see few default styles ( for hover, active, focus and disabled state ).
 
 <HTMLCSSPlayground resultOnly {...defaultButton} />
 
 We can reset the default styles with a bit of CSS:
 
-```css showLineNumbers
+```css
 button {
   border-radius: 6px;
   font-weight: 500;
@@ -36,25 +36,30 @@ button {
 }
 ```
 
-Note: As soon you change background-color, border-style, border-color or border-width on default button, you will lose the default hover and active state's styles.
+<HTMLCSSPlayground resultOnly {...defaultStyledButton} />
+
+Note: As soon you change background-color or border-style,, The default styles will stop working.
 
 Record a video here.
 
-<HTMLCSSPlayground resultOnly {...defaultStyledButton} />
+### Can we use a `div` to create a button?
 
-That's better.
+**You can but you should not.** There are many functionalites that we get for free when we use a `button`. For e.g:
+1. **Buttons are focusable** but divs aren't. We have to use `tab-index` attribute to make divs focusable. 
+2. **The button can be triggered by pressing Enter or Space**.In divs, we will have to add the keydown event and check for space/enter event.
+3. **The button announces that it is a button to assistive technology**. For divs, we will have to add `role="button"` attribute.
+
+Check out the [article](https://benmyers.dev/blog/clickable-divs/) by Ben Myers for more detail around this topic. 
 
 ## Variants
-Now that we have our default button, let's add some variants to it. Variants are different styles of the same component. For example, a button can have filled variant, outlined variant, subtle variant etc.
-Most products needs 2-3 types of variants. Let's call them primary, secondary and tertiary. 
+
+Take any product, you will see atleast 2-3 kind of button with unique styles. These styles are called variants. The most common pattern of naming button's variant is using name `primary`, `secondary` and `tertiary`.
 
 ```html
 <button data-variant="primary">Primary</button>
 <button data-variant="secondary">Secondary</button>
 <button data-variant="tertiary">Tertiary</button>
 ```
-
-Primary variant is the most important variant of the button. It's the variant that is used for the most important actions. Secondary variant is used for the secondary actions and tertiary variant is used for the least important actions.
 
 So Let's add our button's variant styles.
 
@@ -84,23 +89,6 @@ You might be thinking why i went with `data-variant="filled"` instead of classes
 What about destructive actions? Or success like actions? We can add semantic colors to our button to convey meaning. Semantic colors are colors that are used to convey meaning. For example, red color is used to convey danger, green color is used to convey success etc.
 
 ```css
-  &, &[data-variant="primary"] {
-    background-color: #1d83f7;
-    color: #fff;
-  }
-  
-  &[data-variant="secondary"] {
-    background-color: transparent;
-    color: #1d83f7;
-    border-color: #e1e1e1;
-  }
-  
-  &[data-variant="tertiary"] {
-    background-color: transparent;
-    color: #1d83f7;
-    border-color: transparent;
-  }
-
   &[data-variant="success"] {
     background-color: #12834e;
     color: #e6f6f1;
@@ -120,11 +108,31 @@ What about destructive actions? Or success like actions? We can add semantic col
 <HTMLCSSPlayground resultOnly isSass {...semanticButton} />
 
 ## Hover and Active State
-Let's add styles for hover state and active state of our button so that it looks more interactive.
+
+As we loses hover and active styles when we change border-style or background-color, we will need to hover and active styles so that the buttons looks interactive. There are many ways to do it. We can simply change the background a little or transalte the button on hover or on pressed. The main thing to remmeber is that user should be able to distinguish between normal state and hover/active state.
+So in this article, we will just change the colors on hover and pressed state. Also, for pressed state, we will translate the button by 1px so that it gives a feeling of being pressed.
+
+
+```css
+&:active {
+  transform: transalte(-1px);
+}
+
+&[data-variant="primary"] {
+  background-color: #622ea5;
+  color: #fff;
+
+  &:hover {
+     background-color: #622ea5;
+  }
+}
+```
+
+Similarly we can add the styles for other variants too.
 
 ## Focus State
 
-Every variants with semantic colors for each of them looks nice now but we are still using the default focus style and it does not look good. Let's add our own focus state.
+Note that our browser add focus styles when focus the button with keyboard tab. It's generally blue color ring. 
 
 ```css
 &:focus-visible {
@@ -144,6 +152,7 @@ You might have noticed that we are using `cursor:pointer` ( the hand-cusor ). Th
 Disabled State is the most interesting state of the button. It's the state where you can't click the button. Usually what people do to mark a button disabled is use `disabled` attribute.
 ```html
 <button disabled>Disalabed</button>
+```
 
 ## Loading State
 ## Icon Button 
