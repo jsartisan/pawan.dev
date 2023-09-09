@@ -1,16 +1,17 @@
 "use client";
 
-import { basicSetup } from "codemirror";
-import compilePlayground from "@/lib/playground";
-import React, { FunctionComponent, useEffect, useRef, useState } from "react";
-import { EditorState } from "@codemirror/state";
-import { EditorView } from "@codemirror/view";
-import { javascript as LangJavascript } from "@codemirror/lang-javascript";
-import { html as LangHTML } from "@codemirror/lang-html";
-import { css as LangCSS } from "@codemirror/lang-css";
 import clsx from "clsx";
-import { dracula } from "thememirror";
+import { Edit } from "react-feather";
+import { tomorrow } from "thememirror";
+import { basicSetup } from "codemirror";
 import "@/styles/playground/html-css.css";
+import { EditorView } from "@codemirror/view";
+import { EditorState, Compartment } from "@codemirror/state";
+import compilePlayground from "@/lib/playground";
+import { css as codeMirrorLangCSS } from "@codemirror/lang-css";
+import { html as codeMirrorLangHTML } from "@codemirror/lang-html";
+import { javascript as codeMirrorLangJavascript } from "@codemirror/lang-javascript";
+import React, { FunctionComponent, useEffect, useMemo, useRef, useState } from "react";
 
 export interface IPlaygroundProps {
   html: string;
@@ -22,82 +23,113 @@ export interface IPlaygroundProps {
   defaultActiveTab?: "html" | "css" | "js";
 }
 
-import dynamic from "next/dynamic";
+const languageCompartment = new Compartment();
 
 export const HTMLCSSPlayground: FunctionComponent<IPlaygroundProps> = (props: IPlaygroundProps) => {
-  const editor = useRef<HTMLDivElement>();
+  const editorHTML = useRef<HTMLDivElement>();
+  const editorCSS = useRef<HTMLDivElement>();
   const { html: initialHTML, css: initialCSS = "", iframeHeight, defaultActiveTab = "html" } = props;
   const [html, setHTML] = useState(initialHTML);
   const [css, setCSS] = useState(initialCSS);
+  const [view, setView] = useState<EditorView>();
   const [resultOnly, setResultOnly] = useState(props.resultOnly);
   const [activeTab, setActiveTab] = useState<IPlaygroundProps["defaultActiveTab"]>(defaultActiveTab);
 
-  const currentCode = (() => {
-    if (activeTab === "html") return html;
-
-    if (activeTab === "css") return css;
-  })();
-
-  const currentExtension = (() => {
-    if (activeTab === "html") return LangHTML();
-
-    if (activeTab === "css") return LangCSS();
-
-    return LangJavascript();
-  })();
-
   useEffect(() => {
-    // const log = (event) => console.log(event);
-    // editor.current.addEventListener("input", log);
-
-    const state = EditorState.create({
-      doc: currentCode,
-      extensions: [basicSetup, currentExtension, dracula],
+    const htmlState = EditorState.create({
+      doc: html,
+      extensions: [
+        basicSetup,
+        tomorrow,
+        languageCompartment.of(codeMirrorLangHTML()),
+        EditorView.updateListener.of((v) => {
+          setHTML(v.state.doc.toString());
+        }),
+      ],
     });
-    const view = new EditorView({ state, parent: editor.current });
+    const htmlView = new EditorView({ state: htmlState, parent: editorHTML.current });
+
+    const cssState = EditorState.create({
+      doc: css,
+      extensions: [
+        basicSetup,
+        tomorrow,
+        languageCompartment.of(codeMirrorLangCSS()),
+        EditorView.updateListener.of((v) => {
+          setCSS(v.state.doc.toString());
+        }),
+      ],
+    });
+    const cssView = new EditorView({ state: cssState, parent: editorCSS.current });
+
     return () => {
-      view.destroy();
-      // editor.current.removeEventListener("input", log);
+      htmlView.destroy();
+      cssView.destroy();
     };
-  }, [html, css, activeTab]);
+  }, []);
 
   return (
-    <div className="playground" data-result-only={resultOnly ? "" : undefined}>
-      <div className="playground-editor">
-        <ul className="playground-tabs">
-          <li onClick={() => setActiveTab("html")} className={clsx(activeTab === "html" && "active")}>
-            HTML
-          </li>
-          <li onClick={() => setActiveTab("css")} className={clsx(activeTab === "css" && "active")}>
-            CSS
-          </li>
-        </ul>
-        <div ref={editor as any}></div>
-      </div>
-
-      <div className="playground-iframe">
-        <ul className="playground-tabs">
-          <li onClick={() => setActiveTab("html")}>Result</li>
-        </ul>
-        <div className="playground-actions">
-          <button onClick={() => setResultOnly(!resultOnly)}>{resultOnly ? "Show Editor" : "Show Result"}</button>
+    <div
+      className="playground"
+      data-orientation={resultOnly ? "results-only" : "vertical"}
+      data-result-only={resultOnly ? "" : undefined}
+    >
+      <main>
+        <div className="playground-editor">
+          <ul className="playground-editor-tabs">
+            <li onClick={() => setActiveTab("html")} className={clsx(activeTab === "html" && "active")}>
+              HTML
+            </li>
+            <li onClick={() => setActiveTab("css")} className={clsx(activeTab === "css" && "active")}>
+              CSS
+            </li>
+          </ul>
+          <div
+            ref={editorHTML as any}
+            className={clsx({
+              "playground-codemirror": true,
+              hidden: activeTab !== "html",
+            })}
+          ></div>
+          <div
+            ref={editorCSS as any}
+            className={clsx({
+              "playground-codemirror": true,
+              hidden: activeTab !== "css",
+            })}
+          ></div>
         </div>
-        <iframe
-          className=""
-          id="playground"
-          srcDoc={compilePlayground({
-            html: html,
-            css: css,
-            id: "playground",
-            isSass: props.isSass,
-            extraStyles: props.extraStyles,
-          })}
-          frameBorder="0"
-          style={{
-            height: iframeHeight || "auto",
-          }}
-        ></iframe>
-      </div>
+
+        <div className="playground-iframe">
+          <button
+            onClick={() => {
+              setResultOnly((prev) => !prev);
+            }}
+            className="playground-edit-action"
+          >
+            {resultOnly && (
+              <span className="flex items-center gap-1 text-sm">
+                <Edit width={16} /> Edit
+              </span>
+            )}
+          </button>
+          <iframe
+            className=""
+            id="playground"
+            srcDoc={compilePlayground({
+              html: html,
+              css: css,
+              id: "playground",
+              isSass: props.isSass,
+              extraStyles: props.extraStyles,
+            })}
+            frameBorder="0"
+            style={{
+              height: iframeHeight || "auto",
+            }}
+          ></iframe>
+        </div>
+      </main>
     </div>
   );
 };

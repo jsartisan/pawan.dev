@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useTheme } from "next-themes";
 import { Command, Sun, Moon, Code } from "react-feather";
+
 import { cx } from "@/lib/utils";
 
 const THEME_MAP: { [key: string]: { label: string; icon: React.ReactNode } } = {
