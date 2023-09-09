@@ -9,16 +9,25 @@
     "lint": "eslint --cache --ext .js,.ts,.tsx ./src"
   },
   "dependencies": {
+    "@codemirror/basic-setup": "^0.20.0",
+    "@codemirror/lang-css": "^6.2.1",
+    "@codemirror/lang-html": "^6.4.6",
+    "@codemirror/lang-javascript": "^6.2.1",
+    "@codemirror/state": "^6.2.1",
+    "@codemirror/view": "^6.18.0",
     "@mdx-js/loader": "^2.3.0",
     "@mdx-js/react": "^2.3.0",
     "@next/mdx": "^13.4.9",
     "@tailwindcss/typography": "^0.5.9",
+    "@types/codemirror": "^5.60.10",
     "@types/mdx": "^2.0.5",
     "@types/node": "20.2.5",
     "@types/react": "18.2.7",
     "@types/react-dom": "18.2.4",
+    "@uiw/react-codemirror": "^4.21.13",
     "autoprefixer": "10.4.14",
     "clsx": "^1.2.1",
+    "codemirror": "^6.0.1",
     "esbuild": "^0.19.2",
     "fast-glob": "^3.3.0",
     "glob": "^10.3.2",
@@ -37,6 +46,7 @@
     "rehype-pretty-code": "^0.10.0",
     "styled-components": "^6.0.3",
     "tailwindcss": "3.3.2",
+    "thememirror": "^2.0.1",
     "typescript": "5.0.4"
   },
   "devDependencies": {
