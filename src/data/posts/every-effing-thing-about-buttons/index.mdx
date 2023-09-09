@@ -38,7 +38,7 @@ button {
 
 <HTMLCSSPlayground resultOnly {...defaultStyledButton} />
 
-Note: As soon you change background-color or border-style,, The default styles will stop working.
+Note: As soon you change background-color or border-style, The default styles will stop working.
 
 Record a video here.
 
@@ -49,11 +49,11 @@ Record a video here.
 2. **The button can be triggered by pressing Enter or Space**.In divs, we will have to add the keydown event and check for space/enter event.
 3. **The button announces that it is a button to assistive technology**. For divs, we will have to add `role="button"` attribute.
 
-Check out the [article](https://benmyers.dev/blog/clickable-divs/) by Ben Myers for more detail around this topic. 
+Check out the [article](https://benmyers.dev/blog/clickable-divs/) by Ben Myers for more detail around this topic.The bottomline of the article is **Don't use divs for creating buttons**.
 
 ## Variants
 
-Take any product, you will see atleast 2-3 kind of button with unique styles. These styles are called variants. The most common pattern of naming button's variant is using name `primary`, `secondary` and `tertiary`.
+On every product, you will see atleast 2-3 kind of button with unique styles. These styles are called variants. The most common pattern of naming button's variant is using names like `primary`, `secondary` and `tertiary`.
 
 ```html
 <button data-variant="primary">Primary</button>
@@ -82,7 +82,7 @@ So Let's add our button's variant styles.
 }
 ```
 
-You might be thinking why i went with `data-variant="filled"` instead of classes like `button--primary` or `btn primary`. The reason for it .
+You might be thinking why we went with `data-variant="filled"` instead of classes like `button--primary` or `btn primary`. The reason for it is [CSS classes are considered harmful](https://www.keithcirkel.co.uk/css-classes-considered-harmful/). Scaling with classes becomes messy quite easily.
 <HTMLCSSPlayground resultOnly {...variantButtons} />
 
 ## Semantic Buttons
@@ -109,21 +109,19 @@ What about destructive actions? Or success like actions? We can add semantic col
 
 ## Hover and Active State
 
-As we loses hover and active styles when we change border-style or background-color, we will need to hover and active styles so that the buttons looks interactive. There are many ways to do it. We can simply change the background a little or transalte the button on hover or on pressed. The main thing to remmeber is that user should be able to distinguish between normal state and hover/active state.
-So in this article, we will just change the colors on hover and pressed state. Also, for pressed state, we will translate the button by 1px so that it gives a feeling of being pressed.
-
+When we modify the border-style or background-color, we lose the hover and active styles, requiring us to redefine these styles to maintain the buttons' interactive appearance. There exist several methods to achieve this. We can subtly alter the background, or we can translate the button slightly upon hover or when it's pressed. The key consideration is ensuring that users can distinguish between the normal, hover, and active states. In this article, we will focus on altering the colors for the hover and pressed states. Additionally, for the pressed state, we will apply a 1px translation to the button to create a tactile "pressed" sensation.
 
 ```css
-&:active {
-  transform: transalte(-1px);
-}
-
-&[data-variant="primary"] {
-  background-color: #622ea5;
+&, &[data-variant="primary"] {
+  background-color: #1d83f7;
   color: #fff;
 
   &:hover {
-     background-color: #622ea5;
+    background-color: #358df1
+  }
+
+  &:active {
+    background-color: #2371c9
   }
 }
 ```

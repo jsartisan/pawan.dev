@@ -1,14 +1,16 @@
 "use client";
 
+import { basicSetup } from "codemirror";
 import compilePlayground from "@/lib/playground";
-import React, { FunctionComponent, useState } from "react";
-import Editor from "react-simple-code-editor";
-import { highlight, languages } from "prismjs";
-import "prismjs/components/prism-clike";
-import "prismjs/components/prism-javascript";
-import "@/styles/prism-night-owl-theme.css";
-import "@/styles/playground/html-css.css";
+import React, { FunctionComponent, useEffect, useRef, useState } from "react";
+import { EditorState } from "@codemirror/state";
+import { EditorView } from "@codemirror/view";
+import { javascript as LangJavascript } from "@codemirror/lang-javascript";
+import { html as LangHTML } from "@codemirror/lang-html";
+import { css as LangCSS } from "@codemirror/lang-css";
 import clsx from "clsx";
+import { dracula } from "thememirror";
+import "@/styles/playground/html-css.css";
 
 export interface IPlaygroundProps {
   html: string;
@@ -23,45 +25,41 @@ export interface IPlaygroundProps {
 import dynamic from "next/dynamic";
 
 export const HTMLCSSPlayground: FunctionComponent<IPlaygroundProps> = (props: IPlaygroundProps) => {
+  const editor = useRef<HTMLDivElement>();
   const { html: initialHTML, css: initialCSS = "", iframeHeight, defaultActiveTab = "html" } = props;
   const [html, setHTML] = useState(initialHTML);
   const [css, setCSS] = useState(initialCSS);
   const [resultOnly, setResultOnly] = useState(props.resultOnly);
   const [activeTab, setActiveTab] = useState<IPlaygroundProps["defaultActiveTab"]>(defaultActiveTab);
 
-  const htmlEditor = (() => {
-    if (activeTab == "html") {
-      return (
-        <Editor
-          className="playground-editor-html"
-          value={html}
-          onValueChange={(value) => setHTML(value)}
-          highlight={(code) => highlight(code, languages.html, "html")}
-          padding={10}
-          placeholder={"WRITE YOUR CSS HERE"}
-        />
-      );
-    }
+  const currentCode = (() => {
+    if (activeTab === "html") return html;
 
-    return null;
+    if (activeTab === "css") return css;
   })();
 
-  const cssEditor = (() => {
-    if (activeTab === "css") {
-      return (
-        <Editor
-          className="playground-editor-css"
-          value={css}
-          onValueChange={(value) => setCSS(value)}
-          highlight={(code) => highlight(code, languages.css, "css")}
-          padding={10}
-          placeholder={"WRITE YOUR CSS HERE"}
-        />
-      );
-    }
+  const currentExtension = (() => {
+    if (activeTab === "html") return LangHTML();
 
-    return null;
+    if (activeTab === "css") return LangCSS();
+
+    return LangJavascript();
   })();
+
+  useEffect(() => {
+    // const log = (event) => console.log(event);
+    // editor.current.addEventListener("input", log);
+
+    const state = EditorState.create({
+      doc: currentCode,
+      extensions: [basicSetup, currentExtension, dracula],
+    });
+    const view = new EditorView({ state, parent: editor.current });
+    return () => {
+      view.destroy();
+      // editor.current.removeEventListener("input", log);
+    };
+  }, [html, css, activeTab]);
 
   return (
     <div className="playground" data-result-only={resultOnly ? "" : undefined}>
@@ -74,8 +72,7 @@ export const HTMLCSSPlayground: FunctionComponent<IPlaygroundProps> = (props: IP
             CSS
           </li>
         </ul>
-        {htmlEditor}
-        {cssEditor}
+        <div ref={editor as any}></div>
       </div>
 
       <div className="playground-iframe">
