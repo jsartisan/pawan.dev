@@ -27,7 +27,7 @@ export const css = `button {
   }
 
   &[data-variant="success"] {
-    background-color: #12834e;
+    background-color: #36b012;
     color: #e6f6f1;
   }
   
@@ -37,7 +37,7 @@ export const css = `button {
   }
   
   &[data-variant="warning"] {
-    background-color: #cda42b;
+    background-color: #e7b72b;
     color: #664d03;
   }
 }`;

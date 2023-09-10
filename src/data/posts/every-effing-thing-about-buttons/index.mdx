@@ -7,6 +7,7 @@ status: published
 ---
 
 import * as variantButtons from "./snippets/variants"
+import * as hoverButton from "./snippets/hover-button"
 import * as defaultButton from "./snippets/default-button"
 import * as semanticButton from "./snippets/semantic-button"
 import * as focusStateButton from "./snippets/focus-state-button"
@@ -90,7 +91,7 @@ What about destructive actions? Or success like actions? We can add semantic col
 
 ```css
   &[data-variant="success"] {
-    background-color: #12834e;
+    background-color: #36b012;
     color: #e6f6f1;
   }
   
@@ -100,7 +101,7 @@ What about destructive actions? Or success like actions? We can add semantic col
   }
   
   &[data-variant="warning"] {
-    background-color: #cda42b;
+    background-color: #e7b72b;
     color: #664d03;
   }
 ```
@@ -128,6 +129,8 @@ When we modify the border-style or background-color, we lose the hover and activ
 
 Similarly we can add the styles for other variants too.
 
+<HTMLCSSPlayground resultOnly isSass {...hoverButton} />
+
 ## Focus State
 
 Note that our browser add focus styles when focus the button with keyboard tab. It's generally blue color ring. 
@@ -141,7 +144,7 @@ Note that our browser add focus styles when focus the button with keyboard tab. 
 
 <HTMLCSSPlayground resultOnly isSass {...focusStateButton} />
 
-You might be thinking why we `:focus-visible` instead of `:focus`. 
+One importang thing to keep in mind is using `:focus-visible` pseudo selector instead of `:focus`. The reason we want to show focus state on our button when user navigates to it using keyboard. We don't want to show focus styles when user focus the button ( by clicking it). So focus-visible makes more sense here. Check out this https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible#focus_vs_focus-visible MDN Docs for `:focus-vible`
 
 ## Cursor Pointer ?
 You might have noticed that we are using `cursor:pointer` ( the hand-cusor ). The reason is hand cursor is meant for links. A well designed button does not need a hand cursor to tell user that it can be clicked. So it's not needed on buttons.
