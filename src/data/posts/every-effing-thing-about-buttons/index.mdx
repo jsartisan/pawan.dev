@@ -10,6 +10,7 @@ import * as variantButtons from "./snippets/variants"
 import * as hoverButton from "./snippets/hover-button"
 import * as defaultButton from "./snippets/default-button"
 import * as semanticButton from "./snippets/semantic-button"
+import * as disabledStateButton from "./snippets/disabled-button"
 import * as focusStateButton from "./snippets/focus-state-button"
 import * as defaultStyledButton from "./snippets/default-styled-button"
 
@@ -150,10 +151,13 @@ One importang thing to keep in mind is using `:focus-visible` pseudo selector in
 You might have noticed that we are using `cursor:pointer` ( the hand-cusor ). The reason is hand cursor is meant for links. A well designed button does not need a hand cursor to tell user that it can be clicked. So it's not needed on buttons.
 
 ## Disabled State
-Disabled State is the most interesting state of the button. It's the state where you can't click the button. Usually what people do to mark a button disabled is use `disabled` attribute.
+Disabled State is the most interesting state of the button. In this state, you can' click the button. Usually what people do to mark a button disabled is use `disabled` attribute. 
+
 ```html
 <button disabled>Disalabed</button>
 ```
+
+<HTMLCSSPlayground resultOnly isSass {...disabledStateButton} />
 
 ## Loading State
 ## Icon Button 
