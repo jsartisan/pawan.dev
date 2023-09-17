@@ -17,7 +17,9 @@ import * as disabledButtonWithTooltip from "./snippets/disabled-button-with-tool
 
 Button might be the most basic UI element and it seems very easy to built on the surface but there are many scenarios that a developer has to consider while developing it. With this article, I will try to cover all the scenarios that you have consider while developing buttons. Let's start.
 
-## The default Button
+## Styles
+
+### The default Button
 
 ```html
 <button>Default Button</button>
@@ -89,7 +91,14 @@ You might be thinking why we went with `data-variant="filled"` instead of classe
 <HTMLCSSPlayground resultOnly {...variantButtons} />
 
 ## Semantic Buttons
-What about destructive actions? Or success like actions? We can add semantic colors to our button to convey meaning. Semantic colors are colors that are used to convey meaning. For example, red color is used to convey danger, green color is used to convey success etc.
+Buttons are used for many actions. Some of them can be desctructive actions like deleting a record. So we need semantic variants.
+
+```html
+<button data-variant="success">Success</button>
+<button data-variant="danger">Danger</button>
+<button data-variant="warning">Warning</button>
+```
+
 
 ```css
   &[data-variant="success"] {
@@ -110,7 +119,12 @@ What about destructive actions? Or success like actions? We can add semantic col
 
 <HTMLCSSPlayground resultOnly isSass {...semanticButton} />
 
-## Hover and Active State
+## Cursor
+You might have noticed that we are using `cursor:pointer` ( the hand-cusor ). The reason is hand cursor is meant for links. A well designed button does not need a hand cursor to tell user that it can be clicked. So it's not needed on buttons.
+
+
+## States 
+### Hover and Active State
 
 When we modify the border-style or background-color, we lose the hover and active styles, requiring us to redefine these styles to maintain the buttons' interactive appearance. There exist several methods to achieve this. We can subtly alter the background, or we can translate the button slightly upon hover or when it's pressed. The key consideration is ensuring that users can distinguish between the normal, hover, and active states. In this article, we will focus on altering the colors for the hover and pressed states. Additionally, for the pressed state, we will apply a 1px translation to the button to create a tactile "pressed" sensation.
 
@@ -133,7 +147,7 @@ Similarly we can add the styles for other variants too.
 
 <HTMLCSSPlayground resultOnly isSass {...hoverButton} />
 
-## Focus State
+### Focus State
 
 `<button>` element comes with some focus styles that is dictated by browsers. So if you focus on any of the previous button above, you will see a some focus styles depending on the browser you are using. We can update the focus styles to match our design.
 
@@ -152,8 +166,6 @@ Similarly we can add the styles for other variants too.
 
 One importang thing to keep in mind is using `:focus-visible` pseudo selector instead of `:focus`. The reason we want to show focus state on our button when user navigates to it using keyboard. We don't want to show focus styles when user focus the button ( by clicking it). So focus-visible makes more sense here. Check out this https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible#focus_vs_focus-visible MDN Docs for `:focus-vible`
 
-## Cursor Pointer ?
-You might have noticed that we are using `cursor:pointer` ( the hand-cusor ). The reason is hand cursor is meant for links. A well designed button does not need a hand cursor to tell user that it can be clicked. So it's not needed on buttons.
 
 ## Disabled State
 Disabled state is the most misundestood state in buttons. What people do to mark a butotn as disabled is pass the `disabled` prop. 
@@ -168,21 +180,56 @@ It does two things for you:
 1. It stops click/press event from being triggered.
 2. It prevents the button from being focused.
 
-This way works but there are one major problem with it. Specially-abled people who use keyboard to navigate the website will not be able to navigate to the button. Worse, they might not even know there exists a button that is disabled. So we have to make sure that we are not using `disabled` prop to disable the button.
-There are solutions to this problem as suggested by [Sandrina Pereira](https://css-tricks.com/making-disabled-buttons-more-inclusive/):
+This way works but there are one major problem with it. Specially-abled people who use keyboard to navigate the websites will not be able to navigate to the button. Worse, they might not even know there exists a button that is disabled. So we have to make sure that we avoid using `disabled` prop in our button. But how do we tell our users that button is disabled without using `disabled` attribute? Well, There are two solutions to the problem as suggested by [] in her article - 
 
-### Solution #1 Use tooltip with aria-disabled attribute
+### Solution #1 Use tooltips
+
+In this approach, we avoid using `disabled` prop and style our buttons targetting with `[aria-disabled]` selector to like a disabled button.
+
+```css
+&[aria-disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+```
+
+Note that `aria-disabled` does not actually do anything except annoucing to assitive technologies that button is disabled. We can still click on button and trigger our onclick method. So we will not tweak our onclick function so that nothing happens on click
+
+```js {1-3,4}
+const onClick = () => {
+  const isDisabled = elButtonSubmit.getAttribute('aria-disabled') === 'true';
+
+  if (isDisabled) return;
+
+  alert('Action triggered!')
+}
+```
+
+Ok our buttons looks it's disabled. But we are not telling our users why the button is disabled. To solve this, We can use tooltip to tell users why the button is disabled.
+
+
 
 <HTMLCSSPlayground resultOnly isSass {...disabledButtonWithTooltip} />
 
 ### Solution #2 Don't use disabled buttons at all
 
+There are few issues with Solution #1:
+1. Users will need to first hover/focys on the button to actually know the reason of it being disabled
+2. We are decreasing opacity for disabled button might br 
+ Another ( and recommended ) way to solve
 ## Loading State
-## Icon Button 
 
-## Button Group
 
-## Best Practices
+## Buttons and Icon
+### Button with Icon
+### Button with only Icon
+
+
+## Buttons with other components
+
+### Button Group
+
+## Accessiblity
 
 ## Resources
 
