@@ -13,6 +13,7 @@ import * as semanticButton from "./snippets/semantic-button"
 import * as disabledStateButton from "./snippets/disabled-button"
 import * as focusStateButton from "./snippets/focus-state-button"
 import * as defaultStyledButton from "./snippets/default-styled-button"
+import * as disabledButtonWithTooltip from "./snippets/disabled-button-with-tooltip"
 
 Button might be the most basic UI element and it seems very easy to built on the surface but there are many scenarios that a developer has to consider while developing it. With this article, I will try to cover all the scenarios that you have consider while developing buttons. Let's start.
 
@@ -134,12 +135,16 @@ Similarly we can add the styles for other variants too.
 
 ## Focus State
 
-Note that our browser add focus styles when focus the button with keyboard tab. It's generally blue color ring. 
+`<button>` element comes with some focus styles that is dictated by browsers. So if you focus on any of the previous button above, you will see a some focus styles depending on the browser you are using. We can update the focus styles to match our design.
 
 ```css
-&:focus-visible {
+&:focus:not(:focus-visible) {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(98, 46, 165, 0.3);
+}
+
+&:focus-visible {
+  outline: 2px solid #1d83f7;
+  outline-offset: 2px;
 }
 ```
 
@@ -151,13 +156,26 @@ One importang thing to keep in mind is using `:focus-visible` pseudo selector in
 You might have noticed that we are using `cursor:pointer` ( the hand-cusor ). The reason is hand cursor is meant for links. A well designed button does not need a hand cursor to tell user that it can be clicked. So it's not needed on buttons.
 
 ## Disabled State
-Disabled State is the most interesting state of the button. In this state, you can' click the button. Usually what people do to mark a button disabled is use `disabled` attribute. 
+Disabled state is the most misundestood state in buttons. What people do to mark a butotn as disabled is pass the `disabled` prop. 
 
 ```html
 <button disabled>Disalabed</button>
 ```
 
 <HTMLCSSPlayground resultOnly isSass {...disabledStateButton} />
+
+It does two things for you:
+1. It stops click/press event from being triggered.
+2. It prevents the button from being focused.
+
+This way works but there are one major problem with it. Specially-abled people who use keyboard to navigate the website will not be able to navigate to the button. Worse, they might not even know there exists a button that is disabled. So we have to make sure that we are not using `disabled` prop to disable the button.
+There are solutions to this problem as suggested by [Sandrina Pereira](https://css-tricks.com/making-disabled-buttons-more-inclusive/):
+
+### Solution #1 Use tooltip with aria-disabled attribute
+
+<HTMLCSSPlayground resultOnly isSass {...disabledButtonWithTooltip} />
+
+### Solution #2 Don't use disabled buttons at all
 
 ## Loading State
 ## Icon Button 

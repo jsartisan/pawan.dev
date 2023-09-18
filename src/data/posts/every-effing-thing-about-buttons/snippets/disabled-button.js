@@ -89,6 +89,6 @@ export const css = `button {
   }
 }`;
 
-export const html = `<button data-variant="primary">Disabled</button>`;
+export const html = `<button data-variant="primary" disabled>Disabled</button>`;
 
 export { default as extraStyles } from "./extra-styles";

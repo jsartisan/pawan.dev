@@ -16,6 +16,7 @@ import React, { FunctionComponent, useEffect, useMemo, useRef, useState } from "
 export interface IPlaygroundProps {
   html: string;
   css: string;
+  js: string;
   iframeHeight?: string;
   resultOnly?: boolean;
   isSass?: boolean;
@@ -28,9 +29,17 @@ const languageCompartment = new Compartment();
 export const HTMLCSSPlayground: FunctionComponent<IPlaygroundProps> = (props: IPlaygroundProps) => {
   const editorHTML = useRef<HTMLDivElement>();
   const editorCSS = useRef<HTMLDivElement>();
-  const { html: initialHTML, css: initialCSS = "", iframeHeight, defaultActiveTab = "html" } = props;
+  const editorJS = useRef<HTMLDivElement>();
+  const {
+    html: initialHTML,
+    css: initialCSS = "",
+    js: initialJS = "",
+    iframeHeight,
+    defaultActiveTab = "html",
+  } = props;
   const [html, setHTML] = useState(initialHTML);
   const [css, setCSS] = useState(initialCSS);
+  const [js, setJS] = useState(initialJS);
   const [view, setView] = useState<EditorView>();
   const [resultOnly, setResultOnly] = useState(props.resultOnly);
   const [activeTab, setActiveTab] = useState<IPlaygroundProps["defaultActiveTab"]>(defaultActiveTab);
@@ -49,6 +58,19 @@ export const HTMLCSSPlayground: FunctionComponent<IPlaygroundProps> = (props: IP
     });
     const htmlView = new EditorView({ state: htmlState, parent: editorHTML.current });
 
+    const jsState = EditorState.create({
+      doc: js,
+      extensions: [
+        basicSetup,
+        tomorrow,
+        languageCompartment.of(codeMirrorLangJavascript()),
+        EditorView.updateListener.of((v) => {
+          setJS(v.state.doc.toString());
+        }),
+      ],
+    });
+    const jsView = new EditorView({ state: jsState, parent: editorJS.current });
+
     const cssState = EditorState.create({
       doc: css,
       extensions: [
@@ -65,6 +87,7 @@ export const HTMLCSSPlayground: FunctionComponent<IPlaygroundProps> = (props: IP
     return () => {
       htmlView.destroy();
       cssView.destroy();
+      jsView.destroy();
     };
   }, []);
 
@@ -83,6 +106,9 @@ export const HTMLCSSPlayground: FunctionComponent<IPlaygroundProps> = (props: IP
             <li onClick={() => setActiveTab("css")} className={clsx(activeTab === "css" && "active")}>
               CSS
             </li>
+            <li onClick={() => setActiveTab("js")} className={clsx(activeTab === "js" && "active")}>
+              JS
+            </li>
           </ul>
           <div
             ref={editorHTML as any}
@@ -96,6 +122,13 @@ export const HTMLCSSPlayground: FunctionComponent<IPlaygroundProps> = (props: IP
             className={clsx({
               "playground-codemirror": true,
               hidden: activeTab !== "css",
+            })}
+          ></div>
+          <div
+            ref={editorJS as any}
+            className={clsx({
+              "playground-codemirror": true,
+              hidden: activeTab !== "js",
             })}
           ></div>
         </div>
@@ -119,6 +152,7 @@ export const HTMLCSSPlayground: FunctionComponent<IPlaygroundProps> = (props: IP
             srcDoc={compilePlayground({
               html: html,
               css: css,
+              js: js,
               id: "playground",
               isSass: props.isSass,
               extraStyles: props.extraStyles,
