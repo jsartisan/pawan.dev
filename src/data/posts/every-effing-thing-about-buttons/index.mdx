@@ -10,10 +10,12 @@ import * as variantButtons from "./snippets/variants"
 import * as hoverButton from "./snippets/hover-button"
 import * as defaultButton from "./snippets/default-button"
 import * as semanticButton from "./snippets/semantic-button"
+import * as loadingStateButton from "./snippets/loading-button"
 import * as disabledStateButton from "./snippets/disabled-button"
 import * as focusStateButton from "./snippets/focus-state-button"
 import * as defaultStyledButton from "./snippets/default-styled-button"
 import * as disabledButtonWithTooltip from "./snippets/disabled-button-with-tooltip"
+import * as disabledButtonWithFeedback from "./snippets/disabled-button-with-feedback"
 
 Button might be the most basic UI element and it seems very easy to built on the surface but there are many scenarios that a developer has to consider while developing it. With this article, I will try to cover all the scenarios that you have consider while developing buttons. Let's start.
 
@@ -168,7 +170,7 @@ One importang thing to keep in mind is using `:focus-visible` pseudo selector in
 
 
 ## Disabled State
-Disabled state is the most misundestood state in buttons. What people do to mark a butotn as disabled is pass the `disabled` prop. 
+Disabled state is the most misundestood state in buttons. What people generally do to mark a button as disabled is pass the `disabled` prop. 
 
 ```html
 <button disabled>Disalabed</button>
@@ -176,11 +178,13 @@ Disabled state is the most misundestood state in buttons. What people do to mark
 
 <HTMLCSSPlayground resultOnly isSass {...disabledStateButton} />
 
-It does two things for you:
+It does two things for us:
 1. It stops click/press event from being triggered.
 2. It prevents the button from being focused.
 
-This way works but there are one major problem with it. Specially-abled people who use keyboard to navigate the websites will not be able to navigate to the button. Worse, they might not even know there exists a button that is disabled. So we have to make sure that we avoid using `disabled` prop in our button. But how do we tell our users that button is disabled without using `disabled` attribute? Well, There are two solutions to the problem as suggested by [] in her article - 
+This way works but there are one major problem with it. Special-abled people who use keyboard to navigate the websites will not be able to navigate to the button. Worse, they might not even know there exists a button that is disabled. 
+So we have to make sure that we avoid using `disabled` prop in our button. 
+But wait, how do we tell our users that button is disabled without using `disabled` attribute? Well, There are two solutions to the problem as suggested by [] in her article - 
 
 ### Solution #1 Use tooltips
 
@@ -193,32 +197,109 @@ In this approach, we avoid using `disabled` prop and style our buttons targettin
 }
 ```
 
-Note that `aria-disabled` does not actually do anything except annoucing to assitive technologies that button is disabled. We can still click on button and trigger our onclick method. So we will not tweak our onclick function so that nothing happens on click
+Note that `aria-disabled` does not actually do anything except helping us annoucing to assitive technologies that button is disabled. We can still click on button and trigger our onclick method. So we will not tweak our onclick function so that nothing happens on click
 
-```js {1-3,4}
+```js
 const onClick = () => {
   const isDisabled = elButtonSubmit.getAttribute('aria-disabled') === 'true';
 
   if (isDisabled) return;
 
-  alert('Action triggered!')
+  // Do some async work here...
 }
 ```
 
-Ok our buttons looks it's disabled. But we are not telling our users why the button is disabled. To solve this, We can use tooltip to tell users why the button is disabled.
-
+There is sone UX problem though. But we are not telling our users why the button is disabled. We can't simply leave our users guessing right? So to solve this, We can use tooltip on our button to  tell users why the button is disabled.
+When using tooltips on button, we need to make sure we are using proper aria attributes to enhance the experience for assistive technologies.
 
 
 <HTMLCSSPlayground resultOnly isSass {...disabledButtonWithTooltip} />
 
 ### Solution #2 Don't use disabled buttons at all
 
-There are few issues with Solution #1:
-1. Users will need to first hover/focys on the button to actually know the reason of it being disabled
-2. We are decreasing opacity for disabled button might br 
- Another ( and recommended ) way to solve
+Solution #1 works great but our Users will be uncertain about button why its disabled until they hover. Also, we altered styles and made it little dim which might not look good visually.
+
+Another way to solve issues with disabled buttons is avoid using them at all. Instead of disabling the button, we allows click and show a feedback on click.
+
+<HTMLCSSPlayground resultOnly isSass {...disabledButtonWithFeedback} />
+
 ## Loading State
 
+Buttons can be used to some async task like calling an API on click or submitting a form. In such cases, we need to show some feedback to user that something is happening. 
+During my research, I didn't find much articles around loading state of buttons. So I will try to explain how I approach this problem.
+
+For loading state, we need to make sure of few things:
+
+1. We set aria-busy attribute to true on button to mark that button has gone into loading state. Setting this prop will help us do two important things:
+  - This will help assistive technologies to announce that button is in loading state.
+  - This will help us target the button with `[aria-busy]` selector to style it like a loading button.
+
+Also, we will make sure that we exit early from our function when button is in loading state. So that we don't do the same task again.
+
+```js
+const onClick = (e) => {
+  const currentButton = e.target;
+  const isDisabled = currentButton.getAttribute('aria-disabled') === 'true';
+  const isLoading = currentButton.getAttribute('aria-busy') === 'true';
+
+  if (isDisabled || isLoading) return;
+
+  elButtonSubmit.setAttribute('aria-busy', 'true');
+
+  // Do some async work here...
+
+  elButtonSubmit.setAttribute('aria-busy', 'false');
+}
+```
+
+2. We need to give some feedback to user that button is in loading state. We can do this by adding a loader icon and hide our button text.
+But wait, screen readers can't read our loader icon. So we need to have some text that screen readers can read. We can do this by adding a visually hidden text that says "Loading...". 
+
+So in buton's HTML will look like this in loading state:
+```html
+<button aria-busy="true">
+  <span data-content aria-hidden="true">Add to Cart</span>
+  <span data-loader aria-hidden="true"> 
+    <svg data-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C12.5523 2 13 2.44772 13 3V6C13 6.55228 12.5523 7 12 7C11.4477 7 11 6.55228 11 6V3C11 2.44772 11.4477 2 12 2ZM12 17C12.5523 17 13 17.4477 13 18V21C13 21.5523 12.5523 22 12 22C11.4477 22 11 21.5523 11 21V18C11 17.4477 11.4477 17 12 17ZM22 12C22 12.5523 21.5523 13 21 13H18C17.4477 13 17 12.5523 17 12C17 11.4477 17.4477 11 18 11H21C21.5523 11 22 11.4477 22 12ZM7 12C7 12.5523 6.55228 13 6 13H3C2.44772 13 2 12.5523 2 12C2 11.4477 2.44772 11 3 11H6C6.55228 11 7 11.4477 7 12ZM19.0711 19.0711C18.6805 19.4616 18.0474 19.4616 17.6569 19.0711L15.5355 16.9497C15.145 16.5592 15.145 15.9261 15.5355 15.5355C15.9261 15.145 16.5592 15.145 16.9497 15.5355L19.0711 17.6569C19.4616 18.0474 19.4616 18.6805 19.0711 19.0711ZM8.46447 8.46447C8.07394 8.85499 7.44078 8.85499 7.05025 8.46447L4.92893 6.34315C4.53841 5.95262 4.53841 5.31946 4.92893 4.92893C5.31946 4.53841 5.95262 4.53841 6.34315 4.92893L8.46447 7.05025C8.85499 7.44078 8.85499 8.07394 8.46447 8.46447ZM4.92893 19.0711C4.53841 18.6805 4.53841 18.0474 4.92893 17.6569L7.05025 15.5355C7.44078 15.145 8.07394 15.145 8.46447 15.5355C8.85499 15.9261 8.85499 16.5592 8.46447 16.9497L6.34315 19.0711C5.95262 19.4616 5.31946 19.4616 4.92893 19.0711ZM15.5355 8.46447C15.145 8.07394 15.145 7.44078 15.5355 7.05025L17.6569 4.92893C18.0474 4.53841 18.6805 4.53841 19.0711 4.92893C19.4616 5.31946 19.4616 5.95262 19.0711 6.34315L16.9497 8.46447C16.5592 8.85499 15.9261 8.85499 15.5355 8.46447Z"></path></svg>
+  </span>
+  <span class="visually-hidden">Loading...</span>
+</button>
+```
+
+In normal state:
+1. We hide the loader icon and set aria-hidden to true for the loader span.
+2. We show the button text and set aria-hidden to false for the button text span.
+3. We set aria-busy to false.
+
+In loading state:
+1. We show the loader icon and set aria-hidden to false for the loader span.
+2. We hide the button text and set aria-hidden to true for the button text span.
+3. We set aria-busy to true.
+
+Note: We are `aria-hidden` to true for button's content span so that screen readers don't read the text when button is in loading state.
+
+```js {1-3,4}
+const onClick = () => {
+  const isDisabled = elButtonSubmit.getAttribute('aria-disabled') === 'true';
+  const isLoading = elButtonSubmit.getAttribute('aria-busy') === 'true';
+
+  if (isDisabled || isLoading) return;
+
+  elButtonSubmit.setAttribute('aria-busy', 'true');
+  elButtonSubmit.querySelector('[data-content]').setAttribute('aria-hidden', 'true');
+  elButtonSubmit.querySelector('[data-loader]').setAttribute('aria-hidden', 'false');
+
+  // Do some async work here...
+
+  elButtonSubmit.setAttribute('aria-busy', 'false');
+  elButtonSubmit.querySelector('[data-content]').setAttribute('aria-hidden', 'false');
+  elButtonSubmit.querySelector('[data-loader]').setAttribute('aria-hidden', 'true');
+}
+```
+
+<HTMLCSSPlayground resultOnly {...loadingStateButton} />
+
+There you go, button is loading works fine and is accessible. Let's move on.
 
 ## Buttons and Icon
 ### Button with Icon

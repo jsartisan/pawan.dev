@@ -23,7 +23,9 @@
 
     & .playground-codemirror {
       height: 200px;
+      max-width: 100%;
       overflow-y: auto;
+      overflow-x: auto;
     }
 
     & .cm-editor {
