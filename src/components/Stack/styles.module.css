@@ -1,0 +1,28 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.stack > * {
+  margin-block: 0;
+}
+
+.stack[data-recursive] * {
+  margin-block: 0;
+}
+
+.stack > * + * {
+  margin-block-start: var(--space);
+}
+
+.stack[data-recursive] * + * {
+  margin-block-start: var(--space);
+}
+
+.stack:only-child {
+  block-size: 100%;
+}
+
+
+

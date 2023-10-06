@@ -1,24 +1,24 @@
 import React from "react";
-import Link from "next/link";
 import { Post } from "@/types";
 import { getAllMdx } from "@/lib/mdx";
 import PronouncePawan from "@/components/PronouncePawan";
+import { Heading, Link, Stack, Text } from "@/components";
 
 export default async function Home() {
   const posts = await getPosts();
 
   return (
-    <>
-      <div className="relative flex gap-4 mt-8 not-prose">
-        <div className="flex flex-col flex-grow gap-2 mt-8 not-prose">
+    <Stack space="10">
+      <div className="relative flex gap-4 mt-8 ">
+        <Stack space="1">
           <div className="flex items-center gap-2">
-            <span className="text-sm text-gray-500">puh · vuhn ku · maar</span>
+            <Text variant="neutral">puh · vuhn ku · maar</Text>
             <PronouncePawan />
           </div>
-          <h1 className="text-5xl font-bold not-prose">पवन कुमार</h1>
-          <p className="text-blue-600 text-md">Software Engineer</p>
-          <p className="text-base">Just another guy who edit text files for living.</p>
-        </div>
+          <Heading level="1">पवन कुमार</Heading>
+          <Text variant="info">Software Engineer</Text>
+          <Text>Just another guy who edit text files for living.</Text>
+        </Stack>
         <div className="absolute right-0">
           <div className="relative">
             <div className="mandala-container">
@@ -29,21 +29,23 @@ export default async function Home() {
         </div>
       </div>
 
-      <section className="mt-20 not-prose">
-        <h2 className="text-2xl font-bold">Recent Posts</h2>
-        <ul className="flex flex-col gap-4 py-4">
-          {posts.map((post) => (
-            <li key={post.slug} className="flex flex-col gap-1">
-              <span className="flex items-center gap-2">
-                <Link href={`${post.slug}`} className="font-semibold underline">
-                  {post.title}
-                </Link>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </>
+      <div>
+        <Stack space="4">
+          <Heading level="2">Recent Posts</Heading>
+          <div>
+            <Stack as="ul" space="3">
+              {posts.map((post) => (
+                <li key={post.slug}>
+                  <Link href={`${post.slug}`} key={`post.title`}>
+                    {post.title}
+                  </Link>
+                </li>
+              ))}
+            </Stack>
+          </div>
+        </Stack>
+      </div>
+    </Stack>
   );
 }
 

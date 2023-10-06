@@ -1,0 +1,40 @@
+h1.heading {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+h2.heading {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+h2.heading[data-blog] {
+  margin-top: var(--spacing-3);
+  margin-bottom: var(--spacing-1);
+}
+
+h3.heading {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+h4.heading {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+h5.heading {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+h6.heading {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+}

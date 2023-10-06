@@ -1,9 +1,9 @@
 import React from "react";
-import Link from "next/link";
 
 import "@/styles/tokens.css";
 import "@/styles/globals.css";
 import { Providers } from "./providers";
+import { Link } from "@/components";
 
 export const metadata = {
   title: "Pawan Kumar",
@@ -16,12 +16,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <Providers>
         <body className="mx-auto w-[calc(min(80ch,80%))] bg-[color:var(--color-bg)]">
-          <div className="relative z-10 flex flex-col max-w-full prose dark:prose-invert">
+          <div className="relative z-10 flex flex-col max-w-full">
             <nav className="flex items-center min-h-[60px]">
               <div className="flex-grow">
-                <Link href="/" className="font-bold">
-                  pawan.dev
-                </Link>
+                <Link href="/">pawan.dev</Link>
               </div>
               {/* <ul className="flex gap-6">
                   <li>home</li>

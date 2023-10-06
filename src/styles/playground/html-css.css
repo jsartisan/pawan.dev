@@ -87,3 +87,11 @@
   right: 10px;
   position: absolute;
 }
+
+.playground-caption {
+  margin: 0;
+  padding: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--color-fg-neutral);
+  text-align: center;
+}

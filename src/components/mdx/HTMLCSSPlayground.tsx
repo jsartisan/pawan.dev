@@ -22,6 +22,7 @@ export interface IPlaygroundProps {
   isSass?: boolean;
   extraStyles?: string;
   defaultActiveTab?: "html" | "css" | "js";
+  caption?: string;
 }
 
 const languageCompartment = new Compartment();
@@ -164,6 +165,7 @@ export const HTMLCSSPlayground: FunctionComponent<IPlaygroundProps> = (props: IP
           ></iframe>
         </div>
       </main>
+      {props.caption && <div className="playground-caption">{props.caption}</div>}
     </div>
   );
 };

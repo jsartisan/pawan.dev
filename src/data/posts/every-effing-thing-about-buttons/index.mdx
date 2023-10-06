@@ -9,15 +9,19 @@ status: published
 import * as variantButtons from "./snippets/variants"
 import * as hoverButton from "./snippets/hover-button"
 import * as defaultButton from "./snippets/default-button"
+import * as buttonWithIcon from "./snippets/button-with-icon"
 import * as semanticButton from "./snippets/semantic-button"
-import * as loadingStateButton from "./snippets/loading-button"
+import * as loadingStateButton1 from "./snippets/loading-button-1"
+import * as loadingStateButton2 from "./snippets/loading-button-2"
 import * as disabledStateButton from "./snippets/disabled-button"
 import * as focusStateButton from "./snippets/focus-state-button"
+import * as buttonWithIconOnly from "./snippets/button-with-only-icon"
+import * as buttonWithIconOnly2 from "./snippets/button-with-only-icon-2"
 import * as defaultStyledButton from "./snippets/default-styled-button"
 import * as disabledButtonWithTooltip from "./snippets/disabled-button-with-tooltip"
 import * as disabledButtonWithFeedback from "./snippets/disabled-button-with-feedback"
 
-Button might be the most basic UI element and it seems very easy to built on the surface but there are many scenarios that a developer has to consider while developing it. With this article, I will try to cover all the scenarios that you have consider while developing buttons. Let's start.
+Button might be the most basic UI element and it may seem very easy to built on the surface but there are many scenarios that a developer has to consider while developing it. With this article, I will try to cover all the scenarios that you have consider while developing buttons. Let's start.
 
 ## Styles
 
@@ -45,18 +49,19 @@ button {
 
 <HTMLCSSPlayground resultOnly {...defaultStyledButton} />
 
-Note: As soon you change background-color or border-style, The default styles will stop working.
+Note: As soon you change background-color or border-style, The default styles for hover and active will stop working.
 
 Record a video here.
 
 ### Can we use a `div` to create a button?
 
-**You can but you should not.** There are many functionalites that we get for free when we use a `button`. For e.g:
+**You can.** There are many functionalites that we get for free when we use a `button`. For e.g:
 1. **Buttons are focusable** but divs aren't. We have to use `tab-index` attribute to make divs focusable. 
 2. **The button can be triggered by pressing Enter or Space**.In divs, we will have to add the keydown event and check for space/enter event.
 3. **The button announces that it is a button to assistive technology**. For divs, we will have to add `role="button"` attribute.
 
-Check out the [article](https://benmyers.dev/blog/clickable-divs/) by Ben Myers for more detail around this topic.The bottomline of the article is **Don't use divs for creating buttons**.
+Check out the [article](https://benmyers.dev/blog/clickable-divs/) by Ben Myers for more detail around this topic.
+In my opinion, it's okay to built buttons with `div` as long as your button is accessible. The choice is yours.
 
 ## Variants
 
@@ -71,7 +76,7 @@ On every product, you will see atleast 2-3 kind of button with unique styles. Th
 So Let's add our button's variant styles.
 
 ```css
-&[data-variant="primary"] {
+&, &[data-variant="primary"] {
   background-color: #622ea5;
   color: #fff;
 }
@@ -147,7 +152,7 @@ When we modify the border-style or background-color, we lose the hover and activ
 
 Similarly we can add the styles for other variants too.
 
-<HTMLCSSPlayground resultOnly isSass {...hoverButton} />
+<HTMLCSSPlayground resultOnly caption="Button with semantic variants" isSass {...hoverButton} />
 
 ### Focus State
 
@@ -166,14 +171,15 @@ Similarly we can add the styles for other variants too.
 
 <HTMLCSSPlayground resultOnly isSass {...focusStateButton} />
 
-One importang thing to keep in mind is using `:focus-visible` pseudo selector instead of `:focus`. The reason we want to show focus state on our button when user navigates to it using keyboard. We don't want to show focus styles when user focus the button ( by clicking it). So focus-visible makes more sense here. Check out this https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible#focus_vs_focus-visible MDN Docs for `:focus-vible`
-
+<Callout title=":focus-vislble vs :focus">
+Note how we used `:focus-visible` pseudo selector instead of `:focus`. The reason we want to show focus state on our button when user navigates to it using keyboard. We don't want the focus style when user clicks it. So focus-visible makes more sense here. Check out this https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible#focus_vs_focus-visible MDN Docs for `:focus-vible`
+</Callout>
 
 ## Disabled State
 Disabled state is the most misundestood state in buttons. What people generally do to mark a button as disabled is pass the `disabled` prop. 
 
 ```html
-<button disabled>Disalabed</button>
+<button disabled>Disabled Button</button>
 ```
 
 <HTMLCSSPlayground resultOnly isSass {...disabledStateButton} />
@@ -225,89 +231,219 @@ Another way to solve issues with disabled buttons is avoid using them at all. In
 
 ## Loading State
 
-Buttons can be used to do some async task like calling an API on click or submitting a form. In such cases, we need to show some feedback to user that something is happening. 
+Buttons can be used to do some async tasks. In such cases, we need to show some feedback to user that something is happening. 
 
-For loading state, we need to make sure of few things:
+There are few things we need to do when the button goes into loading state.
 
-1. We set aria-busy attribute to true on button to mark that button has gone into loading state. Setting this prop will help us do two important things:
-  - This will help assistive technologies to announce that button is in loading state.
-  - This will help us target the button with `[aria-busy]` selector to style it like a loading button.
+Firstly, we need a span that will contain our loader icon. Since screen readers can't tell from the icon what does it mean, We will use `aria-hidden` attribute to hide the loader icon from screen readers.
 
-Also, we will make sure that we exit early from our function when button is in loading state. So that we don't do the same task again.
+```html
+<button>
+  <span data-content>Add to Cart</span>
+  <span data-loader aria-hidden="true"> 
+    <svg data-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C12.5523 2 13 2.44772 13 3V6C13 6.55228 12.5523 7 12 7C11.4477 7 11 6.55228 11 6V3C11 2.44772 11.4477 2 12 2ZM12 17C12.5523 17 13 17.4477 13 18V21C13 21.5523 12.5523 22 12 22C11.4477 22 11 21.5523 11 21V18C11 17.4477 11.4477 17 12 17ZM22 12C22 12.5523 21.5523 13 21 13H18C17.4477 13 17 12.5523 17 12C17 11.4477 17.4477 11 18 11H21C21.5523 11 22 11.4477 22 12ZM7 12C7 12.5523 6.55228 13 6 13H3C2.44772 13 2 12.5523 2 12C2 11.4477 2.44772 11 3 11H6C6.55228 11 7 11.4477 7 12ZM19.0711 19.0711C18.6805 19.4616 18.0474 19.4616 17.6569 19.0711L15.5355 16.9497C15.145 16.5592 15.145 15.9261 15.5355 15.5355C15.9261 15.145 16.5592 15.145 16.9497 15.5355L19.0711 17.6569C19.4616 18.0474 19.4616 18.6805 19.0711 19.0711ZM8.46447 8.46447C8.07394 8.85499 7.44078 8.85499 7.05025 8.46447L4.92893 6.34315C4.53841 5.95262 4.53841 5.31946 4.92893 4.92893C5.31946 4.53841 5.95262 4.53841 6.34315 4.92893L8.46447 7.05025C8.85499 7.44078 8.85499 8.07394 8.46447 8.46447ZM4.92893 19.0711C4.53841 18.6805 4.53841 18.0474 4.92893 17.6569L7.05025 15.5355C7.44078 15.145 8.07394 15.145 8.46447 15.5355C8.85499 15.9261 8.85499 16.5592 8.46447 16.9497L6.34315 19.0711C5.95262 19.4616 5.31946 19.4616 4.92893 19.0711ZM15.5355 8.46447C15.145 8.07394 15.145 7.44078 15.5355 7.05025L17.6569 4.92893C18.0474 4.53841 18.6805 4.53841 19.0711 4.92893C19.4616 5.31946 19.4616 5.95262 19.0711 6.34315L16.9497 8.46447C16.5592 8.85499 15.9261 8.85499 15.5355 8.46447Z"></path></svg>
+  </span>
+</button>
+```
 
-```js
-const onClick = (e) => {
-  const currentButton = e.target;
-  const isDisabled = currentButton.getAttribute('aria-disabled') === 'true';
-  const isLoading = currentButton.getAttribute('aria-busy') === 'true';
+So by default this loader will be hidden. 
 
-  if (isDisabled || isLoading) return;
+```css
+& [data-loader] {
+  display: none;
+}
 
-  elButtonSubmit.setAttribute('aria-busy', 'true');
+& [data-loader] [data-icon] {
+  animation: spin 1.5s linear infinite;
+}
 
-  // Do some async work here...
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
 
-  elButtonSubmit.setAttribute('aria-busy', 'false');
+  100% {
+    transform: rotate(360deg);
+  }
 }
 ```
 
-2. We need to give some feedback to user that button is in loading state. We can do this by adding a loader icon and hide our button text.
-But wait, screen readers can't read our loader icon. So we need to have some text that screen readers can read. We can do this by adding a visually hidden text that says "Loading...". 
+And, When the loader goes into loading state, we will show the loader and hide the content. We need something that can represent the loading state so that we can access that state in CSS to show/hide the loader. It can a class like `.loading` or `.is-loading` or a data attribute like `[data-loading]`. We will go with data attribute.
 
-So in buton's HTML will look like this in loading state:
-```html
-<button aria-busy="true">
+```css
+&[data-loading]  {
+  & [data-content] {
+    visibility: hidden;
+  }
+
+  & [data-loader] {
+    display: flex;
+    position: absolute;
+    inset: 0;
+    justify-content: center;
+    align-items: center;
+    border-radius: inherit;
+  }
+}
+```
+
+You might be thinking, why not simply do `display: none` on content. Well, we can't do that because we need to keep the button's size same when it goes into loading state. So we will use `visibility: hidden` on content and `position: absolute` on loader to keep the button's size same.
+
+So on click, we toggle this data-attribute.
+
+```js
+const onClick = (e) => {
+  const currentButton = e.currentTarget;
+  const isLoading = currentButton.hasAttribute('data-loading');
+
+  if (isLoading) return;
+
+  elButtonSubmit.setAttribute('data-loading');
+
+  // Note: We are using setTimeout to simulate the async work
+  setTimeout() => {
+    elButtonSubmit.removeAttribute('data-loading');
+  }, 3000);
+}
+```
+
+<HTMLCSSPlayground resultOnly {...loadingStateButton1} />
+
+
+There is still one major problem we didn't tackle. Our button is not accessible for loading state. 
+Since we used `aria-hidden` for our `[data-loader]`, our button is not annoucing to the assistive technologies that it is doing some aync task. For this, we will use a visually hidden text to annouce to assistive technologies that button is in loading state.
+
+```htm
+<button>
   <span data-content aria-hidden="true">Add to Cart</span>
   <span data-loader aria-hidden="true"> 
     <svg data-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C12.5523 2 13 2.44772 13 3V6C13 6.55228 12.5523 7 12 7C11.4477 7 11 6.55228 11 6V3C11 2.44772 11.4477 2 12 2ZM12 17C12.5523 17 13 17.4477 13 18V21C13 21.5523 12.5523 22 12 22C11.4477 22 11 21.5523 11 21V18C11 17.4477 11.4477 17 12 17ZM22 12C22 12.5523 21.5523 13 21 13H18C17.4477 13 17 12.5523 17 12C17 11.4477 17.4477 11 18 11H21C21.5523 11 22 11.4477 22 12ZM7 12C7 12.5523 6.55228 13 6 13H3C2.44772 13 2 12.5523 2 12C2 11.4477 2.44772 11 3 11H6C6.55228 11 7 11.4477 7 12ZM19.0711 19.0711C18.6805 19.4616 18.0474 19.4616 17.6569 19.0711L15.5355 16.9497C15.145 16.5592 15.145 15.9261 15.5355 15.5355C15.9261 15.145 16.5592 15.145 16.9497 15.5355L19.0711 17.6569C19.4616 18.0474 19.4616 18.6805 19.0711 19.0711ZM8.46447 8.46447C8.07394 8.85499 7.44078 8.85499 7.05025 8.46447L4.92893 6.34315C4.53841 5.95262 4.53841 5.31946 4.92893 4.92893C5.31946 4.53841 5.95262 4.53841 6.34315 4.92893L8.46447 7.05025C8.85499 7.44078 8.85499 8.07394 8.46447 8.46447ZM4.92893 19.0711C4.53841 18.6805 4.53841 18.0474 4.92893 17.6569L7.05025 15.5355C7.44078 15.145 8.07394 15.145 8.46447 15.5355C8.85499 15.9261 8.85499 16.5592 8.46447 16.9497L6.34315 19.0711C5.95262 19.4616 5.31946 19.4616 4.92893 19.0711ZM15.5355 8.46447C15.145 8.07394 15.145 7.44078 15.5355 7.05025L17.6569 4.92893C18.0474 4.53841 18.6805 4.53841 19.0711 4.92893C19.4616 5.31946 19.4616 5.95262 19.0711 6.34315L16.9497 8.46447C16.5592 8.85499 15.9261 8.85499 15.5355 8.46447Z"></path></svg>
   </span>
-  <span class="visually-hidden">Loading...</span>
+  <span class="visually-hidden" aria-live="assertive"></span>
 </button>
 ```
 
-In normal state:
-1. We hide the loader icon and set aria-hidden to true for the loader span.
-2. We show the button text and set aria-hidden to false for the button text span.
-3. We set aria-busy to false.
+The way aria-live works is as soon as the content of live region ( div with `aria-live`) changes, the screen readers will start annoucing. So we will need to change the content with javascript.
 
-In loading state:
-1. We show the loader icon and set aria-hidden to false for the loader span.
-2. We hide the button text and set aria-hidden to true for the button text span.
-3. We set aria-busy to true.
+```js
+const onClick = (e) => {
+  const currentButton = e.currentTarget;
+  const isLoading = currentButton.hasAttribute('data-loading');
+  
+  if (isLoading) return;
 
-Note: We are `aria-hidden` to true for button's content span so that screen readers don't read the text when button is in loading state.
+  currentButton.setAttribute('data-loading', "");
+  currentButton.querySelector('[aria-live]').textContent = 'Wait, Adding to cart.';
 
-```js {1-3,4}
-const onClick = () => {
-  const isDisabled = elButtonSubmit.getAttribute('aria-disabled') === 'true';
-  const isLoading = elButtonSubmit.getAttribute('aria-busy') === 'true';
+  // Note: We are using setTimeout to simulate the async work
+  setTimeout(() => {
+    currentButton.removeAttribute('data-loading');
+    currentButton.querySelector('[aria-live]').textContent = ''; 
+  }, 3000);
+}
 
-  if (isDisabled || isLoading) return;
+document.querySelector('button').addEventListener('click', onClick);
+```
 
-  elButtonSubmit.setAttribute('aria-busy', 'true');
-  elButtonSubmit.querySelector('[data-content]').setAttribute('aria-hidden', 'true');
-  elButtonSubmit.querySelector('[data-loader]').setAttribute('aria-hidden', 'false');
+This works. If you use voiceover or ndva, you will see that when our button goes in loading state, it annouces the state. But what about post loading state? We should also announce that async work is done. This is mostly handled by another live region that can render a toast or simply status message outside of button.
 
-  // Do some async work here...
 
-  elButtonSubmit.setAttribute('aria-busy', 'false');
-  elButtonSubmit.querySelector('[data-content]').setAttribute('aria-hidden', 'false');
-  elButtonSubmit.querySelector('[data-loader]').setAttribute('aria-hidden', 'true');
+<HTMLCSSPlayground resultOnly {...loadingStateButton2} />
+
+## Buttons and Icons
+
+### Buttons with Icon
+
+Buttons with icon are very common on internet. Buttons without icons looks boring. So let's add icon to our button. For the icon, We can use `svg` or `img` tag to render the icon. SVGs are better because they are scalable and we can change the color of svg using `fill` property.
+
+```html
+<button>
+  <svg data-icon aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M12 2C12.5523 2 13 2.44772 13 3V6C13 6.55228 12.5523 7 12 7C11.4477 7 11 6.55228 11 6V3C11 2.44772 11.4477 2 12 2ZM12 17C12.5523 17 13 17.4477 13 18V21C13 21.5523 12.5523 22 12 22C11.4477 22 11 21.5523 11 21V18C11 17.4477 11.4477 17 12 17ZM22 12C22 12.5523 21.5523 13 21 13H18C17.4477 13 17 12.5523 17 12C17 11.4477 17.4477 11 18 11H21C21.5523 11 22 11.4477 22 12ZM7 12C7 12.5523 6.55228 13 6 13H3C2.44772 13 2 12.5523 2 12C2 11.4477 2.44772 11 3 11H6C6.55228 11 7 11.4477 7 12ZM19.0711 19.0711C18.6805 19.4616 18.0474 19.4616 17.6569 19.0711L15.5355 16.9497C15.145 16.5592 15.145 15.9261 15.5355 15.5355C15.9261 15.145 16.5592 15.145 16.9497 15.5355L19.0711 17.6569C19.4616 18.0474 19.4616 18.6805 19.0711
+  19.0711ZM8.46447 8.46447C8.07394 8.85499 7.44078 8.85499 7.05025 8.46447L4.92893 6.34315C4.53841 5.95262 4.53841 5.31946 4.92893 4.92893C5.31946 4.53841 5.95262 4.53841 6.34315 4.92893L8.46447 7.05025C8.85499 7.44078 8.85499 8.07394 8.46447 8.46447ZM4.92893 19.0711C4.53841 18.6805 4.53841 18.0474 4.92893 17.6569L7.05025 15.5355C7.44078 15.145 8.07394 15.145 8.46447 15.5355C8.85499 15.9261 8.85499 16.5592 8.46447 16.9497L6.34315 19.0711C5.95262 19.4616 5.31946 19.4616 4.92893 19.0711ZM15.5355 8.46447C15.145 8.07394 15.145 7.44078 15.5355 7.05025L17.6569 4.92893C18.0474 4.53841 18.6805 4.53841 19.0711 4.92893C19.4616 5.31946 19.4616 5.95262 19.0711 6.34315L16.9497 8.46447C16.5592 8.85499 15.9261 8.85499 15.5355 8.46447Z"></path></svg>
+  Button with Icon
+</button>
+```
+
+We can add styles to our icon like this:
+
+<HTMLCSSPlayground resultOnly {...buttonWithIcon} />
+
+```css
+& [data-icon] {
+  width: 1.5em;
+  height: 1.5em;
+
+  & path {
+    fill: currentColor;
+  }
 }
 ```
 
-<HTMLCSSPlayground resultOnly {...loadingStateButton} />
+One important details you might have missed is that we are using `em` units for icons. The reason is that `em` units are relative to the font-size of the element. So if we change the font-size of the button, the icon will also scale accordingly.
+The rule of thumb is: As a rule of thumb, em units are better for sizing inline elements, and rem units are better for block elements. ( https://every-layout.dev/rudiments/units/ )
 
-There you go, button is loading works fine and is accessible. Let's move on.
+Also, we are adding `aria-hidden="true"` on the svg icon. Reason being icon in button are mainly for decorative purpose and we don't want screen readers to annouce it when there is already a text available.
 
-## Buttons and Icon
-### Button with Icon
-### Button with only Icon
+Did you notice your button looks like bigger? It's because we used 1.5em on icon and it's scaling the button. We can fix this by limiting the height with `block-size: 2rem` on button.
+
+```css
+button {
+  ...
+  block-size: 2rem;
+  ...
+}
+```
+
+### Buttons with Only Icon
+
+Buttons with only icon are also very common. We can use the same approach as above but we will need to add some extra styles to make it look good.
+
+```html
+<button>
+  <svg data-icon aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M12 2C12.5523 2 13 2.44772 13 3V6C13 6.55228 12.5523 7 12 7C11.4477 7 11 6.55228 11 6V3C11 2.44772 11.4477 2 12 2ZM12 17C12.5523 17 13 17.4477 13 18V21C13 21.5523 12.5523 22 12 22C11.4477 22 11 21.5523 11 21V18C11 17.4477 11.4477 17 12 17ZM22 12C22 12.5523 21.5523 13 21 13H18C17.4477 13 17 12.5523 17 12C17 11.4477 17.4477 11 18 11H21C21.5523 11 22 11.4477 22 12ZM7 12C7 12.5523 6.55228 13 6 13H3C2.44772 13 2 12.5523 2 12C2 11.4477 2.44772 11 3 11H6C6.55228 11 7 11.4477 7 12ZM19.0711 19.0711C18.6805 19.4616 18.0474 19.4616 17.6569 19.0711L15.5355 16.9497C15.145 16.5592 15.145 15.9261 15.5355 15.5355C15.9261 15.145 16.5592 15.145 16.9497 15.5355L19.0711 17.6569C19.4616 18.0474 19.4616 18.6805 19.0711 19.0711ZM8.46447 8.46447C8.07394 8.85499 7.44078 8.85499 7.05025 8.46447L4.92893 6.34315C4.53841 5.95262 4.53841 5.31946 4.92893 4.92893C5.31946 4.53841 5.95262 4.53841 6.34315 4.92893L8.46447 7.05025C8.85499 7.44078 8.85499 8.07394 8.46447 8.46447ZM4.92893 19.0711C4.53841 18.6805 4.53841 18.0474 4.92893 17.6569L7.05025 15.5355C7.44078 15.145 8.07394 15.145 8.46447 15.5355C8.85499 15.9261 8.85499 16.5592 8.46447 16.9497L6.34315 19.0711C5.95262 19.4616 5.31946 19.4616 4.92893 19.0711ZM15.5355 8.46447C15.145 8.07394 15.145 7.44078 15.5355 7.05025L17.6569 4.92893C18.0474 4.53841 18.6805 4.53841 19.0711 4.92893C19.4616 5.31946 19.4616 5.95262 19.0711 6.34315L16.9497 8.46447C16.5592 8.85499 15.9261 8.85499 15.5355 8.46447Z">
+    </path>
+  </svg>
+</button>
+```
+
+We need to override the min-width. We need to add styles only when the button is an icon button. So the way we can tell that button is an icon button is passing a data attribute `data-icon-button`. So our css would look like:
+
+```css
+ &[data-icon-button] {
+  min-inline-size: initial;
+  padding: 0;
+}
+```
+
+<HTMLCSSPlayground resultOnly {...buttonWithIconOnly} />
+
+Ok now our icon button looks good. But we haven't addressed the accessibility. There is no text in our button. So we need a text which can be annouced to assistive technologies.
+There are around 5+ ways to address this as suggested by [Sara Soueidan](https://www.sarasoueidan.com/blog/accessible-icon-buttons/):
+1. Using a visually hidden text
+2. Using a visually hidden text with `hidden` prop and referencing it with `aria-describedby` attribute.
+3. Using aria-label on the `<button>` element
+4. Using aria-label on the `<svg>` icon element
+5. Using aria-labelledby on the `<button>` element and referencing the `<title>` element inside svg
+
+We will go with #3 option as it seems like simplest one.
+
+```html
+<button aria-label="Send message">
+   <svg data-icon aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+    <path d="M12 2C12.5523 2 13 2.44772 13 3V6C13 6.55228 12.5523 7 12 7C11.4477 7 11 6.55228 11 6V3C11 2.44772 11.4477 2 12 2ZM12 17C12.5523 17 13 17.4477 13 18V21C13 21.5523 12.5523 22 12 22C11.4477 22 11 21.5523 11 21V18C11 17.4477 11.4477 17 12 17ZM22 12C22 12.5523 21.5523 13 21 13H18C17.4477 13 17 12.5523 17 12C17 11.4477 17.4477 11 18 11H21C21.5523 11 22 11.4477 22 12ZM7 12C7 12.5523 6.55228 13 6 13H3C2.44772 13 2 12.5523 2 12C2 11.4477 2.44772 11 3 11H6C6.55228 11 7 11.4477 7 12ZM19.0711 19.0711C18.6805 19.4616 18.0474 19.4616 17.6569 19.0711L15.5355 16.9497C15.145 16.5592 15.145 15.9261 15.5355 15.5355C15.9261 15.145 16.5592 15.145 16.9497 15.5355L19.0711 17.6569C19.4616 18.0474 19.4616 18.6805 19.0711 19.0711ZM8.46447 8.46447C8.07394 8.85499 7.44078 8.85499 7.05025 8.46447L4.92893 6.34315C4.53841 5.95262 4.53841 5.31946 4.92893 4.92893C5.31946 4.53841 5.95262 4.53841 6.34315 4.92893L8.46447 7.05025C8.85499 7.44078 8.85499 8.07394 8.46447 8.46447ZM4.92893 19.0711C4.53841 18.6805 4.53841 18.0474 4.92893 17.6569L7.05025 15.5355C7.44078 15.145 8.07394 15.145 8.46447 15.5355C8.85499 15.9261 8.85499 16.5592 8.46447 16.9497L6.34315 19.0711C5.95262 19.4616 5.31946 19.4616 4.92893 19.0711ZM15.5355 8.46447C15.145 8.07394 15.145 7.44078 15.5355 7.05025L17.6569 4.92893C18.0474 4.53841 18.6805 4.53841 19.0711 4.92893C19.4616 5.31946 19.4616 5.95262 19.0711 6.34315L16.9497 8.46447C16.5592 8.85499 15.9261 8.85499 15.5355 8.46447Z">
+    </path>
+  </svg>
+</button>
+``` 
+
+<HTMLCSSPlayground resultOnly {...buttonWithIconOnly2} />
 
 
 ## Buttons with other components
 
-### Button Group
+Button group 
 
 ## Accessiblity
 

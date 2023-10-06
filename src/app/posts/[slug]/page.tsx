@@ -8,6 +8,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypePrettyCode from "rehype-pretty-code";
 import { getAllMdx, getMdxBySlug } from "@/lib/mdx";
 import { Component } from "@/components/Component";
+import { Heading } from "@/components";
 
 export async function generateStaticParams() {
   const posts = await getAllMdx<Post>("posts");
@@ -46,7 +47,7 @@ export default async function Post(params: any) {
 
   return (
     <div>
-      <h1 className="mt-8 text-6xl text-[color:var(--color-text)] mb-0">{post.title}</h1>
+      <Heading level="1">{post.title}</Heading>
       <main className="">
         <Component code={code} />
       </main>
