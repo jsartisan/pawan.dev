@@ -1,0 +1,39 @@
+.container {
+  width: 200%;
+  overflow: hidden;
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.outer-container {
+  position: absolute;
+  right: 0;
+}
+
+@media (width <= 600px) {
+ .outer-container {
+  display: none;
+ }
+}
+
+.mandala {
+  max-width: max-content;
+  animation: linear 200s infinite spin;
+}
+
+.avatar {
+  position: relative;
+  z-index: 10;
+  width: 300px;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(359deg);
+  }
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Volume2 } from "react-feather";
+import { Button } from "./Button";
 
 function PronouncePawan() {
   const [playing, setPlaying] = React.useState(false);
@@ -24,11 +24,7 @@ function PronouncePawan() {
     };
   }
 
-  return (
-    <button className="flex items-center">
-      <Volume2 className="w-5 h-5 text-gray-400 hover:text-gray-500" onClick={pronounce} />
-    </button>
-  );
+  return <Button icon="volume" variant="ghost" color="neutral" onClick={pronounce} />;
 }
 
 export default PronouncePawan;

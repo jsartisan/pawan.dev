@@ -2,12 +2,11 @@
   color: #000;
   font-size: 1rem;
   line-height: 2rem; 
+
+  @each $color in accent, neutral, negative, warning, positive  {
+    &[data-color="$(color)"] {
+      color: var(--color-fg-$(color));
+    }
+  }
 }
 
-.text[data-variant="info"] {
-  color: var(--color-fg-info)
-}
-
-.text[data-variant="neutral"] {
-  color: var(--color-fg-neutral)
-}

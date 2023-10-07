@@ -4,15 +4,15 @@ import styles from "./styles.module.css";
 
 export interface TextProps {
   children: React.ReactNode;
-  variant?: "accent" | "success" | "error" | "warning" | "info" | "assistive" | "neutral";
+  color?: "accent" | "positive" | "danger" | "warning" | "assistive" | "neutral";
   as?: React.ElementType;
 }
 
 function Text(props: TextProps) {
-  const { variant = "accent", as: Component = "div", children } = props;
+  const { color = "assistive", as: Component = "div", children } = props;
 
   return (
-    <Component data-variant={variant} className={styles.text}>
+    <Component data-color={color} className={styles.text}>
       {children}
     </Component>
   );

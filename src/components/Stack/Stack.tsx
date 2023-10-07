@@ -18,16 +18,18 @@ export function Stack(props: StackProps) {
   const { children, as: Component = "div", space = "1rem", ...rest } = props;
 
   return (
-    <Component
-      style={
-        {
-          "--space": `var(--spacing-${space})`,
-        } as React.CSSProperties
-      }
-      className={styles.stack}
-      {...rest}
-    >
-      {children}
-    </Component>
+    <div>
+      <Component
+        style={
+          {
+            "--space": `var(--spacing-${space})`,
+          } as React.CSSProperties
+        }
+        className={styles.stack}
+        {...rest}
+      >
+        {children}
+      </Component>
+    </div>
   );
 }

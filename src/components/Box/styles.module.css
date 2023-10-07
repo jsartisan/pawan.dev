@@ -1,0 +1,6 @@
+.box {
+  padding-inline: var(--padding-inline);
+  padding-block: var(--padding-block);
+  border: var(--border-width);
+  border-style: solid;
+}
