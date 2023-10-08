@@ -12,12 +12,14 @@ export default async function Home() {
       <div style={{ position: "relative" }}>
         <Cluster justify="space-between">
           <div style={{ position: "relative", zIndex: 100 }}>
-            <Stack space="1">
-              <Cluster>
+            <Stack space="3">
+              <Cluster align="center" space="3">
                 <Text color="neutral">puh · vuhn ku · maar</Text>
                 <PronouncePawan />
               </Cluster>
-              <Heading level="1">पवन कुमार</Heading>
+              <Heading level="1" style={{ marginTop: "8px" }}>
+                पवन कुमार
+              </Heading>
               <Text color="accent">Software Engineer</Text>
               <Text>Just another guy who edit text files for living.</Text>
             </Stack>

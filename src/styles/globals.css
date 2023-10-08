@@ -58,6 +58,7 @@
   --color-bd-focus: rgb(33.333% 23.922% 91.373%);
   --color-bd-neutral: rgb(37.869% 38.922% 47.553%);
   --color-bd-neutral-hover: rgb(49.162% 50.308% 59.345%);
+  --color-bd-neutral-subtle: rgb(80.262% 80.681% 83.577%);
   --color-bd-positive: rgb(6.7435% 63.436% 18.481%);
   --color-bd-positive-hover: rgb(26.362% 76.094% 31.718%);
   --color-bd-negative: rgb(83.108% 4.6651% 10.252%);
@@ -185,6 +186,9 @@
   --sizing-98: calc(98 * var(--root-unit));
   --sizing-99: calc(99 * var(--root-unit));
   --sizing-100: calc(100 * var(--root-unit));
+
+  --border-radius-0: 0;
+  --border-radius-1: calc(1 * var(--root-unit));
 
 }
 

@@ -24,5 +24,7 @@
   block-size: 100%;
 }
 
-
+.stack * + *[data-skip] {
+  margin-block: 0;
+}
 

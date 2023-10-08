@@ -4,12 +4,13 @@ import styles from "./styles.module.css";
 import { Icon } from "../Icon";
 import { IconProps } from "../Icon";
 
-type ButtonProps = {
+export type ButtonProps = {
   children?: React.ReactNode;
   color?: "accent" | "neutral" | "positive" | "negative" | "warning";
   icon?: IconProps["name"];
   isLoading?: boolean;
   variant?: "filled" | "outlined" | "ghost";
+  size?: "small" | "medium" | "large";
 } & React.ComponentPropsWithoutRef<"button">;
 
 const _Button = (props: ButtonProps, ref: React.LegacyRef<HTMLButtonElement>) => {
@@ -19,10 +20,8 @@ const _Button = (props: ButtonProps, ref: React.LegacyRef<HTMLButtonElement>) =>
     <button
       data-button=""
       data-color={color}
-      data-icon-button={icon ? "" : undefined}
       data-loading={isLoading ? "" : undefined}
       data-variant={variant}
-      draggable
       ref={ref}
       className={styles.button}
       {...rest}

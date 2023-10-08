@@ -2,14 +2,13 @@ import React from "react";
 
 import styles from "./styles.module.css";
 
-export interface TextProps {
-  children: React.ReactNode;
-  color?: "accent" | "positive" | "danger" | "warning" | "assistive" | "neutral";
+export type TextProps = {
+  color?: "default" | "accent" | "positive" | "danger" | "warning" | "assistive" | "neutral";
   as?: React.ElementType;
-}
+} & React.ComponentPropsWithoutRef<"p">;
 
 function Text(props: TextProps) {
-  const { color = "assistive", as: Component = "div", children } = props;
+  const { color = "default", as: Component = "p", children } = props;
 
   return (
     <Component data-color={color} className={styles.text}>

@@ -2,7 +2,7 @@ import * as React from "react";
 import { Post } from "@/types";
 import { getAllMdx, getMdxBySlug } from "@/lib/mdx";
 import { Component } from "@/components/Component";
-import { Heading, Stack } from "@/components";
+import { Heading, Prose, Stack } from "@/components";
 
 export async function generateStaticParams() {
   const posts = await getAllMdx<Post>("posts");
@@ -18,14 +18,12 @@ export default async function Post(params: any) {
   const { code, ...post } = await getMdxBySlug<Post>("posts", params.params.slug);
 
   return (
-    <div>
+    <Stack space="6">
       <Heading level="1">{post.title}</Heading>
-      <main className="">
-        <Stack space="4">
-          <Component code={code} />
-        </Stack>
-      </main>
-    </div>
+      <Prose>
+        <Component code={code} />
+      </Prose>
+    </Stack>
   );
 }
 

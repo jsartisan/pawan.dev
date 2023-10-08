@@ -1,8 +1,14 @@
 import React from "react";
-import { Volume2 } from "react-feather";
+import { Volume2, Edit } from "react-feather";
+
+const ICON = {
+  volume: <Volume2 />,
+  edit: <Edit />,
+  none: null,
+};
 
 export type IconProps = {
-  name: "volume" | "pencil" | "none";
+  name: keyof typeof ICON;
   "aria-label"?: string;
   role?: string;
   className?: string;
@@ -19,16 +25,11 @@ function Icon(props: IconProps) {
     ...otherProps
   } = props;
 
-  const icon = {
-    volume: <Volume2 />,
-    pencil: <Volume2 />,
-  };
-
   const ariaHidden = !ariaHiddenProp ? undefined : ariaHiddenProp;
 
   if (name == "none") return null;
 
-  return React.cloneElement(icon[name], {
+  return React.cloneElement(ICON[name], {
     ...otherProps,
     focusable: "false",
     "aria-label": ariaLabel,

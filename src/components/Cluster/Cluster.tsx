@@ -22,7 +22,7 @@ export function Cluster(props: ClusterProps) {
     <div
       style={
         {
-          "--gap": space ?? "1rem",
+          "--space": `var(--spacing-${space})`,
           "--justify": justify ?? "flex-start",
           "--align": align ?? "flex-start",
         } as React.CSSProperties

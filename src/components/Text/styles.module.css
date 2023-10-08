@@ -1,7 +1,7 @@
 .text {
-  color: #000;
+  color: var(--color-fg);
   font-size: 1rem;
-  line-height: 2rem; 
+  line-height: 1.5rem;
 
   @each $color in accent, neutral, negative, warning, positive  {
     &[data-color="$(color)"] {

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Button } from "./Button";
+import { IconButton } from "./IconButton";
 
 function PronouncePawan() {
   const [playing, setPlaying] = React.useState(false);
@@ -24,7 +24,7 @@ function PronouncePawan() {
     };
   }
 
-  return <Button icon="volume" variant="ghost" color="neutral" onClick={pronounce} />;
+  return <IconButton icon="volume" variant="ghost" color="neutral" size="small" onClick={pronounce} />;
 }
 
 export default PronouncePawan;

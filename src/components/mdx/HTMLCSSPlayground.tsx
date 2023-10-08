@@ -4,7 +4,6 @@ import clsx from "clsx";
 import { Edit } from "react-feather";
 import { tomorrow } from "thememirror";
 import { basicSetup } from "codemirror";
-import "@/styles/playground/html-css.css";
 import { EditorView } from "@codemirror/view";
 import { EditorState, Compartment } from "@codemirror/state";
 import compilePlayground from "@/lib/playground";

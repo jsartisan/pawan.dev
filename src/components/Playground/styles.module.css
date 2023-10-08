@@ -1,0 +1,70 @@
+.playground {
+  margin-block: var(--spacing-6);
+
+  & main {
+    border-radius: var(--border-radius-1);
+    display: flex;
+    flex-direction: column;
+  }
+
+  &[data-result-only] [data-editor] {
+    display: none;
+  }
+
+  /**
+  * ----------------------------------------------------------------------------
+  * CODE
+  *-----------------------------------------------------------------------------
+  */
+  & [data-code] {
+    border: 1px solid var(--color-bd-neutral-subtle);
+    border-top: 0px;
+    height: 200px;
+    max-width: 100%;
+    overflow-y: auto;
+    overflow-x: auto;
+  }
+
+  & [data-code][data-hidden] {
+    display: none;
+  }
+
+  & div[class^="cm-editor"] {
+    height: 100%;
+  }
+
+  /**
+  * ----------------------------------------------------------------------------
+  * EDIT AVTION
+  *-----------------------------------------------------------------------------
+  */
+  & [data-edit-action] {
+    display: none;
+    position: absolute;
+    top: var(--spacing-2);
+    right: var(--spacing-2);
+  }
+
+  & [data-result]:hover [data-edit-action] {
+    display: block;
+  }
+
+  /**
+  * ----------------------------------------------------------------------------
+  * IFRAME
+  *-----------------------------------------------------------------------------
+  */
+  & [data-iframe] {
+    margin: 0;
+    border-radius: var(--border-radius-1);
+    width: -webkit-fill-available;
+    height: 100%;
+    padding: 0.5rem;
+    border: 1px solid var(--color-bd-neutral-subtle);
+    border-top: 0px;
+  }
+
+  &[data-result-only] [data-iframe] {
+    border-top: 1px solid var(--color-bd-neutral-subtle);
+  }
+}

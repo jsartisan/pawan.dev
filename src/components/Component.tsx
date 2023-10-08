@@ -4,11 +4,10 @@ import dynamic from "next/dynamic";
 import React, { useMemo } from "react";
 import { CodePen } from "@/components/mdx/Codepen";
 import { getMDXComponent } from "mdx-bundler/client";
-import { Playground } from "@/components/mdx/Playground";
 import { Callout } from "@/components/mdx/Callout";
-import { Heading } from "@/components";
+import { Heading, Text } from "@/components";
 
-const DynamicHTMLCSSPlayground = dynamic(() => import("./mdx/HTMLCSSPlayground").then((mod) => mod.HTMLCSSPlayground), {
+const DynamicHTMLCSSPlayground = dynamic(() => import("./Playground").then((mod) => mod.Playground), {
   ssr: false,
   loading: () => <div>Loading...</div>,
 });
@@ -20,9 +19,11 @@ function Component(props: any) {
     <Comp
       components={{
         CodePen,
-        Playground,
         Callout,
+        p: ({ color, ...rest }) => <Text color="default" {...rest} />,
+        h1: (props) => <Heading data-blog="" level="1" {...props} />,
         h2: (props) => <Heading data-blog="" level="2" {...props} />,
+        h3: (props) => <Heading data-blog="" level="3" {...props} />,
         HTMLCSSPlayground: DynamicHTMLCSSPlayground,
       }}
     />

@@ -1,7 +1,7 @@
 .cluster {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--gap);
+  gap: var(--space);
   justify-content: var(--justify);
   align-items: var(--align);
 }
