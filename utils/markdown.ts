@@ -1,9 +1,10 @@
 import { bundleMDX } from "mdx-bundler";
 import { visit } from "unist-util-visit";
 
-export const bundleMarkdown = async (source: string) => {
+export const bundleMarkdown = async (source: string, cwd?: string) => {
   return await bundleMDX({
     source: source,
+    cwd,
     mdxOptions(options) {
       options.remarkPlugins = [...(options.remarkPlugins ?? [])];
       options.rehypePlugins = [

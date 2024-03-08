@@ -14,6 +14,7 @@ import {
   JavascriptColorIcon,
 } from "../icons";
 import { VariantProps, cva } from "class-variance-authority";
+import { SystemIcon } from "../icons/SystemIcon";
 
 export type IconProps = {
   name:
@@ -43,7 +44,9 @@ export type IconProps = {
     | "play"
     | "code"
     | "file-text"
-    | "caret-down";
+    | "caret-down"
+    | "system"
+    | "info";
   className?: string;
 } & VariantProps<typeof iconVariants>;
 
@@ -145,6 +148,12 @@ const Icon = React.forwardRef<SVGSVGElement, IconProps>(({ className, size, name
       break;
     case "caret-down":
       icon = RadixIcon.CaretDownIcon;
+      break;
+    case "system":
+      icon = SystemIcon;
+      break;
+    case "info":
+      icon = RadixIcon.InfoCircledIcon;
       break;
     default:
       icon = RadixIcon.Pencil1Icon;

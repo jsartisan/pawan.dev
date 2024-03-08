@@ -3,6 +3,8 @@ import { TESTS_TEMPLATE } from "./tests";
 import { REACT_TEMPLATE } from "./react";
 import { SVELTE_TEMPLATE } from "./svelte";
 import { VANILLA_TEMPLATE } from "./vanilla";
+import { VANILLA_TYPESCRIPT_TEMPLATE } from "./vanilla-typescript";
+import { TEST_TYPESCRIPT_TEMPLATE } from "./tests-ts";
 
 export const TEMPLATES = {
   vue: VUE_TEMPLATE,
@@ -10,4 +12,6 @@ export const TEMPLATES = {
   svelte: SVELTE_TEMPLATE,
   vanilla: VANILLA_TEMPLATE,
   javascript: TESTS_TEMPLATE,
+  "tests-ts": TEST_TYPESCRIPT_TEMPLATE,
+  "vanilla-typescript": VANILLA_TYPESCRIPT_TEMPLATE,
 };

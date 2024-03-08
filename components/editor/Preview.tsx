@@ -6,7 +6,6 @@ import { cn } from "@/utils/helpers";
 import { useEffect, useState } from "react";
 import { SupportedTemplates } from "@/types";
 import { TEMPLATES } from "@/templates";
-import { memo } from "react";
 
 type PreviewProps = {
   className?: string;
@@ -58,6 +57,4 @@ function Preview(props: PreviewProps) {
   );
 }
 
-const MemoizedPreview = memo(Preview);
-
-export default MemoizedPreview;
+export default Preview;

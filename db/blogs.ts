@@ -28,7 +28,7 @@ export const getAllBlogs = (): Blog[] => {
 export const getBlogBySlug = async (slug: string) => {
   const source = fs.readFileSync(path.join(CONTENT_PATH, "blog", `${slug}/index.md`), "utf8");
 
-  const { code, frontmatter } = await bundleMarkdown(source);
+  const { code, frontmatter } = await bundleMarkdown(source, path.join(CONTENT_PATH, "blog", `${slug}`));
 
   return {
     ...frontmatter,

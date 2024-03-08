@@ -1,10 +1,14 @@
 import React from "react";
-import { SandpackFile } from "@codesandbox/sandpack-react";
+import { SandpackFile, SandpackPreview, SandpackProvider } from "@codesandbox/sandpack-react";
 
 import { CodeEditor } from "../editor/CodeEditor";
 import SandpackRoot from "../editor/SandpackRoot";
 import { TEMPLATES } from "@/templates";
 import { SupportedTemplates } from "@/types";
+import { useTheme } from "next-themes";
+import { cn } from "@/utils/helpers";
+import MemoizedPreview from "../editor/Preview";
+import { Card } from "../ui";
 
 type SandpackProps = {
   codeOnly?: boolean;
@@ -15,7 +19,8 @@ type SandpackProps = {
 };
 
 function Sandpack(props: SandpackProps) {
-  const { children, template = "react" } = props;
+  const { children, template = "react", previewOnly } = props;
+  const { resolvedTheme } = useTheme();
 
   // convert the children to an array
   const codeSnippets: any = React.Children.toArray(children);
@@ -75,11 +80,26 @@ function Sandpack(props: SandpackProps) {
   };
 
   return (
-    <div className="not-prose">
-      <SandpackRoot files={allFiles}>
-        <CodeEditor showTabs={false} />
-      </SandpackRoot>
-    </div>
+    <Card className="my-2 overflow-hidden">
+      <SandpackProvider
+        files={allFiles}
+        customSetup={{}}
+        key={Object.keys(allFiles).join("-")}
+        theme={resolvedTheme === "dark" ? "dark" : "light"}
+        options={{
+          classes: {
+            "sp-code-editor": "!bg-[var(--color-bg)] h-full",
+            "sp-wrapper": "!h-auto",
+            "sp-layout": "!bg-inherit !border-none h-full",
+            "sp-navigator": "!h-10 !border-b-[var(--color-border)]",
+            "sp-input": "!h-6 !rounded-[var(--radius)]",
+          },
+        }}
+      >
+        {!previewOnly && <CodeEditor showTabs={false} />}
+        <SandpackPreview showOpenNewtab showNavigator={false} showOpenInCodeSandbox={false} />
+      </SandpackProvider>
+    </Card>
   );
 }
 

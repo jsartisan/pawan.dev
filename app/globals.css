@@ -5,6 +5,7 @@
 @layer base {
   :root {
     --radius: 0.5rem;
+    --radius-1: 0.25rem;
 
     --navbar-height: 52px;
     --navbar-border: 1px;
@@ -17,10 +18,11 @@
     --color-bg-hover: color-mix(in srgb, var(--color-bg), black 5%);
     --color-bg-active: color-mix(in srgb, var(--color-bg), black 6%);
     --color-bg-selected: color-mix(in srgb, var(--color-bg), black 8%);
-    --color-bg-secondary: var(--ramp-grey-50);
+    --color-bg-secondary: var(--ramp-grey-100);
     --color-bg-accent: var(--ramp-blue-500);
     --color-bg-accent-hover: color-mix(in srgb, var(--color-bg-accent), white 10%);
     --color-bg-accent-active: color-mix(in srgb, var(--color-bg-accent), black 10%);
+    --color-bg-accent-subtle: color-mix(in srgb, var(--color-bg-accent), white 90%);
     --color-bg-neutral: var(--ramp-grey-100);
     --color-bg-neutral-hover: color-mix(in srgb, var(--color-bg-neutral), black 5%);
     --color-bg-neutral-subtle: color-mix(in srgb, var(--color-bg-neutral), white 5%);
@@ -39,7 +41,7 @@
     --color-fg: var(--ramp-grey-900);
     --color-fg-subtle: color-mix(in srgb, var(--color-fg) 70%, white 20%);
     --color-fg-onaccent: var(--ramp-white-1000);
-    --color-fg-accent: var(--ramp-blue-500);
+    --color-fg-accent: var(--ramp-blue-600);
     --color-fg-accent-strong: color-mix(in srgb, var(--color-fg-accent) black 20%);
     --color-fg-neutral: var(--ramp-grey-900);
     --color-fg-neutral-subtle: color-mix(in srgb, var(--color-fg-neutral), white 40%);
@@ -52,19 +54,20 @@
     --color-fg-question: var(--ramp-purple-900);
     --color-fg-quiz: var(--ramp-orange-900);
 
-    --color-border: var(--ramp-grey-300);
+    --color-border: var(--ramp-grey-200);
     --color-border-hover: color-mix(in srgb, var(--color-border) 80%, black 20%);
     --color-border-accent: var(--ramp-blue-500);
     --color-border-accent-subtle: color-mix(in srgb, var(--color-border-accent) 50%, transparent 20%);
   }
 
   .dark {
-    --color-bg: color-mix(in srgb, var(--ramp-grey-1000), 5% white);
+    --color-bg: var(--ramp-grey-900);
     --color-bg-hover: color-mix(in srgb, var(--color-bg) 100%, white 8%);
     --color-bg-active: color-mix(in srgb, var(--color-bg) 100%, white 10%);
     --color-bg-selected: color-mix(in srgb, var(--color-bg) 100%, white 12%);
-    --color-bg-secondary: var(--ramp-grey-1000);
+    --color-bg-secondary: color-mix(in srgb, var(--color-bg), 5% white);
     --color-bg-accent: var(--ramp-blue-500);
+    --color-bg-accent-subtle: color-mix(in srgb, var(--color-bg-accent) 50%, black 70%);
     --color-bg-neutral: color-mix(in srgb, var(--ramp-grey-100), 80% black);
     --color-bg-neutral-subtle: var(--ramp-grey-700);
     --color-bg-easy: color-mix(in srgb, var(--ramp-green-100), 80% black);
@@ -73,8 +76,9 @@
     --color-bg-question: color-mix(in srgb, var(--ramp-purple-100), 80% black);
     --color-bg-quiz: color-mix(in srgb, var(--ramp-orange-100), 80% black);
 
-    --color-fg: var(--ramp-white-1000);
+    --color-fg: var(--ramp-white-700);
     --color-fg-onaccent: var(--ramp-white-1000);
+    --color-fg-accent: var(--ramp-blue-300);
     --color-fg-neutral: color-mix(in srgb, var(--ramp-grey-900), white 80%);
     --color-fg-neutral-subtle: color-mix(in srgb, var(--color-fg-neutral), white 60%);
     --color-fg-easy: color-mix(in srgb, var(--ramp-green-900), 50% white);
@@ -261,4 +265,8 @@
   --ramp-yellow-800: #eba611;
   --ramp-yellow-900: #dd940e;
   --ramp-yellow-1000: #b86200;
+}
+
+.sp-editor-viewer .cm-editor {
+  background-color: var(--color-bg-secondary) !important;
 }

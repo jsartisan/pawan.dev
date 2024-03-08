@@ -92,11 +92,14 @@ module.exports = {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
       },
+      animationDuration: {
+        "200s": "200s",
+      },
     },
   },
   plugins: [
     require("@tailwindcss/typography"),
-    require("tailwindcss-animate"),
+    // require("tailwindcss-animate"),
     require("@savvywombat/tailwindcss-grid-areas"),
   ],
 };
