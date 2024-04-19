@@ -3,14 +3,13 @@
 import { memo } from "react";
 import { cn } from "@/utils/helpers";
 import { useEffect } from "react";
-import { CodeFile, Question } from "@/types";
+import { CodeFile } from "@/types";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SandpackCodeEditor, SandpackState, useSandpack } from "@codesandbox/sandpack-react";
 
 type Props = {
   files?: Record<string, CodeFile>;
   style?: React.CSSProperties;
-  question?: Question;
   className?: string;
   onChange?: (files: SandpackState["files"]) => void;
   showTabs?: boolean;

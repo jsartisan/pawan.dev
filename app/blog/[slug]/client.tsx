@@ -2,8 +2,6 @@
 
 import * as React from "react";
 import { MDXComponent } from "@/components/common/MDXComponent";
-import Footer from "@/components/layout/Footer";
-import { Card } from "@/components/ui";
 
 export default function Client(props: any) {
   const { blog } = props;
