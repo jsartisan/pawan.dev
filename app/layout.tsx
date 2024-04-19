@@ -16,8 +16,7 @@ const fontSans = FontSans({
 
 export const metadata: Metadata = {
   title: "Pawan Kumar",
-  description:
-    "Frontend Challenges is a collection of frontend interview questions and answers. It is designed to help you prepare for frontend interviews. It's free and open source.",
+  description: "Just another guy who edit text files for living.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
