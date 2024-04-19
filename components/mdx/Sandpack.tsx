@@ -1,14 +1,12 @@
-import React from "react";
-import { SandpackFile, SandpackPreview, SandpackProvider } from "@codesandbox/sandpack-react";
-
-import { CodeEditor } from "../editor/CodeEditor";
-import SandpackRoot from "../editor/SandpackRoot";
+import React, { useState } from "react";
+import { cn } from "@/utils/helpers";
+import { useTheme } from "next-themes";
 import { TEMPLATES } from "@/templates";
 import { SupportedTemplates } from "@/types";
-import { useTheme } from "next-themes";
-import { cn } from "@/utils/helpers";
-import MemoizedPreview from "../editor/Preview";
-import { Card } from "../ui";
+import { SandpackFile, SandpackPreview, SandpackProvider } from "@codesandbox/sandpack-react";
+
+import { Card, Icon, IconButton } from "../ui";
+import { CodeEditor } from "../editor/CodeEditor";
 
 type SandpackProps = {
   codeOnly?: boolean;
@@ -16,11 +14,15 @@ type SandpackProps = {
   readOnly?: boolean;
   template: SupportedTemplates;
   children: React.ReactElement;
+  orientation?: "horizontal" | "vertical";
 };
 
 function Sandpack(props: SandpackProps) {
-  const { children, template = "react", previewOnly } = props;
+  const { children, template = "react", previewOnly, orientation = "horizontal" } = props;
   const { resolvedTheme } = useTheme();
+  const [editorVisible, setEditorVisible] = useState(
+    previewOnly === undefined ? true : previewOnly === true ? false : true,
+  );
 
   // convert the children to an array
   const codeSnippets: any = React.Children.toArray(children);
@@ -89,18 +91,43 @@ function Sandpack(props: SandpackProps) {
         options={{
           classes: {
             "sp-code-editor": "!bg-[var(--color-bg)] h-full",
-            "sp-wrapper": "!h-auto",
+            "sp-wrapper": cn(
+              "!h-auto !grid",
+              orientation === "horizontal" ? "!grid-cols-[4fr,3fr]" : "!grid-rows-[auto,auto]",
+              !editorVisible && "!grid-cols-[1fr]",
+            ),
             "sp-layout": "!bg-inherit !border-none h-full",
             "sp-navigator": "!h-10 !border-b-[var(--color-border)]",
             "sp-input": "!h-6 !rounded-[var(--radius)]",
+            "sp-editor-viewer": "!bg-[var(--color-bg)]",
           },
         }}
       >
-        {!previewOnly && <CodeEditor showTabs={false} />}
-        <SandpackPreview showOpenNewtab showNavigator={false} showOpenInCodeSandbox={false} />
+        {editorVisible && <CodeEditor orientation={orientation} />}
+        <SandpackPreview
+          actionsChildren={
+            <>
+              {!editorVisible && (
+                <IconButton
+                  size="sm"
+                  variant="tertiary"
+                  onClick={() => {
+                    setEditorVisible((prev) => !prev);
+                  }}
+                >
+                  <Icon name="code" />
+                </IconButton>
+              )}
+            </>
+          }
+          showRefreshButton={false}
+          showOpenNewtab
+          showNavigator={false}
+          showOpenInCodeSandbox={false}
+        />
       </SandpackProvider>
     </Card>
   );
 }
 
-export { Sandpack };
+export default Sandpack;

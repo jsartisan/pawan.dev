@@ -19,7 +19,7 @@ const iconButtonVariants = cva(
       size: {
         default: "h-9 w-9 [&>svg]:h-5 [&>svg]:w-5",
         xs: "h-4 w-4 [&>svg]:h-3 [&>svg]:w-3",
-        sm: "h-6 w-6 [&>svg]:h-4 [&>svg]:w-4",
+        sm: "h-[2em] w-[2em] text-xs rounded-sm [&>svg]:h-[1.4em] [&>svg]:w-[1.4em]",
         lg: "h-10 w-10 [&>svg]:h-7 [&>svg]:w-7",
       },
     },

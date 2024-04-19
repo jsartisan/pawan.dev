@@ -5,7 +5,7 @@
 @layer base {
   :root {
     --radius: 0.5rem;
-    --radius-1: 0.25rem;
+    --radius-sm: 0.25rem;
 
     --navbar-height: 52px;
     --navbar-border: 1px;
@@ -268,5 +268,5 @@
 }
 
 .sp-editor-viewer .cm-editor {
-  background-color: var(--color-bg-secondary) !important;
+  background: var(--color-bg-secondary);
 }

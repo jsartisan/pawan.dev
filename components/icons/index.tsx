@@ -1,3 +1,4 @@
+export { VolumeIcon } from "./VolumeIcon";
 export { Layout1Icon } from "./Layout1Icon";
 export { Layout2Icon } from "./Layout2Icon";
 export { Layout3Icon } from "./Layout3Icon";

@@ -12,6 +12,7 @@ import {
   VanillaColorIcon,
   VueColorIcon,
   JavascriptColorIcon,
+  VolumeIcon,
 } from "../icons";
 import { VariantProps, cva } from "class-variance-authority";
 import { SystemIcon } from "../icons/SystemIcon";
@@ -46,7 +47,9 @@ export type IconProps = {
     | "file-text"
     | "caret-down"
     | "system"
-    | "info";
+    | "info"
+    | "volumne"
+    | "code";
   className?: string;
 } & VariantProps<typeof iconVariants>;
 
@@ -154,6 +157,12 @@ const Icon = React.forwardRef<SVGSVGElement, IconProps>(({ className, size, name
       break;
     case "info":
       icon = RadixIcon.InfoCircledIcon;
+      break;
+    case "volumne":
+      icon = VolumeIcon;
+      break;
+    case "code":
+      icon = RadixIcon.CodeIcon;
       break;
     default:
       icon = RadixIcon.Pencil1Icon;

@@ -4,8 +4,8 @@ export const VANILLA_TEMPLATE = {
   files: {
     ...commonFiles,
     "/index.js": {
-      code: `import "./styles.css";
-`,
+      code: `import "./styles.css";`,
+      hidden: true,
     },
     "/index.html": {
       code: `<!DOCTYPE html>
