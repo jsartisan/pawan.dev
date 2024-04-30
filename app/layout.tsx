@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <TooltipProvider>
             <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
               <Header />
-              <div className="mx-auto w-[calc(min(90ch,100%-4rem))]">{children}</div>
+              <div className="mx-auto w-[calc(min(1024px,100%-4rem))]">{children}</div>
             </ThemeProvider>
           </TooltipProvider>
         </LayoutProvider>

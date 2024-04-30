@@ -20,7 +20,7 @@ const buttonVariants = cva(
       },
       size: {
         default: "h-9 px-4 py-2 [&>svg]:h-5 [&>svg]:w-5",
-        sm: "h-[2em] rounded-[var(--radius-sm)] px-[0.6em] text-xs [&>svg]:h-[1.2em] [&>svg]:w-[1.em]",
+        sm: "h-[2em] rounded-sm px-[0.6em] text-xs [&>svg]:h-[1.2em] [&>svg]:w-[1.em]",
         lg: "h-10 rounded-md px-8 [&>svg]:h-7 [&>svg]:w-7",
       },
     },

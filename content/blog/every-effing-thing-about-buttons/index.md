@@ -6,11 +6,13 @@ tags: ['css', 'design-systems', 'button']
 status: published
 ---
 
+
 Buttons are everywhere on internet. They are so common that we even have a `button` html markup to create them. Creating a custom styled button may seem easy but many things goes into creating an accessible button that works for all states and usecases. So in this article, I will be sharing everything you probably need to know about creating buttons.
 
-Let's start with the default button.
 
-### The default Button
+## The default Button
+
+Let's start with the default button.
 
 In HTML, we can use the `<button>` tag to render out a button. It comes with some default styles which varies depending on the browser and platform you are on.
 
@@ -100,7 +102,7 @@ body {
 
 Be alertful when using`button` inside a form. A button without `type` attribute inside a `form` element acts as a submit button. To override this default behaviour, pass `type="button"`.
 
-#### Can we use a `div` to create a button?
+<b>Can we use a `div` to create a button?</b>
 
 Before we proceed, have you ever wondered if we can use a regular div as a button? If you think about it, a button is essentially an element that can be clicked. And you can achieve that with a regular div using the `onclick` handler, right? So, is it possible to use a `div` to create buttons? 
 
@@ -112,7 +114,7 @@ Before we proceed, have you ever wondered if we can use a regular div as a butto
 Check out the [article](https://benmyers.dev/blog/clickable-divs/) by Ben Myers for more detail around this topic.
 In my opinion, it's okay to built buttons with `div` as long as your button is accessible. The choice is yours.
 
-### Basic Styling
+## Basic Styling
 
 Let's reset the default styles that our browsers put on the buttons with a bit of CSS:
 
@@ -171,7 +173,6 @@ body {
 3. We added `cursor:pointer` explicity to indicate clickability for mouse users. Note that default buttons don't have cursor pointer as according to W3C specification, pointer cursor is meant for links.
 
 We will talking about `padding` separately in the "Buttons and Icons" section.
-
 
 ## Buttons and Icons
 

@@ -22,4 +22,5 @@ export type Blog = {
   tags: string[];
   code: string;
   emoji: string;
+  toc: any[];
 };

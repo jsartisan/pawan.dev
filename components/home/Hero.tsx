@@ -17,7 +17,7 @@ export function Hero() {
         <p className="text-base text-blue-600">Software Engineer</p>
         <p className="text-base">Just another guy who edit text files for living.</p>
       </div>
-      <div className="absolute right-0 hidden md:block">
+      <div className="absolute right-[15vw] hidden md:block">
         <div className="absolute left-[50%] top-[50%] w-[200%] translate-x-[-50%] translate-y-[-50%] overflow-hidden">
           <img src="/images/mandala.svg" alt="" className="w-max animate-[spin_200s_infinite] opacity-50" />
         </div>

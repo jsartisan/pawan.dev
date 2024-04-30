@@ -50,7 +50,9 @@ export const components = {
   },
   h2: (props: any) => <h2 className="not-prose mb-1 mt-8 text-2xl font-bold" {...props} />,
   h4: (props: any) => <h4 className=" mt-3 text-lg font-bold" {...props} />,
-  h3: (props: any) => <h3 className="mb-1 mt-2 text-xl font-bold" {...props} />,
+  h3: (props: any) => {
+    return <h3 className="mb-1 mt-2 text-xl font-bold" {...props} />;
+  },
   p: (props: any) => <p className="text-base leading-relaxed" {...props} />,
   h5: (props: any) => <h5 className="mt-2 text-base font-bold" {...props} />,
   ul: (props: any) => <ul className="my-2" {...props} />,
