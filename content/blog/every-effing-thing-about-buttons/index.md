@@ -6,7 +6,7 @@ tags: ['css', 'design-systems', 'button']
 status: published
 ---
 
-Buttons are everywhere on internet. They are so common that we even have a `button` html markup to create them. Creating a custom styled button may seem easy but many things goes into creating an accessible button that works for all states and usecases. So in this article, I will be sharing everything you probably need to know about creating buttons.
+Buttons are everywhere on the internet. They are so common that we even have a `button` HTML markup to create them. Creating a custom styled button may seem easy but many things go into creating an accessible button that works for all states and use cases. So in this article, I will be sharing everything you probably need to know about creating buttons.
 
 Let's start with the default button.
 
@@ -98,7 +98,7 @@ body {
 </Sandpack>
 
 
-Be alertful when using`button` inside a form. A button without `type` attribute inside a `form` element acts as a submit button. To override this default behaviour, pass `type="button"`.
+Be alert when using `button` inside a form. A button without a `type` attribute inside a `form` element acts as a submit button. To override this default behavior, pass `type="button"`.
 
 #### Can we use a `div` to create a button?
 
@@ -106,11 +106,11 @@ Before we proceed, have you ever wondered if we can use a regular div as a butto
 
 **Yes, you can** use a `div` as a button. However, there are several functionalities that buttons provide by default, which may require additional work when using a `div`:
 1. **Buttons are focusable**, while divs are not. To make divs focusable, you need to add the `tabindex` attribute.
-2. **Buttons can be triggered by pressing Enter or Space from the keyboard**. For divs, you would need to add a `keydown` event listener and check for the space or enter key.
+2. **Buttons can be triggered by pressing Enter or Space from the keyboard**. For divs, you would need to add a `keydown` event listener and check for the Space or Enter key.
 3. **Buttons announce their role as a button to assistive technology**. For divs, you would need to add the `role="button"` attribute.
 
-Check out the [article](https://benmyers.dev/blog/clickable-divs/) by Ben Myers for more detail around this topic.
-In my opinion, it's okay to built buttons with `div` as long as your button is accessible. The choice is yours.
+Check out the [article](https://benmyers.dev/blog/clickable-divs/) by Ben Myers for more detail about this topic.
+In my opinion, it's okay to build buttons with `div` as long as your button is accessible. The choice is yours.
 
 ### Basic Styling
 
@@ -165,21 +165,21 @@ body {
 ```
 </Sandpack>
 
-**Few things to note**:
-1. Values for `border-radius` and `font-weight` dependson the design choices.
+**A few things to note**:
+1. Values for `border-radius` and `font-weight` depend on the design choices.
 2. We added `border-color` color of transparent to override the default border color.
-3. We added `cursor:pointer` explicity to indicate clickability for mouse users. Note that default buttons don't have cursor pointer as according to W3C specification, pointer cursor is meant for links.
+3. We added `cursor:pointer` explicitly to indicate clickability for mouse users. Note that default buttons don't have a cursor pointer as according to W3C specification, a pointer cursor is meant for links.
 
-We will talking about `padding` separately in the "Buttons and Icons" section.
+We will talk about `padding` separately in the "Buttons and Icons" section.
 
 
 ## Buttons and Icons
 
-Before we talk about different styles and states of a button, Let's first talk about the relationship between buttons and icons because addition of icons inside buttons affects their size. The earlier we fix the sizing/layout, the better.
+Before we talk about the different styles and states of a button, Let's first talk about the relationship between buttons and icons because the addition of icons inside buttons affects their size. The earlier we fix the sizing/layout, the better.
 
 ### Buttons with Icon
 
-Let's be honest, Buttons without icons looks boring. So let's add the support for icon to our button. For the icon, We can use `svg` or `img` tag to render the icon. SVGs are better because they are scalable and we can change the color of svg using `fill` / `stroke` property.
+Let's be honest, Buttons without icons look boring. So let's add the support for icon to our button. For the icon, We can use `svg` or `img` tag to render the icon. SVGs are better because they are scalable and we can change the color of SVG using `fill` / `stroke` property.
 
 <Sandpack template="vanilla">
 ```html index.html active
@@ -226,7 +226,7 @@ body {
 ```
 </Sandpack>
 
-We will need to control the size of our icon. We will use `em` unit for this. Why? `em` unit is perfect for this usecase as using it, our icon will scale according to the size of the button's text. It help us later on when we will decide to add size variants.
+We will need to control the size of our icon. We will use the `em` unit for this. Why? `em` unit is perfect for this use case as using it, our icon will scale according to the size of the button's text. It helps us later on when we will decide to add size variants.
 
 ```css styles.css
 & [data-icon] {
@@ -235,7 +235,7 @@ We will need to control the size of our icon. We will use `em` unit for this. Wh
 }
 ```
 
-One important thing for icon's color is that the fill/stroke should be set to "currentColor", so that whatever color we use on buttons'text is reflected on the icon as well.
+One important thing for the icon's color is that the fill/stroke should be set to "currentColor", so that whatever color we use on buttons text is reflected on the icon as well.
 
 <Sandpack template="vanilla" previewOnly>
 ```html index.html
@@ -352,7 +352,7 @@ body {
 ```
 </Sandpack>
 
-This looks good but there is one tiny problem. The height of our button got increased due to the icon. We can fix it by adding by adding a constant height to our button so that button's height remains same even if a icon is used in it.
+This looks good but there is one tiny problem. The height of our button got increased due to the icon. We can fix it by adding a constant height to our button so that the button's height remains the same even if an icon is used in it.
 
 ```css styles.css
 button {
@@ -417,9 +417,9 @@ body {
 ```
 </Sandpack>
 
-Few things to note:
-1. We added `aria-hidden="true"` on the svg icon. Reason being the icon in button are mainly for decorative purpose and we don't want screen readers to annouce it when there is already a text available.
-2. We assigned `data-icon` attribute to our icon. This only acts a selector for our css.
+A few things to note:
+1. We added `aria-hidden="true"` on the SVG icon. The reason is that the icons in the button are mainly for decorative purposes and we don't want screen readers to announce it when there is already a text available.
+2. We assigned `data-icon` attribute to our icon. This only acts as a selector for our CSS.
 
 ### Buttons with Only Icon
 
@@ -495,15 +495,15 @@ body {
 </Sandpack>
 
 
-Ok now our icon button looks good. But there is one accessiblity issue. There is no text in our icon button. So we need a text which can be annouced to assistive technologies.
+Ok, now our icon button looks good. But there is one accessibility issue. There is no text in our icon button. So we need a text which can be announced to assistive technologies.
 There are around 5+ ways to address this issue as suggested by [Sara Soueidan](https://www.sarasoueidan.com/blog/accessible-icon-buttons/):
 1. Using a visually hidden text
-2. Using a visually hidden text with `hidden` prop and referencing it with `aria-describedby` attribute.
+2. Using a visually hidden text with a `hidden` prop and referencing it with `aria-describedby` attribute.
 3. Using aria-label on the `<button>` element
 4. Using aria-label on the `<svg>` icon element
 5. Using aria-labelledby on the `<button>` element and referencing the `<title>` element inside svg
 
-We will go with #3 option as it seems like simplest one.
+We will go with #3 option as it seems like the simplest one.
 
 ```html index.html
 <button data-label="Add to favorites" data-icon-button data-variant="filled" data-color="accent">
@@ -516,8 +516,8 @@ We will go with #3 option as it seems like simplest one.
 
 ## Size
 
-The need for buttons of different sizes is common. For e.g - You might want to use a smaller version of your button where the space is compact. 
-In this section, we will creating three size variants for our buttons - "small", "medium" ( default ) and "large". Let's define the markup first.
+The need for buttons of different sizes is common. For example - You might want to use a smaller version of your button where the space is compact. 
+In this section, we will be creating three size variants for our buttons - "small", "medium" ( default ), and "large". Let's define the markup first.
 
 ```html index.html
 <button data-size="small">Small</button>
@@ -525,7 +525,7 @@ In this section, we will creating three size variants for our buttons - "small",
 <button data-color="large">Large</button>
 ```
 
-One important thing to note is that we want to control two things for each size variants: `font-size` and sizing (`height` / `width` and `padding`).
+One important thing to note is that we want to control two things for each size variant: `font-size` and sizing (`height` / `width` and `padding`).
 
 Let's first add styles for one variant:
 
@@ -606,7 +606,7 @@ body {
 ```
 </Sandpack>
 
-We can improvise here. We are updating three values here to the size variant. Wouldn't be cool if we just update the font-size and everything else is updated as well? To do so, we can do use `em` unit for `padding` and `block-size`. ( I am telling you `em` is underated css unit).
+We can improvise here. We are updating three values here to the size variant. Wouldn't be cool if we just update the font-size and everything else is updated as well? To do so, we can do use `em` unit for `padding` and `block-size`. ( I am telling you `em` is underrated css unit).
 
 ```css styles.css
 button {
@@ -727,7 +727,7 @@ body {
 
 ## Colors
 
-Buttons as an element can have different jobs, and sometimes they're about doing important things, like deleting a record. So, it's crucial to make sure they're clear about what they do. One way to do this is by using semantic colors that can indicate the intent of the action. For e.g - we can use red tone color for destructive actions like "Delete Account" or "Cancel Subscription". This way, users would know what they're getting into before they click.
+Buttons as an element can have different jobs, and sometimes they're about doing important things, like deleting a record. So, it's crucial to make sure they're clear about what they do. One way to do this is by using semantic colors that can indicate the intent of the action. For e.g - we can use a red tone color for destructive actions like "Delete Account" or "Cancel Subscription". This way, users would know what they're getting into before they click.
 
 So, we will define multiple semantic colors for our button. You may not need all of them. Just include the one as per your needs.
 
@@ -843,14 +843,14 @@ body {
 </Sandpack>
 
 ### Background color vs Text color
-When deciding colors for buttons, make sure that there is enough contrast between background and text of the buton so that the text color is properly readable. Use [APCA contrast](https://www.achecks.org/apca-wcag-3-accessible-colour-contrast-checker/) guidelines for this.
+When deciding colors for buttons, make sure that there is enough contrast between the background and text of the buton so that the text color is properly readable. Use [APCA contrast](https://www.achecks.org/apca-wcag-3-accessible-colour-contrast-checker/) guidelines for this.
 
 
 ## Variants
 
-Apart from different intents of a button, Buttons can also have different priority. For e.g - Submit button in a form would have more priority then a cancel button. So they need to look different. The way we create the difference is by creating variants of different styles. For e.g - Filled Background button would hold more priroty than a outlined transaprent button. 
+Apart from the different intents of a button, Buttons can also have different priorities. For e.g - A submit button in a form would have more priority than a cancel button. So they need to look different. The way we create the difference is by creating variants of different styles. For e.g - Filled Background button would hold more priority than an outlined transparent button. 
 
-Usually, buttons variants are created with names like `primary`, `secondary`, or `tertiary`. But there's a better way: `filled`, `outlined`, and `ghost`. These names are way clearer - you can actually picture how your button will look!
+Usually, button variants are created with names like `primary`, `secondary`, or `tertiary`. But there's a better way: `filled`, `outlined`, and `ghost`. These names are way clearer - you can actually picture how your button will look!
 
 Here's the lowdown on each style's importance level:
 
@@ -858,7 +858,7 @@ Here's the lowdown on each style's importance level:
 - **Outlined**: Emphasize secondary or alternative actions. Outlined buttons utilize a border to delineate their shape while maintaining a less visually dominant presence compared to filled buttons.
 - **Ghost**:  Communicate subtle or less critical actions. Ghost buttons employ a transparent background and often rely solely on a border or text color for definition, making them visually understated.
 
-For each variant, we will need 5 semantic color styles. That is total of 15 styles for buttons if we do all the permutation and combinations.
+For each variant, we will need 5 semantic color styles. That is a total of 15 styles for buttons if we do all the permutations and combinations.
 
 <Sandpack template="vanilla">
 ```html index.html
@@ -1073,7 +1073,7 @@ button {
 
 ### Hover and Active State
 
-There should be a clear distinguishen between normal states vs hover/active (pressed) state. The difference can be showed by change in background color or by a subtle motion. CSS provides us pseudo selectors to target these states with `:hover` and `:active` selectors.
+There should be a clear distinction between normal states vs hover/active (pressed) states. The difference can be shown by the change in background color or by a subtle motion. CSS provides us pseudo selectors to target these states with `:hover` and `:active` selectors.
 
 ```css styles.css
 &, &[data-variant="filled"] {
@@ -1090,7 +1090,7 @@ There should be a clear distinguishen between normal states vs hover/active (pre
 }
 ```
 
-Similarly we can add the styles for other variants too.
+Similarly, we can add the styles for other variants too.
 
 <Sandpack template="vanilla">
 ```html index.html
@@ -1445,7 +1445,7 @@ That's a lot of styles! But it's worth it. Now, users can easily distinguish bet
 Also, if you are using `styled-components` or CSS modules, you can use a for loop to generate these styles.
 
 ### Focus State
-By default, `<button>` element comes with some focus styles that is dictated by browsers. So if you focus on any of the previous button above, you will see a some focus styles depending on the browser you are using. We can update the focus styles to match our design.
+By default, `<button>` element comes with some focus styles that is dictated by browsers. So if you focus on any of the previous buttons above, you will see some focus styles depending on the browser you are using. We can update the focus styles to match our design.
 
 ```css styles.css
 &:focus:not(:focus-visible) {
@@ -2152,7 +2152,7 @@ Passing the `disabled` attribute does two things for us:
 Note that using `disabled` attribute won't stop `:hover` or `:active` styles. They continue work as usual.
 
 Using `disabled` attribute may seem useful but there are one major problem with it. Special-abled people who use keyboard to navigate the websites will not be able to navigate to the button. Worse, they might not even know there exists a button that is disabled. So we have to make sure that we avoid using `disabled` attribute in our button. But wait, then how do we tell our users that the button is disabled without using `disabled` attribute? 🤔  
-Well, There are two solutions to this problem as suggested by [Sandrina Pereira](https://css-tricks.com/making-disabled-buttons-more-inclusive/).
+Well, there are two solutions to this problem as suggested by [Sandrina Pereira](https://css-tricks.com/making-disabled-buttons-more-inclusive/).
 
 #### Solution #1 Use tooltips
 
@@ -2165,7 +2165,7 @@ In this approach, we avoid using disabled attribute, instead pass a `aria-disabl
 }
 ```
 
-Note that using the `aria-disabled` does not actually do anything except helping us annoucing to assitive technologies that button is disabled. We can still click on button and trigger the onclick events. So we will need to tweak our onclick function so that nothing happens on click when button is disabled.
+Note that using the `aria-disabled` does not actually do anything except help us announce to assistive technologies that button is disabled. We can still click on the button and trigger the onclick events. So we will need to tweak our onclick function so that nothing happens on click when button is disabled.
 
 ```js index.js
 const onClick = () => {
@@ -2177,7 +2177,7 @@ const onClick = () => {
 }
 ```
 
-But wait, there is still one UX problem. We are not telling our users why the button is disabled. We can't simply leave our users guessing right? So to solve this, We can use tooltip on our button to tell users why the button is disabled. When using tooltips on button, we need to make sure we are using proper aria attributes to enhance the experience for assistive technologies.
+But wait, there is still one UX problem. We are not telling our users why the button is disabled. We can't simply leave our users guessing right? So to solve this, We can use a tooltip on our button to tell users why the button is disabled. When using tooltips on buttons, we need to make sure we are using proper aria attributes to enhance the experience for assistive technologies.
 
 
 <Sandpack template="vanilla">
@@ -2599,7 +2599,7 @@ body {
 ```
 </Sandpack>
 
-Our hover and active styles are still working . They shouldn't work on disabled buttons right?. So we will need to tweak our selector in our styles a bit.
+Our hover and active styles are still working. They shouldn't work on disabled buttons right?. So we will need to tweak our selector in our styles a bit.
 
 ```css styles.css
 button {
@@ -2998,7 +2998,7 @@ First, we need a to change structure of our button a little. We need to put our 
 </button>
 ```
 
-As we learnt in "Button with only Icon" section, screen readers can't tell from the icon what does it mean, We will use `aria-hidden` attribute on the icon span to hide the loader icon from screen readers.
+As we learned in "Button with only Icon" section, screen readers can't tell from the icon what does it mean, We will use `aria-hidden` attribute on the icon span to hide the loader icon from screen readers.
 
 So by default this loader will be hidden. 
 
@@ -4307,4 +4307,3 @@ body {
 
 
 Note in the above example, we didn't address what happens after async task is done and how to annouce it to the user. We will leave that for you to figure out  ( Hint: You will need a toast with aria-live attribute )
-
