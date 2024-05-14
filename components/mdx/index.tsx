@@ -55,9 +55,9 @@ export const components = {
   },
   p: (props: any) => <p className="text-base leading-relaxed" {...props} />,
   h5: (props: any) => <h5 className="mt-2 text-base font-bold" {...props} />,
-  ul: (props: any) => <ul className="my-2" {...props} />,
-  ol: (props: any) => <ol className="my-2" {...props} />,
-  li: (props: any) => <li className="list-item list-outside list-disc text-base leading-relaxed " {...props} />,
+  ul: (props: any) => <ul className="" {...props} />,
+  ol: (props: any) => <ol className="" {...props} />,
+  li: (props: any) => <li className="list-item list-inside list-disc text-base leading-relaxed " {...props} />,
   code: (props: any) => (
     <code
       className="not-prose rounded-[var(--radius-1)] bg-[var(--color-bg-accent-subtle)] px-1 py-0.5 text-[var(--color-fg-accent)]"

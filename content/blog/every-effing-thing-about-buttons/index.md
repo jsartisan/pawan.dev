@@ -6,13 +6,18 @@ tags: ['css', 'design-systems', 'button']
 status: published
 ---
 
+So recently I was working on a design system for a project and I realized that buttons are not that simple as they seem. There are so many things that goes into creating an accessible button. From different states to different sizes, colors and variants, there are so many things to consider. So I thought why not write an article on it. So here it is.
 
-Buttons are everywhere on internet. They are so common that we even have a `button` html markup to create them. Creating a custom styled button may seem easy but many things goes into creating an accessible button that works for all states and usecases. So in this article, I will be sharing everything you probably need to know about creating buttons.
+In this article, we will be talking about different aspects of buttons. We will be creating a button component from scratch. We will be talking about different states, sizes, colors, variants and icons in buttons. At an high level, our button should have following features: 
 
+- Icon support
+- Different sizes (Small, Medium, Large)
+- Different colors (Accent, Positive, Negative, Neutral, Warning)
+- Different variants (Filled, Outlined, Ghost)
+- Different states (Active, Hover, Focus, Disabled, Loading)
+Let's start with the basics.
 
 ## The default Button
-
-Let's start with the default button.
 
 In HTML, we can use the `<button>` tag to render out a button. It comes with some default styles which varies depending on the browser and platform you are on.
 
@@ -57,7 +62,7 @@ body {
 
 Apart from the regular buttons, there are also few types of input buttons:
 
-<Sandpack template="vanilla">
+<Sandpack template="vanilla" orientation="vertical">
 ```js index.html active
 <!DOCTYPE html>
 <html>
@@ -90,21 +95,26 @@ html, body {
 body {
   height: 100%;
   width: 100%;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex-direction: column;
+  flex-direction: row;
+  flex-wrap: wrap;
+  padding: 4rem;
   gap: 1rem;
+  box-sizing: border-box;
 }
 ```
 </Sandpack>
 
 
-Be alertful when using`button` inside a form. A button without `type` attribute inside a `form` element acts as a submit button. To override this default behaviour, pass `type="button"`.
+<Callout title="Note">
+One important note about using `button` inside a form. A button without `type` attribute inside a `form` element acts as a submit button. To override this default behaviour, pass `type="button"`.
+</Callout>
 
-<b>Can we use a `div` to create a button?</b>
+### Can we use a div as a button?
 
-Before we proceed, have you ever wondered if we can use a regular div as a button? If you think about it, a button is essentially an element that can be clicked. And you can achieve that with a regular div using the `onclick` handler, right? So, is it possible to use a `div` to create buttons? 
+Have you ever wondered if we can use a regular div as a button? If you think about it, a button is essentially just an element that can be clicked. And you can achieve that with a regular div using the `onclick` handler, right? So, is it possible to use a `div` to create buttons? 
 
 **Yes, you can** use a `div` as a button. However, there are several functionalities that buttons provide by default, which may require additional work when using a `div`:
 1. **Buttons are focusable**, while divs are not. To make divs focusable, you need to add the `tabindex` attribute.
@@ -113,6 +123,7 @@ Before we proceed, have you ever wondered if we can use a regular div as a butto
 
 Check out the [article](https://benmyers.dev/blog/clickable-divs/) by Ben Myers for more detail around this topic.
 In my opinion, it's okay to built buttons with `div` as long as your button is accessible. The choice is yours.
+
 
 ## Basic Styling
 
@@ -162,25 +173,25 @@ body {
   justify-content: center;
   gap: 1rem;
 }
-
-
 ```
 </Sandpack>
 
 **Few things to note**:
-1. Values for `border-radius` and `font-weight` dependson the design choices.
-2. We added `border-color` color of transparent to override the default border color.
+1. Values for `border-radius` and `font-weight` depends on the design choices. Use the values that fits your design.
+2. We added `border-color` color of transparent to override the default border color. There is an important another reason for this. Later on, we will be adding different variants of buttons like `filled`, `outlined` and `ghost`. For `outlined` buttons, we will be using border color. So, we are setting the default border color to transparent so that height and width of the button remains same when we switch to `outlined` variant. Read more about this [here](https://bradfrost.com/blog/post/transparent-borders/).
 3. We added `cursor:pointer` explicity to indicate clickability for mouse users. Note that default buttons don't have cursor pointer as according to W3C specification, pointer cursor is meant for links.
-
-We will talking about `padding` separately in the "Buttons and Icons" section.
-
-## Buttons and Icons
+4. Put a pin on the `padding` value for now. We will be talking about `padding` separately in the "Buttons and Icons" section.
 
 Before we talk about different styles and states of a button, Let's first talk about the relationship between buttons and icons because addition of icons inside buttons affects their size. The earlier we fix the sizing/layout, the better.
 
+## Buttons and Icons
+
+There are two types of buttons that goes with icons: Buttons with icons and Buttons with only icons ( also known as Icon buttons ). Let's talk about them one by one.
+
 ### Buttons with Icon
 
-Let's be honest, Buttons without icons looks boring. So let's add the support for icon to our button. For the icon, We can use `svg` or `img` tag to render the icon. SVGs are better because they are scalable and we can change the color of svg using `fill` / `stroke` property.
+Buttons with icons are very common. They are used to indicate the action that the button will perform. For e.g - a button with a trash icon will indicate that the button will delete something.
+Now to add an icon, We can use `svg` or `img` tag. SVGs are better because they are scalable and also, we can change the color of svg using `fill` / `stroke` property which is not possible with `img` tag.
 
 <Sandpack template="vanilla">
 ```html index.html active
@@ -204,7 +215,6 @@ button {
   font-weight: 600;
   border-width: 1px;
   padding: 8px 12px;
-  border-style: solid;
   border-color: transparent;
   cursor: pointer; 
 }
@@ -227,7 +237,10 @@ body {
 ```
 </Sandpack>
 
-We will need to control the size of our icon. We will use `em` unit for this. Why? `em` unit is perfect for this usecase as using it, our icon will scale according to the size of the button's text. It help us later on when we will decide to add size variants.
+One important thing to note before we proceed further that we are using `stroke="currentColor"` and `fill="none"` in the svg. This is because we want to change the color of the icon using the `color` property of the button. If we use `fill="currentColor"`, the color of the icon will be same as the color of the text of the button.
+
+The icon size is out of control. We need to control it. For this, we can use `em` unit. Why `em`? If you think about it, `em` unit is actually perfect for this usecase as using it, our icon will scale according to the size of the button's text. It help us later on too when we will decide to add size variants.
+
 
 ```css styles.css
 & [data-icon] {
@@ -235,8 +248,7 @@ We will need to control the size of our icon. We will use `em` unit for this. Wh
   height: 1.2em;
 }
 ```
-
-One important thing for icon's color is that the fill/stroke should be set to "currentColor", so that whatever color we use on buttons'text is reflected on the icon as well.
+We are using `data-icon` attribute to target the icon. You can use class as well to target the icon.
 
 <Sandpack template="vanilla" previewOnly>
 ```html index.html
@@ -289,7 +301,7 @@ body {
 ```
 </Sandpack>
 
-That does not look alright. Our icon is not centered. We can fix the layout with `flex`.
+That still does not look alright. Our icon is not centered. We can fix the layout with `flex`.
 
 ```css styles.css
 button {
@@ -353,7 +365,7 @@ body {
 ```
 </Sandpack>
 
-This looks good but there is one tiny problem. The height of our button got increased due to the icon. We can fix it by adding by adding a constant height to our button so that button's height remains same even if a icon is used in it.
+This looks good but there is one tiny problem. The height of our button got increased due to the addition of icon. We can fix it by adding by adding a constant height to our button so that button's height remains same even if an icon is used in it.
 
 ```css styles.css
 button {
@@ -362,6 +374,16 @@ button {
   ...
 }
 ```
+Since we added a fixed height to our button, we can remove the vertical padding from our button. We can use `padding-inline` instead of `padding` to keep the horizontal padding.
+
+```css styles.css
+button {
+  ...
+  padding-inline: 12px;
+  ...
+}
+```
+
 
 <Sandpack template="vanilla" previewOnly>
 ```html index.html
@@ -389,8 +411,7 @@ button {
   border-radius: 6px;
   font-weight: 600;
   border-width: 1px;
-  padding: 8px 12px;
-  border-style: solid;
+  padding-inline: 12px;
   border-color: transparent;
   cursor: pointer;
 
@@ -418,9 +439,7 @@ body {
 ```
 </Sandpack>
 
-Few things to note:
-1. We added `aria-hidden="true"` on the svg icon. Reason being the icon in button are mainly for decorative purpose and we don't want screen readers to annouce it when there is already a text available.
-2. We assigned `data-icon` attribute to our icon. This only acts a selector for our css.
+A note on accessiblity: We have to add `aria-hidden="true"` on the svg icon. Reason being the icon in button are mainly for decorative purpose and we don't want screen readers to annouce it when there is already a text available.
 
 ### Buttons with Only Icon
 
@@ -460,8 +479,7 @@ button {
   border-radius: 6px;
   font-weight: 600;
   border-width: 1px;
-  padding: 8px 12px;
-  border-style: solid;
+  padding-inline: 12px;
   border-color: transparent;
 
   & [data-icon] {
@@ -607,7 +625,7 @@ body {
 ```
 </Sandpack>
 
-We can improvise here. We are updating three values here to the size variant. Wouldn't be cool if we just update the font-size and everything else is updated as well? To do so, we can do use `em` unit for `padding` and `block-size`. ( I am telling you `em` is underated css unit).
+We can improvise here. We are updating three values here to the size variant. Wouldn't be cool if we just update the font-size and everything else is updated as well? To do so, we can do use `em` unit for `padding` and `block-size`. ( I am telling you `em` is an underated css unit).
 
 ```css styles.css
 button {
@@ -843,8 +861,9 @@ body {
 ```
 </Sandpack>
 
-### Background color vs Text color
+<Callout title="Background color vs Text color">
 When deciding colors for buttons, make sure that there is enough contrast between background and text of the buton so that the text color is properly readable. Use [APCA contrast](https://www.achecks.org/apca-wcag-3-accessible-colour-contrast-checker/) guidelines for this.
+</Callout>
 
 
 ## Variants
@@ -1443,7 +1462,55 @@ button {
 </Sandpack>
 
 That's a lot of styles! But it's worth it. Now, users can easily distinguish between different buttons and their actions. 
-Also, if you are using `styled-components` or CSS modules, you can use a for loop to generate these styles.
+
+<Callout title="Simplying the code">
+Also, if you are using `styled-components` or CSS modules, you can use a for loop to generate these styles. For e.g - With CSS modules and with the help of few plugins, you can do something like this:
+
+```css styles.css
+@value colors: accent, neutral, negative, warning, positive;
+
+@each $color in colors {
+  &[data-variant="filled"][data-color="$(color)"] {
+    background-color: var(--color-bg-$(color));
+    color: var(--color-fg-on-$(color));
+
+    &:hover:not([data-loading]) {
+      background-color: var(--color-bg-$(color)-hover);
+    }
+
+    &:active:not([data-loading]) {
+      background-color: var(--color-bg-$(color)-active);
+    }
+  }
+
+  &[data-variant="outlined"][data-color="$(color)"] {
+    background-color: transparent;
+    color: var(--color-fg-$(color));
+
+    &:hover:not([data-loading]) {
+      background-color: var(--color-bg-$(color)-subtle-hover);
+    }
+
+    &:active:not([data-loading]) {
+      background-color: var(--color-bg-$(color)-subtle-active);
+    }
+  }
+
+  &[data-variant="ghost"][data-color="$(color)"] {
+    background: transparent;
+    color: var(--color-fg-$(color));
+
+    &:hover:not([data-loading]) {
+      background: var(--color-bg-$(color)-subtle-hover);
+    }
+
+    &:active:not([data-loading]) {
+      background: var(--color-bg-$(color)-subtle-active);
+    }
+  }
+}
+```
+</Callout>
 
 ### Focus State
 By default, `<button>` element comes with some focus styles that is dictated by browsers. So if you focus on any of the previous button above, you will see a some focus styles depending on the browser you are using. We can update the focus styles to match our design.

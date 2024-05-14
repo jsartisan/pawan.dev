@@ -12,9 +12,12 @@ const Callout: React.FC<CalloutProps> = (props: CalloutProps) => {
   const { title, children, variant } = props;
 
   return (
-    <Alert variant={variant}>
-      <Icon name="info" className="text-[var(--color-fg-accent)]" />
-      {title && <AlertTitle>{title}</AlertTitle>}
+    <Alert variant={variant} className="my-4 border-[var(--color-border-accent)] bg-[var(--color-bg-accent-subtle)]">
+      {title && (
+        <AlertTitle className="flex items-center gap-2">
+          <Icon name="info" className="text-[var(--color-fg-accent)]" /> {title}
+        </AlertTitle>
+      )}
       <AlertDescription>{children}</AlertDescription>
     </Alert>
   );
