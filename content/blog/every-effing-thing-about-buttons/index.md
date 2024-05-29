@@ -6,7 +6,7 @@ tags: ['css', 'design-systems', 'button']
 status: published
 ---
 
-So recently I was working on a design system for a project and I realized that buttons are not that simple as they seem. There are so many things that goes into creating an accessible button. From different states to different sizes, colors and variants, there are so many things to consider. So I thought why not write an article on it. So here it is.
+So recently I was working on a design system for a project and  while working on the button component I realized that buttons are not that simple as they seem. There are so many things that goes into creating an accessible button. From different states to different sizes, colors and variants, there are so many things to consider. So I thought why not write an article on it. So here it is.
 
 In this article, we will be talking about different aspects of buttons. We will be creating a button component from scratch. We will be talking about different states, sizes, colors, variants and icons in buttons. At an high level, our button should have following features: 
 
@@ -19,7 +19,7 @@ Let's start with the basics.
 
 ## The default Button
 
-In HTML, we can use the `<button>` tag to render out a button. It comes with some default styles which varies depending on the browser and platform you are on.
+In HTML, we can use the `<button>` tag to render out a button. The default button comes with some default styles which varies depending on the browser and platform you are on.
 
 <Sandpack template="vanilla" orientation="vertical">
 ```js index.html active
@@ -109,7 +109,7 @@ body {
 
 
 <Callout title="Note">
-One important note about using `button` inside a form. A button without `type` attribute inside a `form` element acts as a submit button. To override this default behaviour, pass `type="button"`.
+Using `button` inside a form. A button without `type` attribute inside a `form` element acts as a submit button. To override this default behaviour, pass `type="button" to your button`.
 </Callout>
 
 ### Can we use a div as a button?
@@ -127,7 +127,7 @@ In my opinion, it's okay to built buttons with `div` as long as your button is a
 
 ## Basic Styling
 
-Let's reset the default styles that our browsers put on the buttons with a bit of CSS:
+Let's reset the default styles that our browsers put on the buttons:
 
 <Sandpack template="vanilla">
 ```html index.html active
@@ -179,7 +179,7 @@ body {
 **Few things to note**:
 1. Values for `border-radius` and `font-weight` depends on the design choices. Use the values that fits your design.
 2. We added `border-color` color of transparent to override the default border color. There is an important another reason for this. Later on, we will be adding different variants of buttons like `filled`, `outlined` and `ghost`. For `outlined` buttons, we will be using border color. So, we are setting the default border color to transparent so that height and width of the button remains same when we switch to `outlined` variant. Read more about this [here](https://bradfrost.com/blog/post/transparent-borders/).
-3. We added `cursor:pointer` explicity to indicate clickability for mouse users. Note that default buttons don't have cursor pointer as according to W3C specification, pointer cursor is meant for links.
+3. We added `cursor:pointer` explicity to indicate clickability for mouse users. Note that default buttons don't have cursor pointer. According to W3C specification, pointer cursor is meant for links.
 4. Put a pin on the `padding` value for now. We will be talking about `padding` separately in the "Buttons and Icons" section.
 
 Before we talk about different styles and states of a button, Let's first talk about the relationship between buttons and icons because addition of icons inside buttons affects their size. The earlier we fix the sizing/layout, the better.
@@ -439,11 +439,13 @@ body {
 ```
 </Sandpack>
 
-A note on accessiblity: We have to add `aria-hidden="true"` on the svg icon. Reason being the icon in button are mainly for decorative purpose and we don't want screen readers to annouce it when there is already a text available.
+<Callout title="aria-hidden for Icons">
+We have to add `aria-hidden="true"` on the svg icon. Reason being the icon in button are mainly for decorative purpose and we don't want screen readers to annouce it when there is already a text available.
+</Callout>
 
 ### Buttons with Only Icon
 
-Buttons with only icon are also very common. We can use the same approach as above but we will need to make sure our icon button is of fixed height and width, and these styles should only apply when the button is of type "icon button". To differentiate between normal button and icon button, we can add an attribute `data-icon-button` in case of icon buttons and add styles targeting `[data-icon-button]` attribute.
+Buttons with only icon (also known as Icon Buttons) are nothing but buttons with just icons. Icon buttons are preferred to be square. So we will need to make sure our icon button is of fixed height and width, and these styles should only apply when the button is of type "icon button". To differentiate between normal button and icon button, we can add an attribute `data-icon-button` in case of icon buttons and add styles targeting `[data-icon-button]` attribute.
 
 ```css styles.css
 &[data-icon-button] {
@@ -1463,8 +1465,8 @@ button {
 
 That's a lot of styles! But it's worth it. Now, users can easily distinguish between different buttons and their actions. 
 
-<Callout title="Simplying the code">
-Also, if you are using `styled-components` or CSS modules, you can use a for loop to generate these styles. For e.g - With CSS modules and with the help of few plugins, you can do something like this:
+<Callout title="Simplifying the code">
+Also, if you are using `styled-components` or CSS modules, you can use a loop to generate these styles. For e.g - With CSS modules and with the help of few plugins, you can do something like this:
 
 ```css styles.css
 @value colors: accent, neutral, negative, warning, positive;
@@ -1513,7 +1515,7 @@ Also, if you are using `styled-components` or CSS modules, you can use a for loo
 </Callout>
 
 ### Focus State
-By default, `<button>` element comes with some focus styles that is dictated by browsers. So if you focus on any of the previous button above, you will see a some focus styles depending on the browser you are using. We can update the focus styles to match our design.
+By default, `<button>` element comes with some focus styles that is dictated by the browsers. So if you focus on any of the previous button above, you will see a some focus styles depending on the browser you are using. We can update the focus styles to match our design.
 
 ```css styles.css
 &:focus:not(:focus-visible) {
@@ -1864,7 +1866,9 @@ body {
 ```
 </Sandpack>
 
-Note how we used `:focus-visible` pseudo selector instead of `:focus`. The reason is that for buttons, `:focus-visible` gets active when button receives focus using keyboard whereas `:focus` gets active when button receives focus even on clicking. [Read more about :focus-visible](https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible#focus_vs_focus-visible)
+<Callout title="focus-visible">
+Note how we used `:focus-visible` pseudo selector instead of `:focus`. The reason is that for buttons, `:focus-visible` gets active when button receives focus using keyboard whereas `:focus` gets active when button receives focus even on clicking. [Read more about `:focus-visible`](https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible#focus_vs_focus-visible)
+</Callout>
 
 
 ### Disabled State
@@ -2682,10 +2686,11 @@ button {
 }
 ```
 
-##### Can't we just use `pointer-events: none`?
-`pointer-events: none` has the same problem that `disabled` attribute has. It stops all click events along with focus events. So users can't navigate to the button using keyboard. Special-abled people won't notice that the button exists if we use `pointer-events:none`. So avoid using `pointer-events: none`too.
+<Callout title="Can't we just use pointer-events: none">
+`pointer-events: none` has the same problem that `disabled` attribute has. It stops all click events along with focus events. So users can't navigate to the button using keyboard. Special-abled people won't be able to notice that the button exists if we use `pointer-events:none`. So avoid using `pointer-events: none` too.
+</Callout>
 
-### Solution #2 Don't use disabled buttons at all
+#### Solution #2 Don't use disabled buttons at all
 Solution #1 works great but our users will be uncertain about button why its disabled until they hover. Also, we altered styles and made it little dim which might not look good visually.
 
 Another way to solve issues with disabled buttons is avoid using them at all. Instead of disabling the button, we allows click and show a feedback on click.
