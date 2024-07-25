@@ -12,11 +12,6 @@ export function Header() {
           <Logo />
         </div>
         <div className="ms-auto flex items-center gap-1">
-          <IconButton asChild variant="tertiary" size="default">
-            <a href="https://twitter.com/pawankumar2901">
-              <Icon name="x" />
-            </a>
-          </IconButton>
           <ThemeChanger />
         </div>
       </div>
