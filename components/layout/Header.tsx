@@ -1,6 +1,5 @@
 "use client";
 
-import { IconButton, Icon } from "../ui";
 import { Logo } from "../common/Logo";
 import { ThemeChanger } from "../common/ThemeChanger";
 
