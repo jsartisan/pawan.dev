@@ -1,17 +1,16 @@
 ---
-title: "Margins vs Gap"
+title: "Margin vs Gap"
 description: "A comparison of margins and gaps in CSS"
 published_at: "2024-02-20"
 tags: ['css', 'layout']
 status: draft
 ---
 
-Margins and gaps are very similar properties. They both add space between elements. But then why do we have two such similar properties? In this article, we will explore the differences between margins and gaps.
-and, in the end, you will in a position to decide when to use which property.
+Margins and gaps are very similar properties. They both add space between elements. But then why do we have two such similar properties? In this article, we will explore the differences between margins and gaps, and by the end, you will be in a position to decide when to use which property.
 
-## Margins
+## Margin
 
-The purpose of margins is to add some space around an element. The margin is applied to the element itself that needs the spacing.
+The purpose of margin is to add some space around an element. The margin is applied to the element itself that needs the spacing.
 
 Consider the following example:
 
@@ -78,7 +77,7 @@ body {
 ```
 </Sandpack>
 
-**In case of inline elements, the margin will only be applied horizontally.** The browser will ignore the vertical margin though it will show it in the computed styles.
+**In the case of inline elements, the margin will only be applied horizontally.** The browser will ignore the vertical margin though it will show it in the computed styles.
 
 ```html index.html
 <div class="fruits">
@@ -135,7 +134,7 @@ body {
 ```
 </Sandpack>
 
-One unusual property of margins is that **the margin between elements collapse**. When two margins are applied to two adjacent elements, the greater margin will be used. It's like the margin of one element collides with the other elements margin.
+One unusual property of margin is that **the margin between elements collapse**. When it is applied to two adjacent elements, the greater margin will be used. It's like the margin of one element collides with the other elements margin.
 
 <Sandpack template="vanilla" orientation="vertical" previewOnly>
 ```js index.html active
@@ -250,7 +249,7 @@ body {
 
 ## Gaps
 
-Gaps also add space between elements. But they are applied to the parent container instead of the child elements and they are applied to all the child elements instead of individual child elements as it was the case with margins. Note that gap property is only applicable for multi-column, flex and grid containers.
+Gaps also add space between elements. But they are applied to the parent container. Also, the gap property is only applicable for multi-column, flex and grid containers.
 
 <Sandpack template="vanilla" orientation="vertical" previewOnly>
 ```js index.html active
@@ -668,11 +667,11 @@ Fun fact: Tailwind CSS's `space-x` and `space-y` classes are based on margins.
 
 ## Conclusion
 
-In conclusion, i would say margins are more powerful than gaps. You can do whatever gaps can do with more control and flexibility. The downside is that the syntax is a bit more complex as you will need to use sibling selectors and it looks weird as start. Gaps are more intuitive to use and understand.
+In conclusion, I would say margins are more powerful than gaps. You can do whatever gaps can do with more control and flexibility. The downside is that the syntax is a bit more complex as you will need to use sibling selectors and it looks weird as start. Gaps are more intuitive to use and understand.
 
 So, which one to use?
 
 Well, it depends on the use case. If you need the spacing to be applied uniformly to all child elements, use gaps. If you need more control and flexibility, use margins.
 
-If you feel i missed out on something or you have any suggestions, feel free to reach out to me on twitter [@pawankumar2901](https://x.com/pawankumar2901).
+If you feel I missed out on something or you have any suggestions, feel free to reach out to me on Twitter [@pawankumar2901](https://x.com/pawankumar2901).
 
