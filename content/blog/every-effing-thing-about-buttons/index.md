@@ -3,7 +3,7 @@ title: "Every Effing thing about Buttons"
 description: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum, ex!"
 published_at: "2022-01-15"
 tags: ['css', 'design-systems', 'button']
-status: published
+status: published 
 ---
 
 So recently I was working on a design system for a project and  while working on the button component I realized that buttons are not that simple as they seem. There are so many things that goes into creating an accessible button. From different states to different sizes, colors and variants, there are so many things to consider. So I thought why not write an article on it. So here it is.

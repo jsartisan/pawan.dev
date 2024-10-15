@@ -11,6 +11,16 @@ export const getAllBlogs = (): Blog[] => {
   const paths = glob.sync(`${PATH}/**/*.md`);
 
   return paths
+    .filter((filePath) => {
+      const source = fs.readFileSync(path.join(filePath), "utf8");
+      const { data } = matter(source);
+
+      if (data.status === "draft") {
+        return false;
+      }
+
+      return true;
+    })
     .map((filePath) => {
       const source = fs.readFileSync(path.join(filePath), "utf8");
       const { data } = matter(source);

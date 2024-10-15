@@ -3,7 +3,7 @@ title: "Margin vs Gap"
 description: "A comparison of margins and gaps in CSS"
 published_at: "2024-02-20"
 tags: ['css', 'layout']
-status: draft
+status: published
 ---
 
 Margins and gaps are very similar properties. They both add space between elements. But then why do we have two such similar properties? In this article, we will explore the differences between margins and gaps, and by the end, you will be in a position to decide when to use which property.
@@ -136,6 +136,17 @@ body {
 
 One unusual property of margin is that **the margin between elements collapse**. When it is applied to two adjacent elements, the greater margin will be used. It's like the margin of one element collides with the other elements margin.
 
+
+```css styles.css
+.apple {
+  margin: 1rem;
+}
+
+.banana {
+  margin: 2rem;
+}
+```
+
 <Sandpack template="vanilla" orientation="vertical" previewOnly>
 ```js index.html active
 <!DOCTYPE html>
@@ -189,6 +200,22 @@ body {
 
 <Callout title="Margin Collapse won't happen for flex children">
 When the elements are flex children, the margins will not collapse. They will work as expected.
+
+
+```css styles.css
+.fruits {
+  display: flex;
+  flex-direction: column;
+}
+
+.apple {
+  margin: 1rem;
+}
+
+.banana {
+  margin: 2rem;
+}
+```
 
 <Sandpack template="vanilla" orientation="vertical" previewOnly>
 ```js index.html active
@@ -250,6 +277,14 @@ body {
 ## Gaps
 
 Gaps also add space between elements. But they are applied to the parent container. Also, the gap property is only applicable for multi-column, flex and grid containers.
+
+```css styles.css
+.fruits {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+```
 
 <Sandpack template="vanilla" orientation="vertical" previewOnly>
 ```js index.html active
@@ -536,10 +571,6 @@ Another benefit of using margins is that you can select child elements as per yo
 ```
 
 ```css styles.css
-.fruits * {
-  margin: 1rem;
-}
-
 .fruits * + *:not(:empty) {
   margin-top: 1rem;
 }
