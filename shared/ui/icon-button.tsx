@@ -1,0 +1,47 @@
+import * as React from "react";
+import { Slot } from "@radix-ui/react-slot";
+import { cva, type VariantProps } from "class-variance-authority";
+
+import { cn } from "@/shared/lib/helpers";
+
+const iconButtonVariants = cva(
+  "inline-flex items-center justify-center whitespace-nowrap rounded-[var(--radius)] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
+  {
+    variants: {
+      variant: {
+        primary: "bg-primary text-primary-foreground shadow hover:bg-primary/90 active:bg-primary/80",
+        secondary:
+          "bg-secondary text-secondary-foreground border border-border shadow-sm hover:bg-secondary/80 active:bg-secondary/70",
+        tertiary: "hover:bg-muted active:bg-muted/80",
+        destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
+      },
+      size: {
+        default: "h-9 w-9 [&>svg]:h-5 [&>svg]:w-5",
+        xs: "h-4 w-4 [&>svg]:h-3 [&>svg]:w-3",
+        sm: "h-[2em] w-[2em] text-xs rounded-sm [&>svg]:h-[1.4em] [&>svg]:w-[1.4em]",
+        lg: "h-10 w-10 [&>svg]:h-7 [&>svg]:w-7",
+      },
+    },
+    defaultVariants: {
+      variant: "primary",
+      size: "default",
+    },
+  },
+);
+
+export interface IconButtonProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+    VariantProps<typeof iconButtonVariants> {
+  asChild?: boolean;
+}
+
+const IconButton = React.forwardRef<HTMLButtonElement, IconButtonProps>(
+  ({ className, variant, size, asChild = false, ...props }, ref) => {
+    const Comp = asChild ? Slot : "button";
+
+    return <Comp className={cn(iconButtonVariants({ variant, size, className }))} ref={ref} {...props} />;
+  },
+);
+IconButton.displayName = "IconButton";
+
+export { IconButton, iconButtonVariants };

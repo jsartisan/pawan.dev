@@ -1,26 +1,13 @@
-import * as React from "react";
-import { getAllBlogs, getBlogBySlug } from "@/db/blogs";
+import {
+  BlogDetailScreen,
+  generateStaticParams as generateBlogStaticParams,
+  generateMetadata as generateBlogMetadata,
+} from "@/screens/blog-detail";
 
-import Client from "./client";
+export const generateStaticParams = generateBlogStaticParams;
 
-export async function generateStaticParams() {
-  const posts = await getAllBlogs();
-
-  const transformedPosts = posts.map((p) => ({
-    slug: p.slug,
-  }));
-
-  return transformedPosts;
+export default async function Page({ params }: { params: { slug: string } }) {
+  return <BlogDetailScreen slug={params.slug} />;
 }
 
-export default async function Page(props: any) {
-  const blog = await getBlogBySlug(props.params.slug);
-
-  return <Client blog={blog} />;
-}
-
-export async function generateMetadata({ params }: { params: any }) {
-  const post = await getBlogBySlug(params.slug);
-
-  return { title: post.title };
-}
+export const generateMetadata = generateBlogMetadata;

@@ -1,11 +1,11 @@
 import "./globals.css";
 
 import type { Metadata } from "next";
-import { cn } from "@/utils/helpers";
+import { cn } from "@/shared/lib/helpers";
 import { Roboto_Slab as FontSans } from "next/font/google";
 
-import { TooltipProvider } from "@/components/ui";
-import { Header } from "@/components/layout/Header";
+import { TooltipProvider } from "@/shared/ui";
+import { Header } from "@/widgets/header";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 
 const fontSans = FontSans({
@@ -22,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <link rel="icon" href="/icon?<generated>" type="image/png" sizes="32x32" />
-      <body className={cn("bg-[var(--color-bg)] text-sm text-[var(--color-fg)] antialiased", fontSans.className)}>
+      <body className={cn("text-foreground bg-background text-sm antialiased", fontSans.className)}>
         <TooltipProvider>
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
             <Header />

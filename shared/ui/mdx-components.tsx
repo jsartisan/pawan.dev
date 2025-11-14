@@ -1,0 +1,66 @@
+"use client";
+
+import { Callout } from "./Callout";
+import { useTheme } from "next-themes";
+import { SandpackCodeViewer, SandpackProvider } from "@codesandbox/sandpack-react";
+import dynamic from "next/dynamic";
+import { Skeleton } from "./skeleton";
+
+const Sandpack = dynamic(() => import("./Sandpack").then((mod) => ({ default: mod.default })), {
+  ssr: false,
+  loading: () => (
+    <div>
+      <Skeleton className="h-[400px]" />
+    </div>
+  ),
+});
+
+export const components = {
+  Callout,
+  Sandpack,
+  pre: ({ children }: any) => {
+    const { children: code, meta } = children.props;
+    const { resolvedTheme } = useTheme();
+
+    const filename = meta?.split(" ")[0];
+    const language = filename?.split(".")[1] || "text";
+
+    return (
+      <SandpackProvider
+        className="!relative !my-2 !text-sm"
+        options={{
+          classes: {
+            "sp-code-editor": "!bg-secondary !rounded",
+            "sp-editor-viewer": "!bg-secondary !rounded",
+          },
+        }}
+        theme={resolvedTheme === "dark" ? "dark" : "light"}
+        template="vanilla"
+        files={{
+          [filename]: {
+            code: code ? code.trim() : "",
+            active: true,
+          },
+        }}
+      >
+        <p className="bg-secondary absolute right-0 top-0 z-10 m-2 rounded-[var(--radius-1)] p-1">{language}</p>
+        <SandpackCodeViewer />
+      </SandpackProvider>
+    );
+  },
+  h2: (props: any) => <h2 className="not-prose mb-1 mt-8 text-2xl font-bold" {...props} />,
+  h4: (props: any) => <h4 className=" mt-3 text-lg font-bold" {...props} />,
+  h3: (props: any) => {
+    return <h3 className="mb-1 mt-2 text-xl font-bold" {...props} />;
+  },
+  p: (props: any) => <p className="text-base leading-relaxed" {...props} />,
+  h5: (props: any) => <h5 className="mt-2 text-base font-bold" {...props} />,
+  ul: (props: any) => <ul className="" {...props} />,
+  ol: (props: any) => <ol className="" {...props} />,
+  li: (props: any) => <li className="list-item list-inside list-disc text-base leading-relaxed " {...props} />,
+  code: (props: any) => (
+    <code className="not-prose bg-accent/50 text-primary rounded-[var(--radius-1)] px-1 py-0.5" {...props} />
+  ),
+  strong: (props: any) => <strong className="font-sans font-bold" {...props} />,
+  a: (props: any) => <a className="font-semibold underline underline-offset-2" {...props} />,
+};
