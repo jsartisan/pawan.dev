@@ -35,15 +35,47 @@ function Sandpack(props: SandpackProps) {
   // filename as key then other properties like the code, if the file is hidden as
   // properties
   const files = codeSnippets.reduce((result: Record<string, SandpackFile>, codeSnippet: React.ReactElement) => {
-    const codeSnippetProps = codeSnippet.props as { children: React.ReactElement };
-    const children = codeSnippetProps.children;
-    const { props } = children.props as { props: any };
+    // Original code: const { props } = codeSnippet.props.children;
+    // This expects codeSnippet.props.children to have a 'props' property
+    const codeSnippetProps = codeSnippet.props as any;
+    const children = codeSnippetProps?.children;
+
+    // Try to extract props in the way the original code expected
+    // The structure from MDX is: codeSnippet.props.children.props
+    let props: any;
+
+    if (children) {
+      // If children is a React element, access its props
+      if (typeof children === "object" && "props" in children) {
+        const childProps = (children as any).props;
+        // The original code expected childProps to have a nested 'props' property
+        // Try both: childProps.props (nested) or childProps (direct)
+        props = childProps?.props || childProps;
+      } else if (typeof children === "object") {
+        // children might be the props object directly
+        props = children;
+      } else {
+        // Fallback: use children as-is
+        props = children;
+      }
+    }
+
+    // If props is still undefined, try accessing directly from codeSnippet.props.children
+    if (!props && codeSnippetProps?.children) {
+      props = (codeSnippetProps.children as any)?.props || codeSnippetProps.children;
+    }
+
+    if (!props || typeof props !== "object") {
+      console.error("Sandpack: Invalid code snippet structure", { codeSnippet, children, props });
+      throw new Error("Code snippet props are missing or invalid");
+    }
+
     let filePath; // path in the folder structure
     let fileHidden = false; // if the file is available as a tab
     let fileActive = false; // if the file tab is shown by default
     let fileReadOnly = false; // if the file is read only
 
-    if (props.meta) {
+    if (props?.meta) {
       // get our metadata from the prop
       const [name, ...params] = props.meta.split(" ");
       filePath = "/" + name;
@@ -60,12 +92,12 @@ function Sandpack(props: SandpackProps) {
     } else {
       // if no name is given to the file, we give them defaults based on
       // the language
-      if (props.className === "language-js") {
+      if (props?.className === "language-js") {
         filePath = "/App.js";
-      } else if (props.className === "language-css") {
+      } else if (props?.className === "language-css") {
         filePath = "/styles.css";
       } else {
-        throw new Error(`Code block is missing a filename: ${props.children}`);
+        throw new Error(`Code block is missing a filename: ${props?.children || "unknown"}`);
       }
     }
 
@@ -74,7 +106,7 @@ function Sandpack(props: SandpackProps) {
     }
 
     result[filePath] = {
-      code: props.children,
+      code: props?.children || "",
       hidden: fileHidden,
       active: fileActive,
       readOnly: fileReadOnly,
