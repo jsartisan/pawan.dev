@@ -6,8 +6,9 @@ import {
 
 export const generateStaticParams = generateBlogStaticParams;
 
-export default async function Page({ params }: { params: { slug: string } }) {
-  return <BlogDetailScreen slug={params.slug} />;
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  return <BlogDetailScreen slug={slug} />;
 }
 
 export const generateMetadata = generateBlogMetadata;

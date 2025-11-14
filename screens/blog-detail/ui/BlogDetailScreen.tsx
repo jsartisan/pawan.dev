@@ -22,8 +22,9 @@ export async function BlogDetailScreen({ slug }: BlogDetailScreenProps) {
   return <BlogView blog={blog} />;
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }) {
-  const post = await getBlogBySlug(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const post = await getBlogBySlug(slug);
 
   return { title: post.title };
 }
