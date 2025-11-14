@@ -6,7 +6,6 @@ import reactHooks from "eslint-plugin-react-hooks";
 import typescriptEslint from "@typescript-eslint/eslint-plugin";
 import typescriptParser from "@typescript-eslint/parser";
 import prettier from "eslint-plugin-prettier";
-
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
@@ -15,7 +14,7 @@ const compat = new FlatCompat({
 });
 
 export default [
-  ...compat.extends("plugin:react/recommended", "plugin:@typescript-eslint/recommended", "plugin:prettier/recommended"),
+  ...compat.extends("next/core-web-vitals", "plugin:react/recommended", "plugin:@typescript-eslint/recommended", "plugin:prettier/recommended"),
   {
     files: ["**/*.{js,jsx,ts,tsx}"],
     languageOptions: {

@@ -35,7 +35,9 @@ function Sandpack(props: SandpackProps) {
   // filename as key then other properties like the code, if the file is hidden as
   // properties
   const files = codeSnippets.reduce((result: Record<string, SandpackFile>, codeSnippet: React.ReactElement) => {
-    const { props } = codeSnippet.props.children;
+    const codeSnippetProps = codeSnippet.props as { children: React.ReactElement };
+    const children = codeSnippetProps.children;
+    const { props } = children.props as { props: any };
     let filePath; // path in the folder structure
     let fileHidden = false; // if the file is available as a tab
     let fileActive = false; // if the file tab is shown by default
