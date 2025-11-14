@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Blog } from "@/entities/blog/model";
-import { Card } from "@/shared/ui";
+import { Card } from "@/shared/ui/card";
 
 type BlogListProps = {
   blogs: Blog[];

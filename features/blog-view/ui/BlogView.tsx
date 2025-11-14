@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { MDXComponent, TableOfContent } from "@/shared/ui";
+import { MDXComponent } from "@/shared/ui/MDXComponent";
+import { TableOfContent } from "@/shared/ui/TableOfContents";
 import { Blog } from "@/entities/blog/model";
 
 type BlogViewProps = {

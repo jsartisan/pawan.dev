@@ -7,7 +7,9 @@ import { TEMPLATES } from "@/templates";
 import { SupportedTemplates } from "../types";
 import { SandpackFile, SandpackPreview, SandpackProvider } from "@codesandbox/sandpack-react";
 
-import { Card, Icon, IconButton } from "./index";
+import { Card } from "./card";
+import { Icon } from "./icon";
+import { IconButton } from "./icon-button";
 import { CodeEditor } from "./CodeEditor";
 
 type SandpackProps = {

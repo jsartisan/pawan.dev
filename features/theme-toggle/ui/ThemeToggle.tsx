@@ -2,7 +2,8 @@
 
 import { useTheme } from "next-themes";
 import React from "react";
-import { Icon, IconButton } from "@/shared/ui";
+import { Icon } from "@/shared/ui/icon";
+import { IconButton } from "@/shared/ui/icon-button";
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();

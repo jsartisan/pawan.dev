@@ -1,6 +1,6 @@
 import React from "react";
 import { Alert, AlertDescription, AlertTitle } from "./alert";
-import { Icon } from "./index";
+import { Icon } from "./icon";
 
 interface CalloutProps {
   variant?: "default" | "info" | "destructive";

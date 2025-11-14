@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { cn } from "@/shared/lib/helpers";
 import { Roboto_Slab as FontSans } from "next/font/google";
 
-import { TooltipProvider } from "@/shared/ui";
+import { TooltipProvider } from "@/shared/ui/tooltip";
 import { Header } from "@/widgets/header";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 

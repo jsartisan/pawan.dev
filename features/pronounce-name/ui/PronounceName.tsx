@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import { Icon, IconButton } from "@/shared/ui";
+import { Icon } from "@/shared/ui/icon";
+import { IconButton } from "@/shared/ui/icon-button";
 
 function PronounceName() {
   const [playing, setPlaying] = React.useState(false);
