@@ -1,5 +1,6 @@
 export const commonFiles = {
   "/styles.css": {
+    hidden: true,
     code: `body {
   font-family: sans-serif;
 }

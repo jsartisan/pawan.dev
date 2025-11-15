@@ -5,6 +5,7 @@ import { SVELTE_TEMPLATE } from "./svelte";
 import { VANILLA_TEMPLATE } from "./vanilla";
 import { VANILLA_TYPESCRIPT_TEMPLATE } from "./vanilla-typescript";
 import { TEST_TYPESCRIPT_TEMPLATE } from "./tests-ts";
+import { STATIC_TEMPLATE } from "./static";
 
 export const TEMPLATES = {
   vue: VUE_TEMPLATE,
@@ -14,4 +15,5 @@ export const TEMPLATES = {
   javascript: TESTS_TEMPLATE,
   "tests-ts": TEST_TYPESCRIPT_TEMPLATE,
   "vanilla-typescript": VANILLA_TYPESCRIPT_TEMPLATE,
+  static: STATIC_TEMPLATE,
 };

@@ -11,6 +11,7 @@ export const REACT_TEMPLATE = {
 `,
     },
     "/index.jsx": {
+      hidden: true,
       code: `import React, { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";

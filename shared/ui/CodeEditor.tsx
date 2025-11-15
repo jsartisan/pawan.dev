@@ -17,7 +17,7 @@ type Props = {
 };
 
 export function CodeEditor(props: Props) {
-  const { className, onChange, showTabs = true, orientation = "horizontal" } = props;
+  const { className, onChange, showTabs = true, orientation = "vertical" } = props;
   const { sandpack } = useSandpack();
   const { setActiveFile, activeFile, files } = sandpack;
 
@@ -45,22 +45,20 @@ export function CodeEditor(props: Props) {
           className="sticky top-0 z-10"
         >
           <TabsList className="flex items-center p-0.5">
-            <div className="flex flex-grow gap-2">
-              {Object.keys(files)
-                .filter((file) => !files[file].hidden)
-                .filter((file) => !file.includes("package.json"))
-                .map((file) => {
-                  return (
-                    <TabsTrigger key={file} value={file} className="h-7">
-                      {file.replace("/", "")}
-                    </TabsTrigger>
-                  );
-                })}
-            </div>
+            {Object.keys(files)
+              .filter((file) => !files[file].hidden)
+              .filter((file) => !file.includes("package.json"))
+              .map((file) => {
+                return (
+                  <TabsTrigger key={file} value={file} className="h-7">
+                    {file.replace("/", "")}
+                  </TabsTrigger>
+                );
+              })}
           </TabsList>
         </Tabs>
       )}
-      <div className="flex-grow overflow-hidden">
+      <div className="flex-1 overflow-hidden">
         <SandpackCodeEditor showRunButton={false} showLineNumbers showTabs={false} className="h-full" />
       </div>
     </div>

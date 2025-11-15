@@ -119,14 +119,19 @@ function Sandpack(props: SandpackProps) {
     ...files,
   };
 
+  const isStatic = template === "static";
+
   return (
     <Card className="my-2 overflow-hidden">
       <SandpackProvider
         files={allFiles}
-        customSetup={{}}
+        customSetup={isStatic ? undefined : {}}
+        template={isStatic ? "static" : undefined}
         key={Object.keys(allFiles).join("-")}
         theme={resolvedTheme === "dark" ? "dark" : "light"}
         options={{
+          initMode: "user-visible",
+          initModeObserverOptions: { rootMargin: `200px 0px` },
           classes: {
             "sp-code-editor": "!bg-background h-full",
             "sp-wrapper": cn(
@@ -162,6 +167,7 @@ function Sandpack(props: SandpackProps) {
           showOpenNewtab
           showNavigator={false}
           showOpenInCodeSandbox={false}
+          className="min-h-64"
         />
       </SandpackProvider>
     </Card>
