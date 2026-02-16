@@ -27,7 +27,7 @@ const notoSerifDevanagari = Noto_Serif_Devanagari({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio",
+  title: "Pawan Kumar",
   description: "My portfolio website.",
 };
 
