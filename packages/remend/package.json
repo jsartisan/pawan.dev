@@ -1,0 +1,28 @@
+{
+  "name": "remend",
+  "version": "1.0.2",
+  "type": "module",
+  "homepage": "https://streamdown.ai/docs/termination",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vercel/streamdown.git",
+    "directory": "packages/remend"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:ui": "vitest --ui run",
+    "test:coverage": "vitest --coverage run",
+    "bench": "vitest bench --run > results.txt",
+    "bench:ui": "vitest bench --ui --run"
+  },
+  "author": "Hayden Bleasel <hayden.bleasel@vercel.com>",
+  "license": "Apache-2.0",
+  "description": "Self-healing markdown. Intelligently parses and styles incomplete Markdown blocks.",
+  "devDependencies": {
+    "@vitest/coverage-v8": "^4.0.15",
+    "tsup": "^8.5.1",
+    "vitest": "^4.0.15"
+  },
+  "peerDependencies": {},
+  "dependencies": {}
+}

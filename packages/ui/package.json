@@ -1,0 +1,35 @@
+{
+  "name": "ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./*.tsx",
+    "./lib/*": "./lib/*.ts",
+    "./icons": "./icons/index.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.562.0",
+    "nanoid": "^5.1.6",
+    "next-themes": "^0.2.1",
+    "react-aria": "^3",
+    "react-aria-components": "^1.14.0",
+    "react-resizable-panels": "^4.4.1",
+    "sonner": "^2.0.7",
+    "tailwind-merge": "^2.5.4",
+    "tailwind-variants": "^0.2.1"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "*.{ts,tsx}": ["eslint --fix --cache"],
+  "*.js": ["prettier --write --cache"],
+  "*.{css,json}": ["prettier --write --cache"]
+}

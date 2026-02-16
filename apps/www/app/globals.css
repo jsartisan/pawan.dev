@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@import "tw-animate-css";
+
+@plugin "@tailwindcss/typography";
+@plugin "tailwindcss-react-aria-components";
+
+@import "../shared/styles/theme.css";
+@import "../shared/styles/utilities.css";
+@import "../shared/styles/animations.css";
+
+@source "../**/*.{js,ts,jsx,tsx}";
+@source "../../../packages/ui/**/*.{js,ts,jsx,tsx}";
+@source "../../../packages/streamdown/**/*.{js,ts,jsx,tsx}";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--border, currentcolor);
+  }
+
+  :root {
+    --navbar-height: 52px;
+  }
+}
+
+
+/* this is required because sandpack root is not getting color scheme due server-side rendering */
+.dark .sp-wrapper,
+.dark .sp-wrapper .sp-wrapper {
+  color-scheme: dark !important;
+}
+
+.light .sp-wrapper,
+.light .sp-wrapper .sp-wrapper {
+  color-scheme: light !important;
+}
+
+.sp-wrapper {
+  --sp-colors-surface1: var(--background) !important;
+  --sp-colors-surface2: var(--border) !important;
+  --sp-colors-surface3: var(--accent) !important;
+  --sp-colors-errorSurface: var(--muted) !important;
+}
+
+/* Use Geist Mono for Sandpack code editor */
+.sp-wrapper .cm-editor,
+.sp-wrapper .sp-code-editor,
+.sp-wrapper .sp-pre-placeholder,
+.sp-wrapper code,
+.sp-wrapper pre {
+  font-family: var(--font--mono), ui-monospace, monospace !important;
+}
+
+.monaco-editor, .monaco-diff-editor, .monaco-component {
+  --vscode-editorGutter-background: var(--color-card) !important;
+  --vscode-editor-background: var(--color-card) !important;
+}
+
+.flex>* {
+  min-height: 0;
+  min-width: 0;
+}
+
+@theme {
+  --breakpoint-desktop: 1024px;
+  --breakpoint-mobile: 768px;
+}

@@ -1,0 +1,50 @@
+{
+  "name": "portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.0",
+  "author": "Pawan Kumar <pawankumar2901@hotmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "build": "turbo build",
+    "typecheck": "pnpm run --filter=www check-types",
+    "dev": "turbo dev",
+    "lint": "next lint",
+    "start": "next start",
+    "lint:fix": "eslint --fix .",
+    "clean:workspaces": "rm -rf node_modules && pnpm -r exec rm -rf node_modules"
+  },
+  "dependencies": {
+    "prettier": "^3.1.0",
+    "turbo": "^2.5.6"
+  },
+  "devDependencies": {
+    "@next/eslint-plugin-next": "^15.5.2",
+    "@typescript-eslint/eslint-plugin": "^6.13.1",
+    "@typescript-eslint/parser": "^6.13.1",
+    "eslint": "^8.54.0",
+    "eslint-config-next": "^14.1.4",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-perfectionist": "^4.15.0",
+    "eslint-plugin-prettier": "^5.0.1",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-sort-destructure-keys": "^1.5.0",
+    "globals": "^16.3.0",
+    "husky": "^9.1.4",
+    "lint-staged": "^15.2.0",
+    "postcss": "^8",
+    "prettier-plugin-tailwindcss": "^0.5.9",
+    "tsx": "^4.21.0",
+    "typescript": "^5",
+    "typescript-eslint": "^8.41.0",
+    "utility-types": "^3.10.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "@types/react": "^19",
+      "@types/react-dom": "^19"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+export { CssColorIcon } from "./CssColorIcon";
+export { GitHubIcon } from "./GitHubIcon";
+export { GoogleIcon } from "./GoogleIcon";
+export { JavascriptColorIcon } from "./JavascriptColorIcon";
+export { ReactColorIcon } from "./ReactColorIcon";
+export { SvelteColorIcon } from "./SvelteColorIcon";
+export { TypescriptColorIcon } from "./TypescriptColorIcon";
+export { VanillaColorIcon } from "./VanillaColorIcon";
+export { VueColorIcon } from "./VueColorIcon";

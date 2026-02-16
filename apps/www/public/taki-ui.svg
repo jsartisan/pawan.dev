@@ -1,0 +1,19 @@
+<svg width="1000" height="1000" viewBox="0 0 1000 1000" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_2059_15" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
+<path d="M800 0H200C89.5431 0 0 89.5431 0 200V800C0 910.457 89.5431 1000 200 1000H800C910.457 1000 1000 910.457 1000 800V200C1000 89.5431 910.457 0 800 0Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_2059_15)">
+<path d="M1000 0H0V1000H1000V0Z" fill="white"/>
+<g clip-path="url(#clip0_2059_15)">
+<path d="M462.5 864.875C473.901 871.458 486.835 874.923 500 874.923C513.165 874.923 526.099 871.458 537.5 864.875L800 714.875C811.39 708.299 820.851 698.843 827.433 687.456C834.015 676.07 837.487 663.152 837.5 650V350C837.487 336.848 834.015 323.93 827.433 312.544C820.851 301.157 811.39 291.701 800 285.125L537.5 135.125C526.099 128.542 513.165 125.077 500 125.077C486.835 125.077 473.901 128.542 462.5 135.125L200 285.125C188.61 291.701 179.149 301.157 172.567 312.544C165.985 323.93 162.513 336.848 162.5 350V650C162.513 663.152 165.985 676.07 172.567 687.456C179.149 698.843 188.61 708.299 200 714.875L462.5 864.875Z" stroke="black" stroke-width="75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M500 875V500" stroke="black" stroke-width="75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M173.375 312.5L500 500L826.625 312.5" stroke="black" stroke-width="75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M331.25 210.125L668.75 403.25" stroke="black" stroke-width="75" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_2059_15">
+<rect width="900" height="900" fill="white" transform="translate(50 50)"/>
+</clipPath>
+</defs>
+</svg>

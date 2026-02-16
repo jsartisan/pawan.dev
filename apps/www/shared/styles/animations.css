@@ -1,0 +1,54 @@
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@theme {
+  --animate-revolve: revolve 50s linear infinite;
+  --animate-rain: rain 1s linear infinite;
+  --animate-shimmer: shimmer 3s ease-in-out infinite;
+  --animate-gradient-shift: gradient-shift 3s ease-in-out infinite;
+}
+
+@keyframes revolve {
+  0% {
+    --angle: 0deg;
+  }
+
+  to {
+    --angle: 360deg;
+  }
+}
+
+@keyframes rain {
+  0% {
+    transform: translateY(-50%);
+  }
+
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    background-position: 200% 200%;
+  }
+
+  50% {
+    background-position: 0% 0%;
+  }
+}
+
+@keyframes gradient-shift {
+  0%,
+  100% {
+    transform: translate(0%, 0%) rotate(0deg);
+  }
+
+  50% {
+    transform: translate(10%, 10%) rotate(5deg);
+  }
+}

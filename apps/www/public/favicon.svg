@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="100" height="100"><svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="100" height="100" rx="10" fill="black"></rect>
+<path d="M69.192 34.16V77H57.432V62.888C54.324 64.316 50.712 65.156 47.184 65.156C35.34 65.156 29.544 59.192 29.544 47.6V34.16H24V24.752H76.92V34.16H69.192ZM57.432 34.16H41.22V47.432C41.22 53.396 43.488 55.748 48.024 55.748C51.552 55.748 54.996 53.816 57.432 51.548V34.16Z" fill="white"></path>
+</svg><style>@media (prefers-color-scheme: light) { :root { filter: none; } }
+@media (prefers-color-scheme: dark) { :root { filter: none; } }
+</style></svg>
