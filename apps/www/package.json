@@ -11,7 +11,7 @@
     "build": "vite build",
     "dev": "vite dev --port 8080",
     "lint": "eslint . --debug --ignore-pattern .",
-    "start": "node .output/server/index.mjs",
+    "start": "vite preview",
     "check-types": "tsc --noEmit"
   },
   "dependencies": {

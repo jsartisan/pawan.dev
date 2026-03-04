@@ -1,4 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "installCommand": "corepack enable && pnpm install"
+  "installCommand": "corepack enable && pnpm install",
+  "buildCommand": "cd apps/www && pnpm build && cp -r .vercel/output ../../.vercel/output",
+  "framework": null
 }

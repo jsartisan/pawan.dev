@@ -15,6 +15,8 @@ export default defineConfig({
       srcDirectory: "app",
     }),
     viteReact(),
-    nitro(),
+    nitro({
+      preset: "vercel",
+    }),
   ],
 });

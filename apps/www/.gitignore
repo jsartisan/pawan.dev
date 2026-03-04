@@ -11,6 +11,7 @@ node_modules
 
 # tanstack start / nitro
 .output/
+.vercel/
 
 # production
 /build
