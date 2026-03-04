@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 
 import { Logo } from "~/shared/ui/Logo";
 
@@ -15,7 +15,7 @@ export function Header({ showLogo = true }: HeaderProps) {
         <div className="h-(--navbar-height) flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             {showLogo && (
-              <Link href="/" className="hover:bg-muted rounded-sm p-1.5">
+              <Link to="/" className="hover:bg-muted rounded-sm p-1.5">
                 <Logo className="size-6" />
               </Link>
             )}

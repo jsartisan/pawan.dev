@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { cn } from "ui/lib/utils";
-import { useTheme } from "next-themes";
+import { useTheme } from "~/shared/context/ThemeProvider";
 import Editor from "@monaco-editor/react";
 import { SandpackStack, useActiveCode, useSandpack } from "@codesandbox/sandpack-react";
 

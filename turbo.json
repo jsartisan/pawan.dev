@@ -5,21 +5,14 @@
   ],
   "tasks": {
     "build": {
-      "env": [
-        "NEXT_PUBLIC_BASE_PATH"
-      ],
       "outputs": [
-        ".next/**",
-        "!.next/cache/**",
+        ".output/**",
         "dist/**"
       ]
     },
     "dev": {
       "cache": false,
-      "persistent": true,
-      "env": [
-        "NEXT_PUBLIC_BASE_PATH"
-      ]
+      "persistent": true
     },
     "start": {
       "dependsOn": [

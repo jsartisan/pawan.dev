@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 
 import type { PostMeta } from "../lib/get-posts";
 
@@ -21,7 +21,8 @@ export function BlogListPage({ posts }: BlogListPageProps) {
           {posts.map((post) => (
             <Link
               key={post.slug}
-              href={`/blog/${post.slug}`}
+              to="/blog/$slug"
+              params={{ slug: post.slug }}
               className="hover:bg-muted -mx-3 flex flex-col gap-1 rounded-lg px-3 py-3 transition-colors"
             >
               <div className="flex items-baseline justify-between gap-4">

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 
 import type { Post } from "../lib/get-posts";
@@ -14,7 +14,7 @@ export function BlogPostPage({ post }: BlogPostPageProps) {
     <div className="mx-auto flex max-w-2xl flex-col gap-8 px-6 py-16 md:py-24">
       {/* Back link */}
       <Link
-        href="/"
+        to="/"
         className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm transition-colors"
       >
         <ArrowLeft className="size-3.5" />

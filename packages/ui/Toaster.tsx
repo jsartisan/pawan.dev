@@ -1,13 +1,11 @@
 "use client";
 
-import { useTheme } from "next-themes";
 import { Toaster as Sonner, ToasterProps } from "sonner";
 import { CircleCheckIcon, InfoIcon, Loader2Icon, OctagonXIcon, TriangleAlertIcon } from "lucide-react";
 
 export { toast } from "sonner";
 
-export const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme();
+export const Toaster = ({ theme = "system", ...props }: ToasterProps) => {
 
   return (
     <Sonner
