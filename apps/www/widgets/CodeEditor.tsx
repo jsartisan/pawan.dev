@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "ui/lib/utils";
-import { useTheme } from "next-themes";
+import { useTheme } from "~/shared/context/ThemeProvider";
 import { useMemo, useState } from "react";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "ui/Resizable";
 import { SandpackConsole, SandpackPreview, SandpackProvider } from "@codesandbox/sandpack-react";

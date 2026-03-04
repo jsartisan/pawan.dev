@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 
 import type { PostMeta } from "~/screens/blog/lib/get-posts";
 
@@ -54,7 +54,6 @@ export function HomePage({ posts }: HomePageProps) {
             >
               <div className="bg-muted/50 flex h-40 items-center justify-center">
                 <div className="border-border bg-background flex size-14 items-center justify-center overflow-hidden rounded-xl border">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={project.icon} alt="" width={28} height={28} className="size-7" />
                 </div>
               </div>
@@ -75,7 +74,8 @@ export function HomePage({ posts }: HomePageProps) {
             {posts.map((post) => (
               <Link
                 key={post.slug}
-                href={`/blog/${post.slug}`}
+                to="/blog/$slug"
+                params={{ slug: post.slug }}
                 className="hover:bg-muted -mx-3 flex flex-col gap-1 rounded-lg px-3 py-3 transition-colors"
               >
                 <div className="flex items-baseline justify-between gap-4">

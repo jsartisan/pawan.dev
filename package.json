@@ -10,8 +10,8 @@
     "build": "turbo build",
     "typecheck": "pnpm run --filter=www check-types",
     "dev": "turbo dev",
-    "lint": "next lint",
-    "start": "next start",
+    "lint": "turbo lint",
+    "start": "turbo start",
     "lint:fix": "eslint --fix .",
     "clean:workspaces": "rm -rf node_modules && pnpm -r exec rm -rf node_modules"
   },
@@ -20,11 +20,9 @@
     "turbo": "^2.5.6"
   },
   "devDependencies": {
-    "@next/eslint-plugin-next": "^15.5.2",
     "@typescript-eslint/eslint-plugin": "^6.13.1",
     "@typescript-eslint/parser": "^6.13.1",
     "eslint": "^8.54.0",
-    "eslint-config-next": "^14.1.4",
     "eslint-config-prettier": "^9.0.0",
     "eslint-plugin-perfectionist": "^4.15.0",
     "eslint-plugin-prettier": "^5.0.1",

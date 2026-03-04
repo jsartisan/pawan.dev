@@ -15,7 +15,6 @@
     "clsx": "^2.1.1",
     "lucide-react": "^0.562.0",
     "nanoid": "^5.1.6",
-    "next-themes": "^0.2.1",
     "react-aria": "^3",
     "react-aria-components": "^1.14.0",
     "react-resizable-panels": "^4.4.1",
