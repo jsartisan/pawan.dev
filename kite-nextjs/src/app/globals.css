@@ -1,0 +1,235 @@
+@import 'tailwindcss';
+/* Tailwind v4 registers plugins from CSS. The rich-text block and the
+ * collection-item article body render lexical HTML inside `prose` wrappers
+ * (`prose-neutral` / `prose-invert`); without this plugin those classes are
+ * no-ops and the content renders as unstyled flow text. */
+@plugin "@tailwindcss/typography";
+
+/* This is the *public site's* stylesheet. The embedded CMS admin has its own
+ * Tailwind entry point (`src/admin/admin-ds.css`) with its own token set, so
+ * scanning `src/admin` here only harvests class names the site never renders —
+ * about 4.5KB of dead utilities in every generated site's CSS. Exclude it.
+ *
+ * The path is relative to THIS file (`src/app/` -> `src/admin`). A project-root
+ * spelling such as "./src/admin" silently matches nothing rather than erroring,
+ * so verify any change to it against the built CSS. */
+@source not "../admin";
+
+@theme {
+  --color-portfolio-bg: oklch(1 0 0);
+  --color-portfolio-fg: oklch(0 0 0);
+  --color-portfolio-muted: oklch(0.44 0 0);
+  --color-portfolio-border: oklch(0.92 0 0);
+  --color-portfolio-stage: oklch(0.97 0 0);
+  --radius-project: 20px;
+  --ease-portfolio: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root {
+  color-scheme: light dark;
+  --portfolio-bg: oklch(1 0 0);
+  --portfolio-fg: oklch(0 0 0);
+  --portfolio-muted: oklch(0.44 0 0);
+  --portfolio-border: oklch(0.92 0 0);
+  --portfolio-stage: oklch(0.97 0 0 / 50%);
+  --portfolio-card: oklch(1 0 0);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --portfolio-bg: oklch(0 0 0);
+    --portfolio-fg: oklch(1 0 0);
+    --portfolio-muted: oklch(0.72 0 0);
+    --portfolio-border: oklch(0.26 0 0);
+    --portfolio-stage: oklch(0.23 0 0 / 50%);
+    --portfolio-card: oklch(0.14 0 0);
+  }
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--portfolio-bg);
+  color: var(--portfolio-fg);
+}
+
+/* Match the font smoothing source sites near-universally set — both halves,
+ * as the admin theme already does (src/admin/admin-theme.css). This template
+ * seeds every Payload site, not only migrations; without the rule a migrated
+ * page's glyphs render slightly heavier than its source, which surfaces as a
+ * page-wide text diff against the original. */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.portfolio-shell {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 672px;
+  margin: 0 auto;
+  padding: 64px 24px;
+}
+
+.portfolio-intro {
+  display: grid;
+  gap: 24px;
+}
+
+.pronunciation-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  color: var(--portfolio-muted);
+  font-size: 16px;
+  font-style: italic;
+  line-height: 24px;
+}
+
+.pronunciation-button {
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--portfolio-muted);
+  cursor: pointer;
+  transition: color 150ms var(--ease-portfolio), background-color 150ms var(--ease-portfolio);
+}
+
+.pronunciation-button:hover { color: var(--portfolio-fg); background: var(--portfolio-stage); }
+.pronunciation-button:active { transform: scale(0.97); }
+.pronunciation-button:focus-visible,
+.portfolio-shell a:focus-visible { outline: 2px solid var(--portfolio-fg); outline-offset: 3px; }
+
+.devanagari-name {
+  margin: -16px 0 0;
+  color: var(--portfolio-fg);
+  font-family: var(--brand-font-display, "Noto Serif Devanagari", serif);
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+}
+
+.intro-copy {
+  display: grid;
+  gap: 16px;
+  max-width: 624px;
+  color: var(--portfolio-muted);
+  font-size: 16px;
+  line-height: 26px;
+}
+
+.intro-copy p { margin: 0; }
+.intro-copy a {
+  color: var(--portfolio-fg);
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition: color 150ms var(--ease-portfolio), text-decoration-color 150ms var(--ease-portfolio);
+}
+.intro-copy a:hover { color: var(--portfolio-muted); }
+
+.projects-section { margin-top: 32px; }
+.projects-section h2 {
+  margin: 0 0 16px;
+  color: var(--portfolio-fg);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+.projects-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.project-card {
+  display: block;
+  overflow: clip;
+  border: 1px solid var(--portfolio-border);
+  border-radius: 20px;
+  background: var(--portfolio-card);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 150ms var(--ease-portfolio);
+}
+.project-card:hover { border-color: color-mix(in oklab, var(--portfolio-fg) 20%, var(--portfolio-border)); }
+.project-stage {
+  display: grid;
+  height: 160px;
+  place-items: center;
+  background: var(--portfolio-stage);
+}
+.project-icon-tile {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border: 1px solid var(--portfolio-border);
+  border-radius: 12px;
+  background: var(--portfolio-card);
+}
+.project-icon-tile img { display: block; width: 28px; height: 28px; object-fit: contain; }
+.project-copy { display: grid; gap: 4px; padding: 16px 20px 20px; }
+.project-title { color: var(--portfolio-fg); font-size: 14px; font-weight: 500; line-height: 20px; }
+.project-description { color: var(--portfolio-muted); font-size: 12px; line-height: 19.5px; }
+
+@media (min-width: 640px) {
+  .portfolio-shell { padding-top: 96px; padding-bottom: 96px; }
+  .devanagari-name { font-size: 60px; line-height: 75px; }
+  .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Hide Next.js dev/build indicators and error overlays. `devIndicators: false`
+ * in next.config.js disables the build-activity badge, but the dev-tools
+ * button and error toasts still render into <nextjs-portal> in dev. End
+ * users viewing the live sandbox should not see these. The element does not
+ * exist in production builds, so this rule is a harmless no-op there. */
+nextjs-portal {
+  display: none !important;
+}
+
+/* Scroll reveal — pairs with src/components/scroll-reveal.tsx (mounted once
+ * in the (frontend) layout). Elements with `reveal` fade + rise in when they
+ * enter the viewport. The hidden state is gated on `html.js` (set by the
+ * layout's inline head script) so content renders visible when scripting is
+ * disabled or the observer never runs — never hide reveal content in an
+ * ungated base rule. Reduced motion renders everything in place, no
+ * animation. */
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease;
+}
+html.js .reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Site-wide reduced-motion guard: every animation and transition collapses to
+ * a single frame when the visitor asks for reduced motion. Site code relies
+ * on this guard instead of wrapping each animation individually — keep it.
+ * (Loaded by the (frontend) layout only — the embedded CMS admin has its own
+ * stylesheet entry, so admin UI motion is untouched.) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
