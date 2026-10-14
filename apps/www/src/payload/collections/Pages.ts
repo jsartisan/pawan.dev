@@ -19,49 +19,15 @@ export const Pages: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', 'updatedAt'],
     hideAPIURL: true,
-    // Renders as the list-view sub-header (styled by admin-skin.css) to match
-    // the Kite content editor's "title + description" page header.
     description: 'Create and manage the pages for your website.',
-    components: {
-      // Custom save controls: an explicit Save button plus a save-state badge
-      // (Saved / Unsaved changes / Saving). Drafts are off, so Save writes
-      // straight to the live page. See src/admin/SaveControls.
-      // The Back control that replaces the hidden breadcrumb is applied to
-      // every collection centrally (`withKiteAdmin` in src/payload/kiteAdmin),
-      // so it is deliberately not repeated here.
-      edit: { SaveButton: '/admin/SaveControls#SaveControls' },
-      // The design-system list view is applied to every collection centrally
-      // (`withKiteAdmin` in src/payload/kiteAdmin.ts) rather than wired per
-      // collection here. See src/admin/KiteListView for why it owns the whole
-      // view: Payload's list-controls row (search, Columns, Filters) renders
-      // above every override slot, so it cannot be replaced piecemeal.
-    },
   },
   fields: [
-    {
-      // "Start from an idea" — the panel above the form on the create screen
-      // (see src/admin/IdeaPanel.tsx). First in the list because it is what
-      // the editor reaches for before the empty form below it, and it renders
-      // nowhere else: on an existing page it draws nothing. Carries no data
-      // (ui field).
-      name: 'ideaPanel',
-      type: 'ui',
-      admin: {
-        components: { Field: '/admin/IdeaPanel#IdeaPanel' },
-      },
-    },
     // Presentational grouping only — an UNNAMED group does not nest data, so the
-    // `title`/`slug` paths stay top-level (the frontend renderer, seed manifest,
-    // and autosave/autofill all still reference them unchanged). The header
-    // icon + label render via a custom Label component; admin-skin.css cards the
-    // `.kite-section` wrapper. `admin.width` lays the two fields side by side.
+    // `title`/`slug` paths stay top-level (the frontend renderer and seed
+    // manifest still reference them unchanged).
     {
       type: 'group',
       label: 'Page Details',
-      admin: {
-        className: 'kite-section',
-        components: { Label: '/admin/SectionLabel#PageDetailsLabel' },
-      },
       // `admin.width` only lays fields side by side inside a `row` (Payload's
       // `.render-fields` otherwise stacks them); the row is presentational and
       // does not nest data, so `title`/`slug` stay top-level paths.
@@ -96,10 +62,8 @@ export const Pages: CollectionConfig = {
       type: 'blocks',
       label: 'Layout',
       admin: {
-        className: 'kite-section',
         // Block rows start collapsed so the page reads as a tidy section list.
         initCollapsed: true,
-        components: { Label: '/admin/SectionLabel#LayoutLabel' },
       },
       blocks: layoutBlocks,
     },
@@ -107,10 +71,6 @@ export const Pages: CollectionConfig = {
       name: 'seo',
       type: 'group',
       label: 'SEO',
-      admin: {
-        className: 'kite-section',
-        components: { Label: '/admin/SectionLabel#SeoLabel' },
-      },
       // Single-column, full-width stacked fields — no `row`/`width` so each
       // field spans the card.
       fields: [
@@ -134,8 +94,6 @@ export const Pages: CollectionConfig = {
           name: 'noindex',
           type: 'checkbox',
           defaultValue: false,
-          // Renders the design system's Switch (see src/admin/KiteField),
-          // wired by `withKiteAdmin` along with every other checkbox.
           admin: {
             description: 'Prevent search engines from indexing this page',
           },
@@ -169,16 +127,6 @@ export const Pages: CollectionConfig = {
           },
         },
       ],
-    },
-    {
-      // Invisible watcher: auto-fills a block with AI content when one is added
-      // via the native "Add Layout" (see src/admin/SectionAutofill.tsx). Carries
-      // no data (ui field).
-      name: 'sectionAutofill',
-      type: 'ui',
-      admin: {
-        components: { Field: '/admin/SectionAutofill#SectionAutofill' },
-      },
     },
   ],
 };

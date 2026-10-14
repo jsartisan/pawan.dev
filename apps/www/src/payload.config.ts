@@ -7,7 +7,6 @@ import { Pages } from './payload/collections/Pages';
 import { Users } from './payload/collections/Users';
 import { generatedCollections } from './payload/collections/generated';
 import { SiteSettings } from './payload/globals/SiteSettings';
-import { withKiteAdmin, withKiteAdminGlobal } from './payload/kiteAdmin';
 import { attachPoolErrorHandler } from './payload/pool-error-handler';
 import { richTextEditor } from './payload/richText';
 import { resolveSchemaName } from './payload/schema-name';
@@ -92,12 +91,14 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
     components: {
-      // Keep the embedded-admin session alive. `/admin-login` exchanges the
-      // one-time platform token for a sandbox-signed session cookie (~15 min);
-      // this always-mounted provider slides it before it expires by re-exchanging
-      // a fresh token, so navigating after some idle time doesn't bounce to
-      // `/admin/login` and strand the admin on the loading splash. See
-      // `src/admin/SessionKeepalive.tsx`.
+      // Platform-handoff plumbing only — these providers render no UI. The
+      // admin itself (dashboard, nav, list/edit views, field inputs, login
+      // chrome) is Payload's stock admin.
+      //
+      // `/admin-login` exchanges the one-time platform token for a signed
+      // session cookie (~15 min); this always-mounted provider slides it
+      // before it expires by re-exchanging a fresh token when the admin is
+      // embedded in the platform. See `src/admin/SessionKeepalive.tsx`.
       providers: [
         '/admin/SessionKeepalive#SessionKeepalive',
         // Follow the platform's appearance setting while the admin is open —
@@ -110,37 +111,6 @@ export default buildConfig({
         // on the dashboard. See `src/admin/LocationSync.tsx`.
         '/admin/LocationSync#LocationSync',
       ],
-      // Hide the admin logout button: the content tab embeds this admin via a
-      // platform-minted auto-login token with no in-iframe re-login, so logging
-      // out would strand the editor. See `src/admin/HiddenLogout.tsx`.
-      logout: {
-        Button: '/admin/HiddenLogout#HiddenLogout',
-      },
-      // Hide the admin navigation sidebar: the content tab embeds this admin
-      // scoped to content editing, so the Collections/Globals nav is redundant
-      // chrome. See `src/admin/HiddenNav.tsx`.
-      Nav: '/admin/HiddenNav#HiddenNav',
-      // Brand mark for the screens Payload still renders it on — the loading
-      // splash, and the login screen a session expiry can bounce to. The
-      // app header that used to carry it is hidden (admin-skin.css), so this
-      // no longer brands the breadcrumb home mark.
-      graphics: {
-        Icon: '/admin/KiteIcon#KiteIcon',
-      },
-      // Replace Payload's stock widget dashboard (the `/admin` homepage) with
-      // the Kite card layout — the editor's entry point since the nav is hidden.
-      // See `src/admin/Dashboard.tsx`.
-      views: {
-        dashboard: {
-          Component: '/admin/Dashboard#Dashboard',
-        },
-        // The account screen edits the machine-provisioned admin user this
-        // admin authenticates as — nothing an editor owns. Bounced to the
-        // dashboard. See `src/admin/AccountRedirect.tsx`.
-        account: {
-          Component: '/admin/AccountRedirect#AccountRedirect',
-        },
-      },
     },
     // Live Preview: the admin renders the actual page in a responsive iframe so
     // editors see their content in context. The URL is same-origin (relative),
@@ -169,14 +139,9 @@ export default buildConfig({
   // Content collections (e.g. a blog) are generation-driven: the generator
   // authors them into `collections/generated.ts` only when the site needs
   // repeating content. The template ships none, so a simple site has just
-  // Users + Pages.
-  //
-  // `withKiteAdmin` applies the design-system field renderers and list view
-  // across every collection and global here rather than field by field, so
-  // generator-authored collections and blocks are covered too — see
-  // src/payload/kiteAdmin.ts.
-  collections: [Users, Pages, ...generatedCollections].map(withKiteAdmin),
-  globals: [SiteSettings].map(withKiteAdminGlobal),
+  // Users + Pages. All of them render with Payload's stock admin UI.
+  collections: [Users, Pages, ...generatedCollections],
+  globals: [SiteSettings],
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },

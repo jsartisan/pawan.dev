@@ -3,12 +3,8 @@
 //
 // Three things here fail silently and each one produces a plausible-looking
 // page nobody can build:
-//   - the serializer drifting from the admin panel's
-//     (`src/admin/blockFill.tsx`), so a page generated server-side is planned
-//     against different field definitions than the same page generated in the
-//     browser — the script carries a copy precisely because it is shipped into
-//     sites that have no `blockFill.tsx`, so nothing but this check holds the
-//     two together;
+//   - the serializer mis-tagging image fields or dropping nested fields, so a
+//     page generated server-side is planned against wrong field definitions;
 //   - a site's OWN generated block missing from the export, which silently
 //     restricts every generated page to the baked library — the bespoke
 //     section the design exists for can never be planned;
@@ -23,7 +19,6 @@
 // Run locally: pnpm exec tsx scripts/export-block-schemas.test.ts
 
 import type { Block, Field } from 'payload';
-import { serializeFields as panelSerializeFields } from '../src/admin/blockFill';
 import config from '../src/payload.config';
 import { layoutBlocks } from '../src/payload/blocks';
 import { buildSchemaDocument, serializeFields } from './export-block-schemas';
@@ -39,19 +34,14 @@ function check(name: string, ok: boolean, detail = ''): void {
   console.error(`  FAIL  ${name}${detail ? `: ${detail}` : ''}`);
 }
 
-// --- The shipped serializer and the panel's are one definition --------------
+// --- The serializer tags image fields and keeps nested fields ----------------
 {
-  console.log('the script serializes fields exactly as the admin panel does');
-  for (const block of layoutBlocks as Block[]) {
-    const mine = JSON.stringify(serializeFields(block.fields));
-    const panel = JSON.stringify(panelSerializeFields(block.fields));
-    check(`${block.slug} serializes identically`, mine === panel, panel);
-  }
+  console.log('the script serializes field shapes the platform plans against');
 
   // The library happens to use a subset of Payload's field kinds, so the
-  // shapes that separate the two implementations are exercised explicitly:
+  // other shapes are exercised explicitly:
   // an untagged image field, a tagged one, a required field, options, nested
-  // groups and arrays, and the two kinds the panel drops.
+  // groups and arrays, and the two kinds the export drops.
   const awkward: Field[] = [
     { name: 'heading', type: 'text', required: true },
     { name: 'backdropUrl', type: 'text' },
@@ -80,13 +70,6 @@ function check(name: string, ok: boolean, detail = ''): void {
     { name: 'notice', type: 'ui' },
     { type: 'row', fields: [{ name: 'inRow', type: 'text' }] },
   ] as Field[];
-  check(
-    'the shapes the library does not use agree too',
-    JSON.stringify(serializeFields(awkward)) ===
-      JSON.stringify(panelSerializeFields(awkward)),
-    JSON.stringify(serializeFields(awkward)),
-  );
-
   const serialized = serializeFields(awkward);
   check(
     'an image field is tagged by its custom flag',

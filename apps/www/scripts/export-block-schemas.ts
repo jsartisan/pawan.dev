@@ -10,24 +10,14 @@ import { generatedCollections } from '../src/payload/collections/generated';
 // (the baked library plus its own `generated.ts`) with each block's fields
 // serialized, and the content collections it holds.
 //
-// The platform plans a page against these. Inside the admin the panel reads
-// them straight out of the running config (`src/admin/IdeaPanel.tsx`); a page
-// generated server-side has no browser, so this script is shipped into the
-// site's sandbox and run there — the site's OWN blocks, not the template's,
-// which is the whole point: a bespoke `storyScroller` a design needed is
-// plannable exactly like `hero`.
+// The platform plans a page against these. A page generated server-side has no
+// browser, so this script is shipped into the site's sandbox and run there —
+// the site's OWN blocks, not the template's, which is the whole point: a
+// bespoke `storyScroller` a design needed is plannable exactly like `hero`.
 //
 // Output: CLI arg path, else env OUT_FILE, else ./block-schemas.json.
 // Needs no environment and no database: it reads the site's TypeScript config
 // modules, never Payload's Local API.
-//
-// `serializeFields` below MIRRORS `src/admin/blockFill.tsx`, and
-// `export-block-schemas.test.ts` fails if the two ever disagree. The copy is
-// deliberate: this script is shipped into sites generated BEFORE the panel
-// existed, where `src/admin/blockFill.tsx` is not on disk at all, so importing
-// it would break the script on exactly the sites shipping it is for. (It does
-// import cleanly under tsx where it exists — the reuse was verified and
-// rejected on the older-site ground alone.)
 
 export type SerializedField = {
   name: string;

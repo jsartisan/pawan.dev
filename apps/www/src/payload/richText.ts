@@ -1,6 +1,6 @@
 import { BlocksFeature, lexicalEditor } from '@payloadcms/richtext-lexical';
 import type { Block } from 'payload';
-import { imageUrlField, KITE_FIELD_COMPONENTS } from './fields';
+import { imageUrlField } from './fields';
 
 // A markdown image alone on its line: `![alt](url)` or `![alt](url "title")`.
 // `markdownDoc` moves every image onto its own line before converting.
@@ -9,7 +9,7 @@ const MARKDOWN_IMAGE_LINE =
 
 // An image inside rich text (article and page bodies). Images in this template
 // are Cloudinary URL fields, not uploads, so the block holds the URL and the
-// admin edits it with the same image field and thumbnail as every other image.
+// admin edits it with the same image-URL field as every other image.
 // Render it through `RichTextContent`, which carries the block's converter.
 export const richTextImageBlock: Block = {
   slug: 'richTextImage',
@@ -17,17 +17,8 @@ export const richTextImageBlock: Block = {
   labels: { singular: 'Image', plural: 'Images' },
   fields: [
     imageUrlField('url', { label: 'Image URL', required: true }),
-    {
-      name: 'alt',
-      type: 'text',
-      label: 'Alt text',
-      admin: { components: KITE_FIELD_COMPONENTS.text },
-    },
-    {
-      name: 'caption',
-      type: 'text',
-      admin: { components: KITE_FIELD_COMPONENTS.text },
-    },
+    { name: 'alt', type: 'text', label: 'Alt text' },
+    { name: 'caption', type: 'text' },
   ],
   jsx: {
     customStartRegex: MARKDOWN_IMAGE_LINE,

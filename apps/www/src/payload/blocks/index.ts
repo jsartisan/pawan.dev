@@ -2,7 +2,6 @@ import type { Block } from 'payload';
 import { imageUrlField } from '../fields';
 import { lexicalDoc } from '../lexical';
 import { generatedBlocks } from './generated';
-import { withPickerIcon } from './pickerIcons';
 
 // Fixed block library shared by every generated design. The data shape is
 // baked into the template so the page renderer and the seed manifest agree on
@@ -14,11 +13,8 @@ import { withPickerIcon } from './pickerIcons';
 
 // Shared admin config for every layout block row. Payload's default block row
 // shows the block type plus an editable block-name input whose empty state reads
-// "Untitled" (noise). We drop that input and render "<Block Type> — <heading>"
-// via a custom Label so collapsed rows are identifiable. The Label component is
-// registered in the admin importMap.
+// "Untitled" (noise), so the input is dropped and the row shows the block type.
 const blockRowAdmin: Block['admin'] = {
-  components: { Label: '/admin/BlockRowLabel#BlockRowLabel' },
   disableBlockName: true,
 };
 
@@ -375,21 +371,17 @@ const libraryBlocks: Block[] = [
 // Generated blocks are authored without an admin row config, so we force
 // `blockRowAdmin` onto them here — otherwise Payload renders its default row
 // with the empty "Untitled" block-name input. The block's own `admin` still
-// wins for anything else it sets (e.g. className); only the custom Label and
-// `disableBlockName` are guaranteed. The `background` field is added by the
-// author when wanted.
+// wins for anything else it sets (e.g. className); only `disableBlockName` is
+// guaranteed. The `background` field is added by the author when wanted.
 const withBlockRowAdmin = (block: Block): Block => ({
   ...block,
   admin: {
     ...block.admin,
     ...blockRowAdmin,
-    components: { ...block.admin?.components, ...blockRowAdmin?.components },
   },
 });
 
-// Every layout block, library or generated, gets an "Add Layout" picker icon
-// (see ./pickerIcons.ts).
 export const layoutBlocks: Block[] = [
   ...libraryBlocks,
   ...generatedBlocks.map(withBlockRowAdmin),
-].map(withPickerIcon);
+];

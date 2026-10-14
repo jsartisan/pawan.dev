@@ -15,14 +15,6 @@ export const SiteSettings: GlobalConfig = {
   },
   admin: {
     hideAPIURL: true,
-    components: {
-      // Same save controls as Pages so the global's header matches — an explicit
-      // Save button plus a save-state badge. See src/admin/SaveControls.
-      // The Back control that replaces the hidden breadcrumb is applied to
-      // every collection and global centrally (`withKiteAdminGlobal` in
-      // src/payload/kiteAdmin), so it is deliberately not repeated here.
-      elements: { SaveButton: '/admin/SaveControls#SaveControls' },
-    },
   },
   fields: [
     { name: 'brandName', type: 'text', required: true },
