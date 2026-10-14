@@ -75,6 +75,19 @@ function loadGeneratedRedirects() {
 //     allowlists — `allowedDevOrigins` does not cover Server Actions.
 const sandboxPreviewOrigins = ['*.sandbox.kite.ai'];
 
+// The protected route `src/app/api/v1/kite-platform/[...path]/route.ts` still
+// imports this specifier from a package that is no longer installed. Resolve it
+// to a local handler that answers 404 (see src/lib/kite-platform-retired.ts).
+// Remove with the route file once the protected-file change is approved.
+const RETIRED_PLATFORM_SPECIFIER =
+  '@appsmithorg/template-backend/next/kite-platform';
+const retiredPlatformHandler = path.join(
+  dirname,
+  'src',
+  'lib',
+  'kite-platform-retired.ts',
+);
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // sharp's libvips shared library is opened by the OS dynamic linker through
@@ -98,6 +111,18 @@ const nextConfig = {
     '**/*': ['../../node_modules/@img/sharp-libvips-*/lib/**'],
   },
   reactStrictMode: true,
+  turbopack: {
+    resolveAlias: {
+      [RETIRED_PLATFORM_SPECIFIER]: './src/lib/kite-platform-retired.ts',
+    },
+  },
+  webpack(config) {
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      [RETIRED_PLATFORM_SPECIFIER]: retiredPlatformHandler,
+    };
+    return config;
+  },
   devIndicators: false,
   images: {
     unoptimized: true,
