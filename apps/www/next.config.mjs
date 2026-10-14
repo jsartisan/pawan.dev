@@ -90,8 +90,12 @@ const nextConfig = {
   // pulls in symlinked directories, and Vercel rejects a serverless package
   // that contains those ("invalid deployment package for a Serverless
   // Function") — failing the deploy rather than fixing the site.
+  //
+  // In the pawan.dev monorepo the hoisted install lives at the repository root,
+  // so the library is traced from there and the tracing root is set to match.
+  outputFileTracingRoot: path.join(dirname, '..', '..'),
   outputFileTracingIncludes: {
-    '**/*': ['./node_modules/@img/sharp-libvips-*/lib/**'],
+    '**/*': ['../../node_modules/@img/sharp-libvips-*/lib/**'],
   },
   reactStrictMode: true,
   devIndicators: false,

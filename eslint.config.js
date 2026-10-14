@@ -13,6 +13,8 @@ export default tseslint.config(
       'eslint.config.mjs', 
       'eslint.config.js', 
       'apps/www/scripts/**',
+      // The Next.js/Payload portfolio keeps its own prettier + tsc checks.
+      'apps/www/**',
       '**/scripts/**',
       'apps/www/next.config.js',
       'apps/www/postcss.config.js'
