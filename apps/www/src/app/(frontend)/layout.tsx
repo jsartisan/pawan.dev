@@ -3,8 +3,6 @@ import {
   RUNTIME_ERROR_CAPTURE_SCRIPT,
   buildErrorProviderPin,
   buildPosthogInitScript,
-  escapeJsonForScript,
-  isValidPosthogToken,
 } from '@appsmithorg/template-frontend';
 import { getPayload } from 'payload';
 import config from '@payload-config';
@@ -89,11 +87,12 @@ export default async function FrontendLayout({
   // (one source with the Vite posthog-injector); it returns null for a missing
   // or malformed token.
   const posthogOptions: PosthogInitOptions = {
-    // The Kite SDK below owns the event vocabulary — page_viewed, engagement,
-    // stamped interactions — exactly as in the classic template, so PostHog's
-    // native capture must be OFF: the analytics read side counts $pageview
-    // AND page_viewed under a one-vocabulary-per-site assumption, and leaving
-    // native capture on would double-count every view.
+    // Native capture is OFF. It was switched off because the
+    // private Kite analytics SDK used to own the event vocabulary
+    // (page_viewed, engagement, stamped interactions). That SDK has been
+    // removed from this app, so with these flags PostHog records no page
+    // views or clicks; only the runtime error capture below still reports
+    // through it. Set these to true to turn PostHog's own capture back on.
     capturePageview: false,
     capturePageleave: false,
     autocapture: false,
@@ -111,8 +110,7 @@ export default async function FrontendLayout({
     // back to its US default.
     apiHost: process.env.NEXT_PUBLIC_KITE_POSTHOG_HOST,
     // The helper emits a NAMED instance ('kite') unconditionally, so
-    // `window.__KITE_PH__` is the Kite destination on every site — and the
-    // handle the SDK loaded below captures through.
+    // `window.__KITE_PH__` is the Kite destination on every site.
   };
   const posthogScript =
     process.env.NODE_ENV === 'production'
@@ -120,33 +118,6 @@ export default async function FrontendLayout({
           process.env.NEXT_PUBLIC_KITE_POSTHOG_KEY,
           posthogOptions,
         )
-      : null;
-
-  // Kite custom-event analytics envelope + the stamp-driven SDK, identical to
-  // the classic template's wiring: the SDK is the @appsmithorg/kite-analytics
-  // dependency, copied into public/ by the prebuild script, so the served file
-  // is the version this template's lockfile resolved. Payload pages
-  // gain the lifecycle events and provider mirroring even before their blocks
-  // carry data-kite-* stamps. Production-only; needs both a PostHog project
-  // and a website id. `<` escaped so no value can close the inline <script>.
-  const kiteEnv =
-    process.env.NODE_ENV === 'production' &&
-    isValidPosthogToken(process.env.NEXT_PUBLIC_KITE_POSTHOG_KEY) &&
-    process.env.NEXT_PUBLIC_KITE_WEBSITE_ID
-      ? escapeJsonForScript({
-          posthogToken: process.env.NEXT_PUBLIC_KITE_POSTHOG_KEY,
-          websiteId: process.env.NEXT_PUBLIC_KITE_WEBSITE_ID,
-          accountId: process.env.NEXT_PUBLIC_KITE_ACCOUNT_ID || undefined,
-          goalType: process.env.NEXT_PUBLIC_KITE_GOAL_TYPE || undefined,
-          // The site's own analytics providers, DECLARED by the platform's
-          // detector for this exact site (deploy env, comma-separated
-          // detector names). The SDK's mirroring wraps only these.
-          mirrorProviders: (process.env.NEXT_PUBLIC_KITE_MIRROR_PROVIDERS || '')
-            .split(',')
-            .map((name) => name.trim())
-            .filter(Boolean),
-          schemaVersion: '1.0',
-        })
       : null;
 
   // Pinned when the team connected LinkedIn Ads and injected at build; absent for
@@ -239,19 +210,6 @@ export default async function FrontendLayout({
             id="posthog-analytics"
             dangerouslySetInnerHTML={{ __html: posthogScript }}
           />
-        )}
-        {/* Kite custom-event analytics SDK. Inline envelope (parse-time, after */}
-        {/* PostHog init) then the deferred versioned SDK artifact from public/. */}
-        {kiteEnv && (
-          <>
-            <script
-              id="kite-analytics-env"
-              dangerouslySetInnerHTML={{
-                __html: `window.__KITE_ENV__=${kiteEnv};`,
-              }}
-            />
-            <script src="/kite-analytics.js" defer />
-          </>
         )}
         {/* LinkedIn Insight Tag for the team's own ad account. */}
         {linkedinInsightScript && (

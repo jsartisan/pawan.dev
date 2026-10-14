@@ -1,5 +1,2 @@
 .vercel
 .env*
-
-# generated at prebuild by scripts/copy-kite-analytics.mjs
-/public/kite-analytics.js
