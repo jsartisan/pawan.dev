@@ -1,42 +1,5 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
-node_modules
-/.pnp
-.pnp.js
-.yarn/install-state.gz
-
-# testing
-/coverage
-
-# tanstack start / nitro
-.output/
-.vercel/
-
-# production
-/build
-
-# misc
-.DS_Store
-*.pem
-.eslintcache
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# local env files
-.env*
-.env*.local
-
-# vercel
 .vercel
+.env*
 
-# typescript
-*.tsbuildinfo
-# tanstack router generated
-app/routeTree.gen.ts
-
-# playground
-/playground
+# generated at prebuild by scripts/copy-kite-analytics.mjs
+/public/kite-analytics.js

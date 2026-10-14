@@ -23,10 +23,9 @@
           "introduction": "I'm a frontend developer who loves building for the web. I care about the little details that make interfaces feel right — smooth interactions, thoughtful motion, and clean code.",
           "contactText": "You can reach me at @pawankumar2901 and via email or see my code on GitHub.",
           "projects": [
-            { "title": "Magnus UI", "description": "Open source utility-first UI library for React Native.", "href": "https://magnus-ui.com", "iconUrl": "https://www.pawan.dev/magnus-ui.svg" },
+            { "title": "Magnus UI", "description": "Open source utility-first UI library for React Native.", "href": "https://magnus-ui.pawan.dev/", "iconUrl": "https://www.pawan.dev/magnus-ui.svg" },
             { "title": "Taki UI", "description": "A UI library similar to shadcn, built with react-aria.", "href": "https://taki-ui.com", "iconUrl": "https://www.pawan.dev/taki-ui.svg" },
-            { "title": "FrontendChallenges", "description": "A site for frontend interview challenges, built with Next.js.", "href": "https://frontend-challenges.com", "iconUrl": "https://www.pawan.dev/frontend-challenges.svg" },
-            { "title": "Frontend Coach", "description": "Learn frontend development through interactive exercises.", "href": "https://frontend-coach.com", "iconUrl": "https://www.pawan.dev/frontend-coach.svg" }
+            { "title": "Frontend Challenges", "description": "A site for frontend interview challenges, built with Next.js.", "href": "https://frontend-challenges.com", "iconUrl": "https://www.pawan.dev/frontend-challenges.svg" }
           ]
         }
       ]

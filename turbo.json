@@ -6,9 +6,16 @@
   "tasks": {
     "build": {
       "outputs": [
+        ".next/**",
+        "!.next/cache/**",
         ".output/**",
         ".vercel/output/**",
         "dist/**"
+      ],
+      "env": [
+        "APP_DATABASE_URL",
+        "PAYLOAD_SECRET",
+        "PAYLOAD_SCHEMA"
       ]
     },
     "dev": {
