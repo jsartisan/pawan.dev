@@ -23,7 +23,6 @@
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
-    "@appsmithorg/kite-ui": "^0.2.1",
     "@appsmithorg/template-backend": "1.1.2",
     "@appsmithorg/template-frontend": "1.1.11",
     "@appsmithorg/template-shared": "1.0.4",
@@ -38,8 +37,7 @@
     "payload": "3.85.0",
     "react": "19.2.5",
     "react-dom": "19.2.5",
-    "sharp": "0.35.4",
-    "tw-animate-css": "^1.3.7"
+    "sharp": "0.35.4"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.2.2",

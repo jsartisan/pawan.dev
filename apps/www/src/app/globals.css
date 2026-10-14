@@ -5,16 +5,6 @@
  * no-ops and the content renders as unstyled flow text. */
 @plugin "@tailwindcss/typography";
 
-/* This is the *public site's* stylesheet. The embedded CMS admin has its own
- * Tailwind entry point (`src/admin/admin-ds.css`) with its own token set, so
- * scanning `src/admin` here only harvests class names the site never renders —
- * about 4.5KB of dead utilities in every generated site's CSS. Exclude it.
- *
- * The path is relative to THIS file (`src/app/` -> `src/admin`). A project-root
- * spelling such as "./src/admin" silently matches nothing rather than erroring,
- * so verify any change to it against the built CSS. */
-@source not "../admin";
-
 @theme {
   --color-portfolio-bg: oklch(1 0 0);
   --color-portfolio-fg: oklch(0 0 0);
@@ -54,11 +44,10 @@ body {
   color: var(--portfolio-fg);
 }
 
-/* Match the font smoothing source sites near-universally set — both halves,
- * as the admin theme already does (src/admin/admin-theme.css). This template
- * seeds every Payload site, not only migrations; without the rule a migrated
- * page's glyphs render slightly heavier than its source, which surfaces as a
- * page-wide text diff against the original. */
+/* Match the font smoothing source sites near-universally set — both halves.
+ * This template seeds every Payload site, not only migrations; without the
+ * rule a migrated page's glyphs render slightly heavier than its source, which
+ * surfaces as a page-wide text diff against the original. */
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -221,8 +210,8 @@ html.js .reveal.is-revealed {
 /* Site-wide reduced-motion guard: every animation and transition collapses to
  * a single frame when the visitor asks for reduced motion. Site code relies
  * on this guard instead of wrapping each animation individually — keep it.
- * (Loaded by the (frontend) layout only — the embedded CMS admin has its own
- * stylesheet entry, so admin UI motion is untouched.) */
+ * (Loaded by the (frontend) layout only — the Payload admin uses Payload's own
+ * stylesheet, so admin UI motion is untouched.) */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

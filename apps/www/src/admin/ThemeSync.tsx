@@ -15,8 +15,7 @@ import { isEmbedded, requestFromParent } from './parentRpc';
 // resolved by the platform). The admin is a separate cross-origin document, so
 // the platform's own theme attribute never reaches it; this is the client half
 // of the handoff, applied through Payload's `setTheme` (which stamps
-// `data-theme` on `<html>` — the attribute Payload's stylesheet, kite-ui's
-// `light-dark()` tokens and the `dark:` variant in admin-ds.css all key off).
+// `data-theme` on `<html>` — the attribute Payload's stylesheet keys off).
 //
 // Two arms, both over the bridge in bridgeProtocol.ts:
 //   - on mount, ask the parent for its current theme. `/admin-login?theme=`
