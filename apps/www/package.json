@@ -9,8 +9,6 @@
     "pnpm": "~10.14.0"
   },
   "scripts": {
-    "prebuild": "node scripts/copy-kite-analytics.mjs",
-    "predev": "node scripts/copy-kite-analytics.mjs",
     "dev": "next dev -p 4321",
     "build": "next build",
     "start": "next start -p 4321",
@@ -25,7 +23,6 @@
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
-    "@appsmithorg/kite-analytics": "^1.1.0",
     "@appsmithorg/kite-ui": "^0.2.1",
     "@appsmithorg/template-backend": "1.1.2",
     "@appsmithorg/template-frontend": "1.1.11",

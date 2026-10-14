@@ -90,9 +90,6 @@ importers:
 
   apps/www:
     dependencies:
-      '@appsmithorg/kite-analytics':
-        specifier: ^1.1.0
-        version: 1.1.0
       '@appsmithorg/kite-ui':
         specifier: ^0.2.1
         version: 0.2.1(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(ai@5.0.276(zod@3.25.76))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(tailwindcss@4.2.2)
@@ -392,9 +389,6 @@ packages:
   '@apidevtools/json-schema-ref-parser@11.9.3':
     resolution: {integrity: sha512-60vepv88RwcJtSHrD6MjIL6Ta3SOYbgfnkHb+ppAVK+o9mXprRtulx7VlRl3lN3bbvysAfCS7WMVfhUYemB0IQ==}
     engines: {node: '>= 16'}
-
-  '@appsmithorg/kite-analytics@1.1.0':
-    resolution: {integrity: sha512-qK8JNbaMnZieRHeal1EXrkGv1ETD1a3rmxVhugf35fDEfJiQCJOKLvDhxyDmxP02tIAS5CVRRSjbAXPP1zSmdA==, tarball: https://npm.pkg.github.com/download/@appsmithorg/kite-analytics/1.1.0/38f932ca054c56604f301de20e03d55c90df4004}
 
   '@appsmithorg/kite-ui@0.2.1':
     resolution: {integrity: sha512-oivIUifoFzDub0OX5PmWhZ7eqYDwi4RQU8+TTGux8jxt9f7skhyLhyrtOd0pXiNebl6HQk0pejDXYCnVhB0qKA==, tarball: https://npm.pkg.github.com/download/@appsmithorg/kite-ui/0.2.1/243d2ec70e1b7fbc78da9a9964d2964a69209b72}
@@ -7404,8 +7398,6 @@ snapshots:
       '@jsdevtools/ono': 7.1.3
       '@types/json-schema': 7.0.15
       js-yaml: 4.3.2
-
-  '@appsmithorg/kite-analytics@1.1.0': {}
 
   '@appsmithorg/kite-ui@0.2.1(@types/react-dom@19.2.3(@types/react@19.2.14))(@types/react@19.2.14)(ai@5.0.276(zod@3.25.76))(react-dom@19.2.5(react@19.2.5))(react@19.2.5)(tailwindcss@4.2.2)':
     dependencies:
