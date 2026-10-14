@@ -23,9 +23,6 @@
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
-    "@appsmithorg/template-backend": "1.1.2",
-    "@appsmithorg/template-frontend": "1.1.11",
-    "@appsmithorg/template-shared": "1.0.4",
     "@payloadcms/db-postgres": "3.85.0",
     "@payloadcms/live-preview-react": "3.85.0",
     "@payloadcms/next": "3.85.0",

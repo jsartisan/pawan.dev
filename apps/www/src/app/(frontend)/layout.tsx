@@ -1,16 +1,10 @@
 import type { Metadata } from 'next';
-import {
-  RUNTIME_ERROR_CAPTURE_SCRIPT,
-  buildErrorProviderPin,
-  buildPosthogInitScript,
-} from '@appsmithorg/template-frontend';
 import { getPayload } from 'payload';
 import config from '@payload-config';
 import { SITE_SETTINGS_TAG, cmsCached } from '../../lib/cms-cache';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { RefreshRouteOnSave } from '@/components/RefreshRouteOnSave';
-import DevErrorOverlay from '@/components/dev-error-overlay';
 import ScrollReveal from '@/components/scroll-reveal';
 import {
   BRAND_FONT_ELEMENT_CSS,
@@ -35,17 +29,6 @@ export const metadata: Metadata = {
 // by a CMS save — cached in production with instant invalidation via the
 // SiteSettings afterChange hook (see src/lib/cms-cache.ts for the dev/prod
 // split and staleness bounds).
-// `apiHost` is an option of @appsmithorg/template-frontend 1.1.11. The installed
-// 1.1.10 predates it, so its published .d.ts rejects the property while the
-// helper below still reads it at runtime — a build-order gap, not a wrong call.
-// Mirror the ONE missing field by intersecting the published parameter type
-// rather than restating it, so every other option stays checked against the real
-// shape. Delete this once package.json's range floors at 1.1.11 (the
-// package-publish auto-PR) and pass the literal inline again.
-type PosthogInitOptions = NonNullable<
-  Parameters<typeof buildPosthogInitScript>[1]
-> & { apiHost?: string };
-
 const getSiteSettings = cmsCached(
   async () => {
     const payload = await getPayload({ config });
@@ -78,47 +61,6 @@ export default async function FrontendLayout({
     settings?.fonts,
   );
   const fontsHref = googleFontsHref(settings?.fonts);
-
-  // PostHog analytics (autocapture + pageviews) — sits beside Pirsch. Per-site
-  // project token injected at build via NEXT_PUBLIC_KITE_POSTHOG_KEY —
-  // Kite-namespaced so an imported site's own PostHog config, which reads the
-  // unprefixed name, is never resolved to Kite's token; production-only.
-  // The stub + token guard + init live in the shared `buildPosthogInitScript`
-  // (one source with the Vite posthog-injector); it returns null for a missing
-  // or malformed token.
-  const posthogOptions: PosthogInitOptions = {
-    // Native capture is OFF. It was switched off because the
-    // private Kite analytics SDK used to own the event vocabulary
-    // (page_viewed, engagement, stamped interactions). That SDK has been
-    // removed from this app, so with these flags PostHog records no page
-    // views or clicks; only the runtime error capture below still reports
-    // through it. Set these to true to turn PostHog's own capture back on.
-    capturePageview: false,
-    capturePageleave: false,
-    autocapture: false,
-    // Bootstrap on the first-party `kite_did` cookie rather than letting
-    // posthog-js mint its own anonymous id. The helper prepends the
-    // visitor-id script to what it returns, so this is one self-contained
-    // blob and the ordering cannot be broken by a caller.
-    // That id is what the platform reads off a same-origin form POST to
-    // attribute a server-recorded conversion, so it is wired on every
-    // consumer of this helper — not only the template that has a contact
-    // form today.
-    bootstrapFromVisitorId: true,
-    // Injected at build beside the token, from the same backend setting
-    // the management API and the read path use; absent, the helper falls
-    // back to its US default.
-    apiHost: process.env.NEXT_PUBLIC_KITE_POSTHOG_HOST,
-    // The helper emits a NAMED instance ('kite') unconditionally, so
-    // `window.__KITE_PH__` is the Kite destination on every site.
-  };
-  const posthogScript =
-    process.env.NODE_ENV === 'production'
-      ? buildPosthogInitScript(
-          process.env.NEXT_PUBLIC_KITE_POSTHOG_KEY,
-          posthogOptions,
-        )
-      : null;
 
   // Pinned when the team connected LinkedIn Ads and injected at build; absent for
   // every other team. Digits only, because the value is inlined into a script.
@@ -164,27 +106,6 @@ export default async function FrontendLayout({
             dangerouslySetInnerHTML={{ __html: BRAND_FONT_ELEMENT_CSS }}
           />
         ) : null}
-        {/* Runtime error capture. Inlined first so window listeners attach before */}
-        {/* any user code runs, catching async/window errors + unhandled rejections */}
-        {/* that the global-error boundary (render errors only) never sees. Gated */}
-        {/* on either analytics token. The provider pin (ANALYTICS_ERROR_PROVIDER, */}
-        {/* set by provisioning to match the backend Errors view) is prepended so */}
-        {/* writes go to the same provider reads do; absent, it falls back to */}
-        {/* whichever SDK is present. Script + pin live in the shared package (one */}
-        {/* source with the Vite runtime-error-capture plugin). */}
-        {process.env.NODE_ENV === 'production' &&
-          (process.env.NEXT_PUBLIC_PIRSCH_TOKEN ||
-            process.env.NEXT_PUBLIC_KITE_POSTHOG_KEY) && (
-            <script
-              id="runtime-error-capture"
-              dangerouslySetInnerHTML={{
-                __html:
-                  buildErrorProviderPin(
-                    process.env.NEXT_PUBLIC_ANALYTICS_ERROR_PROVIDER,
-                  ) + RUNTIME_ERROR_CAPTURE_SCRIPT,
-              }}
-            />
-          )}
         {/* Pirsch analytics. A static <script> (not next/script) so it sits in */}
         {/* the server HTML at parse time — pa.js then auto-tracks the first */}
         {/* pageview and SPA navigations. next/script's afterInteractive injects */}
@@ -201,16 +122,6 @@ export default async function FrontendLayout({
               data-code={process.env.NEXT_PUBLIC_PIRSCH_TOKEN}
             />
           )}
-        {/* PostHog analytics (autocapture + pageviews). Inline so it sits in the */}
-        {/* server HTML at parse time, beside Pirsch. Because this was built with */}
-        {/* bootstrapFromVisitorId, it already carries the first-party `kite_did` */}
-        {/* script ahead of the init — one tag, so the order cannot be broken here. */}
-        {posthogScript && (
-          <script
-            id="posthog-analytics"
-            dangerouslySetInnerHTML={{ __html: posthogScript }}
-          />
-        )}
         {/* LinkedIn Insight Tag for the team's own ad account. */}
         {linkedinInsightScript && (
           <script
@@ -227,7 +138,6 @@ export default async function FrontendLayout({
         {/* run for end users (it would also `router.refresh()` once on every */}
         {/* production page load). The sandbox preview runs `next dev`. */}
         {process.env.NODE_ENV !== 'production' && <RefreshRouteOnSave />}
-        {process.env.NODE_ENV !== 'production' && <DevErrorOverlay />}
         {/* Site-wide scroll-reveal observer. Mounted here only (it watches */}
         {/* <body> for new matches itself) — pages must not add their own. */}
         <ScrollReveal />
