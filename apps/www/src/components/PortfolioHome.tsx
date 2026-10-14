@@ -1,0 +1,78 @@
+import { home, type TextSegment } from '@/data/home';
+import { PronunciationControl } from './PronunciationControl';
+
+function Segments({ segments }: { segments: TextSegment[] }) {
+  return (
+    <>
+      {segments.map((segment, i) => {
+        if (segment.href) {
+          return (
+            <a
+              key={i}
+              href={segment.href}
+              {...(segment.external
+                ? { target: '_blank', rel: 'noreferrer' }
+                : {})}
+            >
+              {segment.text}
+            </a>
+          );
+        }
+        if (segment.emphasis) return <em key={i}>{segment.text}</em>;
+        return segment.text;
+      })}
+    </>
+  );
+}
+
+export function PortfolioHome() {
+  return (
+    <main className="portfolio-shell">
+      <div className="portfolio-intro">
+        <div className="pronunciation-row">
+          <span>{home.phoneticName}</span>
+          <PronunciationControl audioUrl={home.audioUrl} />
+        </div>
+        <h1 className="devanagari-name">{home.name}</h1>
+        <div className="intro-copy">
+          <p>
+            <Segments segments={home.introduction} />
+          </p>
+          <p>
+            <Segments segments={home.contact} />
+          </p>
+        </div>
+      </div>
+
+      <section className="projects-section" aria-labelledby="projects-title">
+        <h2 id="projects-title">{home.projectsHeading}</h2>
+        <div className="projects-grid">
+          {home.projects.map((project) => (
+            <a
+              key={project.title}
+              className="project-card"
+              href={project.href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${project.title}: ${project.description}`}
+            >
+              <span className="project-stage" aria-hidden="true">
+                <span className="project-icon-tile">
+                  {/* Original author-owned project mark, retained unchanged. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={project.iconUrl} alt="" width="28" height="28" />
+                </span>
+              </span>
+              <span className="project-copy">
+                <span className="project-title">{project.title}</span>
+                <span className="project-description">
+                  {project.description}
+                </span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}

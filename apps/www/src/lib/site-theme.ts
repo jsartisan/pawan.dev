@@ -1,22 +1,24 @@
-// Site Settings → CSS custom properties / Google Fonts URL.
-// Pure helpers consumed by `(frontend)/layout.tsx` so sanitizers stay
-// testable and typed against the generated Payload `SiteSetting` shape
-// (not a hand-rolled parallel of colors/fonts fields).
+// Site settings (`src/data/site.ts`) → CSS custom properties / Google Fonts URL.
+// Pure helpers consumed by `app/layout.tsx`.
 
 import type { CSSProperties } from 'react';
-import type { SiteSetting } from '@/payload-types';
 
-export type SiteColors = SiteSetting['colors'];
-export type SiteFonts = SiteSetting['fonts'];
+export type SiteColors = { primary?: string; accent?: string };
+export type SiteFonts = {
+  heading?: string;
+  body?: string;
+  display?: string;
+  mono?: string;
+};
 
-// Allow only safe CSS color literals from the CMS Site Settings global —
+// Allow only safe CSS color literals —
 // anything else is dropped so a crafted value cannot inject arbitrary CSS
 // into <html>.
 const CSS_COLOR_RE =
   /^(#[0-9a-fA-F]{3,8}|rgba?\([\d\s.,%/]+\)|hsla?\([\d\s.,%/]+\))$/;
 
 // Google Font family names: letters/digits, spaces, hyphens. Reject anything
-// else so a CMS value cannot break font-family or craft a hostile URL.
+// else so a value cannot break font-family or craft a hostile URL.
 const FONT_NAME_RE = /^[A-Za-z0-9][A-Za-z0-9 -]*$/;
 
 // CSS generic families — not loadable from Google Fonts; must not appear in
@@ -97,8 +99,7 @@ export function googleFontsHref(fonts: SiteFonts | undefined): string | null {
   return `https://fonts.googleapis.com/css2?${families}&display=swap`;
 }
 
-// Element-level rules so CMS fonts apply on migrated classic sites that never
-// registered Tailwind `font-heading` / `font-body` utilities. Vars are set on
+// Element-level rules so the brand fonts apply without registering Tailwind `font-heading` / `font-body` utilities. Vars are set on
 // <html>; these rules only fire when the matching var is present.
 export const BRAND_FONT_ELEMENT_CSS = `
 body { font-family: var(--brand-font-body, inherit); }

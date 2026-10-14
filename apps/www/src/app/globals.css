@@ -44,10 +44,8 @@ body {
   color: var(--portfolio-fg);
 }
 
-/* Match the font smoothing source sites near-universally set — both halves.
- * This template seeds every Payload site, not only migrations; without the
- * rule a migrated page's glyphs render slightly heavier than its source, which
- * surfaces as a page-wide text diff against the original. */
+/* Match the font smoothing the original site sets — both halves. Without it
+ * glyphs render slightly heavier than the original site's. */
 body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -209,9 +207,7 @@ html.js .reveal.is-revealed {
 
 /* Site-wide reduced-motion guard: every animation and transition collapses to
  * a single frame when the visitor asks for reduced motion. Site code relies
- * on this guard instead of wrapping each animation individually — keep it.
- * (Loaded by the (frontend) layout only — the Payload admin uses Payload's own
- * stylesheet, so admin UI motion is untouched.) */
+ * on this guard instead of wrapping each animation individually — keep it. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

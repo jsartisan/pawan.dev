@@ -1,66 +1,33 @@
 import type { Metadata } from 'next';
-import { getPayload } from 'payload';
-import config from '@payload-config';
-import { SITE_SETTINGS_TAG, cmsCached } from '../../lib/cms-cache';
-import { Header } from '@/components/Header';
-import { Footer } from '@/components/Footer';
-import { RefreshRouteOnSave } from '@/components/RefreshRouteOnSave';
 import ScrollReveal from '@/components/scroll-reveal';
+import { siteSettings } from '@/data/site';
 import {
   BRAND_FONT_ELEMENT_CSS,
   googleFontsHref,
   siteThemeStyle,
 } from '@/lib/site-theme';
 import { linkedInInsightTagScript } from '@/lib/linkedin-insight-tag';
-import '../globals.css';
-
-export const dynamic = 'force-dynamic';
+import { getBaseUrl } from '@/lib/site-url';
+import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Prototype',
-  description: '',
-  // Browsers with no icon link auto-request `/favicon.ico`, which would fall
-  // through the catch-all route into a full CMS-backed not-found render;
-  // `next.config.mjs` rewrites that path to this static file as the backstop.
+  metadataBase: new URL(getBaseUrl()),
+  title: siteSettings.seo.title,
+  description: siteSettings.seo.description,
   icons: { icon: '/favicon.svg' },
 };
 
-// Read on every request of every route under `force-dynamic`, but only changed
-// by a CMS save — cached in production with instant invalidation via the
-// SiteSettings afterChange hook (see src/lib/cms-cache.ts for the dev/prod
-// split and staleness bounds).
-const getSiteSettings = cmsCached(
-  async () => {
-    const payload = await getPayload({ config });
-    return payload.findGlobal({ slug: 'site-settings' });
-  },
-  ['site-settings'],
-  [SITE_SETTINGS_TAG],
-);
-
-export default async function FrontendLayout({
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  // Site-wide chrome (header/footer) is read from the SiteSettings global so it
-  // stays consistent across routes and editable in the CMS. Tolerate an
-  // unseeded/unreachable DB during early boot by rendering just the children.
-  let settings = null;
-  try {
-    settings = await getSiteSettings();
-  } catch {
-    settings = null;
-  }
-
-  // CMS colors + fonts → CSS custom properties on <html>. Migration rewrites
-  // classic globals.css tokens to var(--brand-*, <fallback>) so Site Settings
-  // edits flow through without regenerating components.
+  // Brand colors + fonts → CSS custom properties on <html>, from `src/data/site.ts`.
   const { style: htmlStyle, hasFontVars } = siteThemeStyle(
-    settings?.colors,
-    settings?.fonts,
+    siteSettings.colors,
+    siteSettings.fonts,
   );
-  const fontsHref = googleFontsHref(settings?.fonts);
+  const fontsHref = googleFontsHref(siteSettings.fonts);
 
   // Pinned when the team connected LinkedIn Ads and injected at build; absent for
   // every other team. Digits only, because the value is inlined into a script.
@@ -133,17 +100,10 @@ export default async function FrontendLayout({
         )}
       </head>
       <body suppressHydrationWarning>
-        {/* Refreshes the page inside the admin's Live Preview iframe on save. */}
-        {/* Editing-time only — like the script injector above, it must never */}
-        {/* run for end users (it would also `router.refresh()` once on every */}
-        {/* production page load). The sandbox preview runs `next dev`. */}
-        {process.env.NODE_ENV !== 'production' && <RefreshRouteOnSave />}
         {/* Site-wide scroll-reveal observer. Mounted here only (it watches */}
         {/* <body> for new matches itself) — pages must not add their own. */}
         <ScrollReveal />
-        {settings ? <Header settings={settings} /> : null}
         {children}
-        {settings ? <Footer settings={settings} /> : null}
       </body>
     </html>
   );

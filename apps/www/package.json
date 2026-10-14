@@ -16,25 +16,13 @@
     "typecheck:tests": "tsc -p tsconfig.test.json --noEmit",
     "prettier": "prettier --check .",
     "prettier:fix": "prettier --write .",
-    "payload": "payload",
-    "generate:types": "payload generate:types",
-    "generate:importmap": "payload generate:importmap",
-    "seed": "tsx scripts/seed-payload.ts",
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
-    "@payloadcms/db-postgres": "3.85.0",
-    "@payloadcms/live-preview-react": "3.85.0",
-    "@payloadcms/next": "3.85.0",
-    "@payloadcms/richtext-lexical": "3.85.0",
-    "@payloadcms/ui": "3.85.0",
-    "graphql": "^16.8.1",
     "lucide-react": "^0.525.0",
     "next": "16.3.3",
-    "payload": "3.85.0",
     "react": "19.2.5",
-    "react-dom": "19.2.5",
-    "sharp": "0.35.4"
+    "react-dom": "19.2.5"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.2.2",
@@ -46,7 +34,6 @@
     "postcss": "8.5.23",
     "prettier": "3.6.2",
     "tailwindcss": "4.2.2",
-    "tsx": "^4.20.0",
     "typescript": "^5.8.3"
   }
 }
