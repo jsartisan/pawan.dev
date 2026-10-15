@@ -1,0 +1,9 @@
+# Pawan Kumar
+
+> Pawan Kumar is a frontend developer who cares about thoughtful interactions, motion, and clean code. His portfolio introduces him and links to Magnus UI, Taki UI, and Frontend Challenges.
+
+The project links lead to separate sites. Use those sites for details beyond the brief summaries here; this portfolio does not state Pawan's exact role or measured outcomes for each project. For contact, use the email link on the homepage.
+
+## Portfolio
+
+- [Pawan Kumar](/): Introduction, project summaries and links, GitHub, X, and email contact.
