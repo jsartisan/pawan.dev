@@ -17,7 +17,6 @@
     "plugins": [{ "name": "next" }],
     "paths": {
       "@/*": ["./src/*"],
-      "@payload-config": ["./src/payload.config.ts"],
       "@appsmithorg/template-backend/next/kite-platform": [
         "./src/lib/kite-platform-retired.ts"
       ]
@@ -35,6 +34,7 @@
     "iter1",
     "iter2",
     "iter3",
+    "src/payload/collections/Users.ts",
     "**/*.test.ts",
     "**/*.test.tsx"
   ]

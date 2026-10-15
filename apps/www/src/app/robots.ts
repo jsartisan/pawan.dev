@@ -29,8 +29,8 @@ const AI_CRAWLERS = [
   'CCBot',
 ];
 
-// Keep the CMS admin and its REST API out of the index.
-const DISALLOWED_PATHS = ['/api/', '/cms-api/', '/admin'];
+// Keep API routes and the retired platform login handoff (`/admin-login`) out of the index.
+const DISALLOWED_PATHS = ['/api/', '/admin'];
 
 export default function robots(): MetadataRoute.Robots {
   const baseUrl = getBaseUrl();
