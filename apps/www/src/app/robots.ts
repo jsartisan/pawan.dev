@@ -32,6 +32,10 @@ const AI_CRAWLERS = [
 // Keep API routes and the retired platform login handoff (`/admin-login`) out of the index.
 const DISALLOWED_PATHS = ['/api/', '/admin'];
 
+// Rendered once at build time, which `pnpm build:static` (output: 'export')
+// requires; the content only depends on build-time env anyway.
+export const dynamic = 'force-static';
+
 export default function robots(): MetadataRoute.Robots {
   const baseUrl = getBaseUrl();
   return {

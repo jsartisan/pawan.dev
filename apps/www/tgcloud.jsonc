@@ -1,0 +1,11 @@
+{
+  // Telegram Serverless: serves the static build (`pnpm build:static`) as this
+  // bot's Mini App at https://app<app_id>.tgcloud.ai/. Deploy with
+  // `pnpm deploy:telegram` after `npx tgcloud login` (or TGCLOUD_TOKEN in CI).
+  "$schema": "./node_modules/@tgcloud/cli/schema/tgcloud.json",
+  "static": {
+    "source": "out",
+    // Next.js puts content-hashed JS and CSS under /_next/static/.
+    "immutable": ["/_next/static/*"],
+  },
+}

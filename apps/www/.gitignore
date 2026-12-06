@@ -1,2 +1,7 @@
 .vercel
 .env*
+
+# static export (pnpm build:static) and Telegram Serverless
+/out/
+/.static-export-stash/
+/.tgcloud/
