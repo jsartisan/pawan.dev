@@ -13,6 +13,7 @@
     "build": "next build",
     "build:static": "node scripts/build-static.mjs",
     "deploy:telegram": "node scripts/build-static.mjs && tgcloud push",
+    "test:proxy": "node --test cloudflare-proxy/worker.test.mjs",
     "start": "next start -p 4321",
     "typecheck": "tsc --noEmit",
     "typecheck:tests": "tsc -p tsconfig.test.json --noEmit",

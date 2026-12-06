@@ -1,0 +1,14 @@
+# Cloudflare Worker that serves pawan.dev from Telegram Serverless.
+# Deploy from this folder with `npx wrangler deploy` (see README.md).
+name = "pawan-dev-proxy"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+# Attaches the Worker to pawan.dev and creates its DNS record. Needs the
+# pawan.dev zone to be on Cloudflare first.
+routes = [{ pattern = "pawan.dev", custom_domain = true }]
+
+[vars]
+# The address `pnpm deploy:telegram` (tgcloud push) printed, without a path.
+TGCLOUD_ORIGIN = "https://appXXXX.tgcloud.ai"
