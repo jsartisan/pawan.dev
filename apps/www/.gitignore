@@ -5,3 +5,4 @@
 /out/
 /.static-export-stash/
 /.tgcloud/
+/cloudflare-proxy/.wrangler/
