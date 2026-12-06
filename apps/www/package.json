@@ -11,6 +11,8 @@
   "scripts": {
     "dev": "next dev -p 4321",
     "build": "next build",
+    "build:static": "node scripts/build-static.mjs",
+    "deploy:telegram": "node scripts/build-static.mjs && tgcloud push",
     "start": "next start -p 4321",
     "typecheck": "tsc --noEmit",
     "typecheck:tests": "tsc -p tsconfig.test.json --noEmit",
@@ -27,6 +29,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "4.2.2",
     "@tailwindcss/typography": "0.5.20",
+    "@tgcloud/cli": "0.2.0",
     "@types/node": "^22.17.1",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",

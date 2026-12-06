@@ -22,6 +22,9 @@ const nextConfig = {
   // tracing for the deployed bundle starts there.
   outputFileTracingRoot: path.join(dirname, '..', '..'),
   reactStrictMode: true,
+  // `pnpm build:static` sets this to emit plain files in `out/` (see
+  // scripts/build-static.mjs). Regular builds are unaffected.
+  ...(process.env.STATIC_EXPORT === '1' ? { output: 'export' } : {}),
   turbopack: {
     resolveAlias: {
       [RETIRED_PLATFORM_SPECIFIER]: './src/lib/kite-platform-retired.ts',
