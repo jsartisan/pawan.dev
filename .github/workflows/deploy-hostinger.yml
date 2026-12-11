@@ -1,0 +1,78 @@
+# Builds pawan.dev as static files (`pnpm --filter www build:static`) and
+# deploys them to the pawan.dev website on Hostinger on every push to main.
+# One-time setup: add a Hostinger API token (hPanel → Profile → API) as the
+# repository secret HOSTINGER_API_TOKEN (see apps/www/HOSTINGER.md).
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time; never cancel one that is already running.
+concurrency:
+  group: hostinger
+  cancel-in-progress: false
+
+env:
+  DOMAIN: pawan.dev
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Uses the pnpm version from package.json's "packageManager".
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm --filter www build:static
+        env:
+          NEXT_PUBLIC_SITE_URL: https://pawan.dev
+          NEXT_TELEMETRY_DISABLED: "1"
+
+      # Apache on Hostinger serves the files as they are: use the exported
+      # 404 page for missing paths.
+      - name: Add .htaccess
+        run: echo "ErrorDocument 404 /404.html" > apps/www/out/.htaccess
+
+      - name: Install the Hostinger CLI
+        run: |
+          curl -fsSL https://github.com/hostinger/api-cli/releases/latest/download/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Deploy
+        env:
+          HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}
+          HOSTINGER_AGENT: ci
+        run: hostinger up apps/www/out --domain "$DOMAIN" --yes --format json
+
+      # Checks the Hostinger server itself, so this works before and after
+      # DNS points at Hostinger.
+      - name: Verify
+        env:
+          SERVER: ${{ vars.HOSTINGER_SERVER || 'srv920.hstgr.io' }}
+        run: |
+          IP=$(getent ahostsv4 "$SERVER" | awk 'NR==1 {print $1}')
+          echo "Checking https://$DOMAIN/ on $SERVER ($IP)"
+          for i in 1 2 3 4 5 6; do
+            if curl -sSk --resolve "$DOMAIN:443:$IP" "https://$DOMAIN/" | grep -q "Pawan Kumar"; then
+              echo "Home page OK"
+              curl -sSk --resolve "$DOMAIN:443:$IP" -o /dev/null -w "robots.txt %{http_code}\n" "https://$DOMAIN/robots.txt"
+              curl -sSk --resolve "$DOMAIN:443:$IP" -o /dev/null -w "missing page %{http_code}\n" "https://$DOMAIN/no-such-page"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "The home page on Hostinger does not show the site yet"
+          exit 1
