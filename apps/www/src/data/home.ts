@@ -49,20 +49,20 @@ export const home = {
     {
       title: 'Magnus UI',
       description: 'Open source utility-first UI library for React Native.',
-      href: 'https://magnus-ui.pawan.dev/',
+      href: 'https://magnus-ui.pawan.dev',
       iconUrl: '/magnus-ui.svg',
     },
     {
       title: 'Taki UI',
       description: 'A UI library similar to shadcn, built with react-aria.',
-      href: 'https://taki-ui.com',
+      href: 'https://taki-ui.pawan.dev',
       iconUrl: '/taki-ui.svg',
     },
     {
       title: 'Frontend Challenges',
       description:
         'A site for frontend interview challenges, built with Next.js.',
-      href: 'https://frontend-challenges.com',
+      href: 'https://frontend-challenges.pawan.dev',
       iconUrl: '/frontend-challenges.svg',
     },
   ] satisfies Project[],
