@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import type { DemoFile } from '@/lib/blog';
+import type { CSSProperties } from 'react';
+import type { DemoFile, DemoHeight } from '@/lib/blog';
 
 // Runs a post's HTML/CSS/JS demo in a sandboxed iframe, with the files a click
 // away. Replaces the CodeSandbox bundler the posts used before: the demos are
@@ -47,16 +48,32 @@ function buildDocument(files: DemoFile[], frameId: string) {
   return `<!doctype html><html><head><meta charset="utf-8">${style}</head><body><div id="root">${html}</div>${script}${resize}</body></html>`;
 }
 
+const MIN_HEIGHT = 120;
+const MAX_HEIGHT = 900;
+
 export function CodeDemo({
+  id,
   files,
   previewOnly,
+  height: measured,
 }: {
+  id: string;
   files: DemoFile[];
   previewOnly: boolean;
+  height?: DemoHeight;
 }) {
   const frameId = useId();
   const frameRef = useRef<HTMLIFrameElement>(null);
-  const [height, setHeight] = useState(previewOnly ? 160 : 320);
+  // The height the demo reports once it runs. Until then (and from the server)
+  // the frame takes its measured height from CSS, per breakpoint, so the
+  // report only changes anything at widths the measurement didn't cover.
+  const [height, setHeight] = useState<number>();
+  const fallback = previewOnly ? 160 : 320;
+  const frameStyle = {
+    '--demo-height': `${measured?.narrow ?? fallback}px`,
+    '--demo-height-wide': `${measured?.wide ?? fallback}px`,
+    height,
+  } as CSSProperties;
   const [showCode, setShowCode] = useState(false);
   const [active, setActive] = useState(() =>
     Math.max(
@@ -71,7 +88,7 @@ export function CodeDemo({
       if (event.source !== frameRef.current?.contentWindow) return;
       const data = event.data as { demoFrame?: string; height?: number };
       if (data?.demoFrame === frameId && typeof data.height === 'number') {
-        setHeight(Math.min(Math.max(data.height, 120), 900));
+        setHeight(Math.min(Math.max(data.height, MIN_HEIGHT), MAX_HEIGHT));
       }
     }
     window.addEventListener('message', onMessage);
@@ -80,12 +97,12 @@ export function CodeDemo({
   }, [frameId]);
 
   const tabs = files.filter((f) => !f.hidden);
-  const file = tabs[active];
 
   return (
     <figure className="code-demo">
       <iframe
         ref={frameRef}
+        data-demo={id}
         title="Live demo"
         srcDoc={srcDoc}
         sandbox="allow-scripts"
@@ -93,7 +110,7 @@ export function CodeDemo({
         onLoad={() =>
           frameRef.current?.contentWindow?.postMessage('demo-size', '*')
         }
-        style={{ height }}
+        style={frameStyle}
       />
       <div className="code-demo-bar">
         {showCode ? (
@@ -119,15 +136,26 @@ export function CodeDemo({
           aria-expanded={showCode}
           onClick={() => setShowCode((v) => !v)}
         >
-          {showCode ? 'Hide code' : 'Show code'}
+          {/* Both labels take up space, so the button keeps one width. */}
+          <span className="code-demo-show">Show code</span>
+          <span className="code-demo-hide">Hide code</span>
         </button>
       </div>
-      {showCode && file ? (
-        <div
-          className="code-demo-code"
-          role="tabpanel"
-          dangerouslySetInnerHTML={{ __html: file.html }}
-        />
+      {showCode && tabs.length ? (
+        // Every file is laid out in the same grid cell and only the active
+        // one is visible, so the panel is as tall as the tallest file and
+        // switching tabs doesn't move what's below it.
+        <div className="code-demo-code">
+          {tabs.map((f, i) => (
+            <div
+              key={f.name}
+              role="tabpanel"
+              aria-label={f.name}
+              data-active={i === active}
+              dangerouslySetInnerHTML={{ __html: f.html }}
+            />
+          ))}
+        </div>
       ) : null}
     </figure>
   );

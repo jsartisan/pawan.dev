@@ -17,6 +17,11 @@
 
 :root {
   color-scheme: light dark;
+  /* The --font-* variables are set on <html> by next/font (src/app/fonts.ts). */
+  --brand-font-body: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --brand-font-heading: var(--brand-font-body);
+  --brand-font-display: var(--font-devanagari), serif;
+  --brand-font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --portfolio-bg: oklch(1 0 0);
   --portfolio-fg: oklch(0 0 0);
   --portfolio-muted: oklch(0.44 0 0);
@@ -43,6 +48,10 @@ body {
   background: var(--portfolio-bg);
   color: var(--portfolio-fg);
 }
+
+body { font-family: var(--brand-font-body); }
+h1, h2, h3, h4, h5, h6 { font-family: var(--brand-font-heading); }
+code, pre, kbd, samp { font-family: var(--brand-font-mono); }
 
 /* Match the font smoothing the original site sets — both halves. Without it
  * glyphs render slightly heavier than the original site's. */
@@ -97,7 +106,7 @@ body {
 .devanagari-name {
   margin: -16px 0 0;
   color: var(--portfolio-fg);
-  font-family: var(--brand-font-display, "Noto Serif Devanagari", serif);
+  font-family: var(--brand-font-display);
   font-size: 48px;
   font-weight: 700;
   letter-spacing: -0.04em;
@@ -129,7 +138,7 @@ body {
 .experience-item { display: grid; gap: 2px; }
 .experience-period {
   color: var(--portfolio-muted);
-  font-family: var(--brand-font-mono, "Geist Mono", ui-monospace, monospace);
+  font-family: var(--brand-font-mono);
   font-size: 12px;
   line-height: 20px;
   font-variant-numeric: tabular-nums;
@@ -224,7 +233,7 @@ body {
 .post-list time {
   flex-shrink: 0;
   color: var(--portfolio-muted);
-  font-family: var(--brand-font-mono, "Geist Mono", ui-monospace, monospace);
+  font-family: var(--brand-font-mono);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
@@ -278,7 +287,7 @@ body {
   border: 1px solid var(--portfolio-border);
   border-radius: 6px;
   background: var(--portfolio-stage);
-  font-family: var(--brand-font-mono, "Geist Mono", ui-monospace, monospace);
+  font-family: var(--brand-font-mono);
   font-size: 0.85em;
 }
 .post-body pre,
@@ -288,7 +297,7 @@ body {
   padding: 16px 20px;
   border: 1px solid var(--portfolio-border);
   border-radius: 12px;
-  font-family: var(--brand-font-mono, "Geist Mono", ui-monospace, monospace);
+  font-family: var(--brand-font-mono);
   font-size: 13px;
   line-height: 1.6;
 }
@@ -318,6 +327,9 @@ body {
 .code-demo iframe {
   display: block;
   width: 100%;
+  /* Measured heights, set per demo (see lib/blog.ts). The phone value covers
+   * widths up to the full column; a demo's own report corrects the rest. */
+  height: var(--demo-height);
   border: 0;
   background: #fff;
   transition: height 150ms var(--ease-portfolio);
@@ -347,7 +359,23 @@ body {
 .code-demo button:hover,
 .code-demo-tabs button[aria-selected="true"] { color: var(--portfolio-fg); background: var(--portfolio-stage); }
 .code-demo button:focus-visible { outline: 2px solid var(--portfolio-fg); outline-offset: 1px; }
+@media (min-width: 672px) {
+  .code-demo iframe { height: var(--demo-height-wide); }
+}
+/* Both labels share one grid cell, so the button is as wide as the longer one
+ * and doesn't move when its label changes. */
+.code-demo-toggle { display: inline-grid; }
+.code-demo-toggle > span { grid-area: 1 / 1; }
+.code-demo-toggle[aria-expanded="true"] .code-demo-show,
+.code-demo-toggle[aria-expanded="false"] .code-demo-hide { visibility: hidden; }
+/* Every file's panel shares one grid cell, so the panel keeps the height of
+ * the tallest file when you switch tabs. */
+.code-demo-code { display: grid; }
+.code-demo-code > [role="tabpanel"] { grid-area: 1 / 1; min-width: 0; }
+.code-demo-code > [data-active="false"] { visibility: hidden; }
 .code-demo-code pre {
+  height: 100%;
+  box-sizing: border-box;
   max-height: 480px;
   margin: 0;
   border: 0;
