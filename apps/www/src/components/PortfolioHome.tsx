@@ -30,27 +30,29 @@ function Segments({ segments }: { segments: TextSegment[] }) {
 export function PortfolioHome() {
   return (
     <main className="portfolio-shell">
-      <div className="portfolio-hero">
-        <div className="portfolio-intro">
-          <div className="pronunciation-row">
-            <span>{home.phoneticName}</span>
-            <PronunciationControl audioUrl={home.audioUrl} />
-          </div>
-          <h1 className="devanagari-name">{home.name}</h1>
-          <div className="intro-copy">
-            <p>
-              <Segments segments={home.introduction} />
-            </p>
-            <p>
-              <Segments segments={home.contact} />
-            </p>
-          </div>
+      <div className="portfolio-intro">
+        <div className="pronunciation-row">
+          <span>{home.phoneticName}</span>
+          <PronunciationControl audioUrl={home.audioUrl} />
         </div>
-        <div
-          className="hero-portrait"
-          role="img"
-          aria-label="Line drawing of Pawan Kumar"
-        />
+        <div className="name-row">
+          <h1 className="devanagari-name">{home.name}</h1>
+          <img
+            className="name-face"
+            src="/images/portrait/face.webp"
+            alt="Goofy anime-style drawing of Pawan's face"
+            width={76}
+            height={76}
+          />
+        </div>
+        <div className="intro-copy">
+          <p>
+            <Segments segments={home.introduction} />
+          </p>
+          <p>
+            <Segments segments={home.contact} />
+          </p>
+        </div>
       </div>
 
       <section

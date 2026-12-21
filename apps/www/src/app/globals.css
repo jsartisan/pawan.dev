@@ -73,23 +73,6 @@ body {
   gap: 24px;
 }
 
-.portfolio-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
-}
-
-/* Line-art portrait. The PNG is only an alpha mask, so the lines take the
- * ink colour and flip with dark mode. Fixed size, so nothing shifts on load. */
-.hero-portrait {
-  order: -1;
-  width: 128px;
-  aspect-ratio: 1;
-  background: var(--portfolio-fg);
-  -webkit-mask: url('/images/portrait/line-art.webp') center / contain no-repeat;
-  mask: url('/images/portrait/line-art.webp') center / contain no-repeat;
-}
-
 .pronunciation-row {
   display: flex;
   align-items: center;
@@ -128,6 +111,28 @@ body {
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1.25;
+}
+
+/* Anime face beside the name. Fixed size, so nothing shifts while it loads.
+ * In dark mode a thin paper-coloured outline keeps the black hair visible. */
+.name-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: -16px;
+}
+.name-row .devanagari-name { margin: 0; }
+.name-face {
+  width: 60px;
+  height: 60px;
+  flex: none;
+  object-fit: contain;
+}
+@media (prefers-color-scheme: dark) {
+  .name-face {
+    filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff)
+      drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff);
+  }
 }
 
 .intro-copy {
@@ -219,8 +224,7 @@ body {
 @media (min-width: 640px) {
   .portfolio-shell { padding-top: 96px; padding-bottom: 96px; }
   .devanagari-name { font-size: 60px; line-height: 75px; }
-  .portfolio-hero { grid-template-columns: minmax(0, 1fr) 208px; align-items: center; }
-  .hero-portrait { order: 0; width: 208px; }
+  .name-face { width: 76px; height: 76px; }
   .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .post-header h1 { font-size: 36px; }
   .experience-item { grid-template-columns: 112px minmax(0, 1fr); gap: 16px; }
