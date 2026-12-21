@@ -44,6 +44,37 @@ export function PortfolioHome() {
         </div>
       </div>
 
+      <section
+        className="experience-section"
+        aria-labelledby="experience-title"
+      >
+        <h2 id="experience-title">{home.experienceHeading}</h2>
+        <ol className="experience-list">
+          {home.experience.map((job) => (
+            <li
+              key={`${job.company}-${job.period}`}
+              className="experience-item"
+            >
+              <span className="experience-period">{job.period}</span>
+              <div className="experience-copy">
+                <p className="experience-title">
+                  {job.role}
+                  <span className="experience-at"> at </span>
+                  {job.href ? (
+                    <a href={job.href} target="_blank" rel="noreferrer">
+                      {job.company}
+                    </a>
+                  ) : (
+                    job.company
+                  )}
+                </p>
+                <p className="experience-description">{job.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section className="projects-section" aria-labelledby="projects-title">
         <h2 id="projects-title">{home.projectsHeading}</h2>
         <div className="projects-grid">
