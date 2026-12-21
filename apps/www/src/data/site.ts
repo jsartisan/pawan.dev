@@ -12,6 +12,7 @@ export const siteSettings = {
   },
   seo: {
     title: 'Pawan Kumar',
-    description: 'My portfolio website.',
+    description:
+      'Pawan Kumar is a frontend engineer building AI products, design systems and UI libraries. Founding engineer at Kite, previously Appsmith.',
   },
 } as const;

@@ -124,7 +124,33 @@ body {
 }
 .intro-copy a:hover { color: var(--portfolio-muted); }
 
-.projects-section { margin-top: 32px; }
+.experience-section { margin-top: 48px; }
+.experience-list { display: grid; gap: 20px; margin: 0; padding: 0; list-style: none; }
+.experience-item { display: grid; gap: 2px; }
+.experience-period {
+  color: var(--portfolio-muted);
+  font-family: var(--brand-font-mono, "Geist Mono", ui-monospace, monospace);
+  font-size: 12px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.experience-copy { display: grid; gap: 2px; }
+.experience-copy p { margin: 0; }
+.experience-title { color: var(--portfolio-fg); font-size: 14px; font-weight: 500; line-height: 20px; }
+.experience-at { color: var(--portfolio-muted); font-weight: 400; }
+.experience-title a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--portfolio-border);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms var(--ease-portfolio);
+}
+.experience-title a:hover { text-decoration-color: var(--portfolio-fg); }
+.experience-description { color: var(--portfolio-muted); font-size: 14px; line-height: 22px; }
+
+.projects-section { margin-top: 48px; }
+.experience-section h2,
 .projects-section h2 {
   margin: 0 0 16px;
   color: var(--portfolio-fg);
@@ -168,6 +194,7 @@ body {
   .portfolio-shell { padding-top: 96px; padding-bottom: 96px; }
   .devanagari-name { font-size: 60px; line-height: 75px; }
   .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .experience-item { grid-template-columns: 112px minmax(0, 1fr); gap: 16px; }
 }
 
 /* Hide Next.js dev/build indicators and error overlays. `devIndicators: false`
