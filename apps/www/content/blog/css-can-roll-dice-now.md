@@ -20,6 +20,14 @@ Now CSS just has `random()`. It shipped in Safari 26.2, Chrome 156 and Firefox 1
 
 That's a random angle between -10 and 10 degrees, and every `.thing` on the page gets its own.
 
+This post is for you if you're comfortable with CSS custom properties and animations. By the end you'll have one simple way to think about `random()` that explains every weird thing it does, four places I'd actually use it in a real UI, and a way to switch it off for tests.
+
+## One die per element
+
+Here's how I think about it. Every `random()` in your CSS is a die. The first time the browser works out the styles for an element, it rolls that element's dice and writes the results down. After that, it just reads what it wrote down.
+
+That's the whole model. Keep it in your head, because almost every surprise later in this post falls straight out of it.
+
 ## The basics
 
 You give it a min, a max, and an optional step.
@@ -33,9 +41,188 @@ rotate: random(0deg, 1turn, 45deg);
 
 Both ends have to be the same kind of thing. Two lengths, two angles, two numbers. The units can be different though, so `random(0deg, 1turn)` is fine. `random(2rem, 100px)` is also fine since both are lengths. `random(10px, 50%)` on a width works too, but `random(1, 10px)` doesn't.
 
-The step is more useful than it looks. Random values with lots of decimals look like bugs. `rotate: 2.3817deg` reads as "someone forgot to fix this". `rotate: 4deg` reads as "on purpose".
+The step is more useful than it looks. Below, both sets of bars get a random height between 12px and 96px. The only difference is the step on the right. The number above each bar is the real height the browser picked. Click "New bars" a few times and notice the numbers on the left.
 
-Now the thing that surprised me. Once a value is picked, it stays. Add a class, hover, change some other style, the roll doesn't change. You only get a new roll on reload, or on a new element. Try both buttons below.
+<Sandpack template="vanilla">
+```html index.html
+<p class="unsupported">Your browser doesn't support <code>random()</code> yet, so this demo won't look random.</p>
+<div class="controls">
+  <button id="again">New bars</button>
+</div>
+<div class="pair">
+  <figure>
+    <div class="bars" id="loose"></div>
+    <figcaption><code>random(12px, 96px)</code></figcaption>
+  </figure>
+  <figure>
+    <div class="bars" id="stepped"></div>
+    <figcaption><code>random(12px, 96px, 12px)</code></figcaption>
+  </figure>
+</div>
+```
+
+```css styles.css active
+:root {
+  color-scheme: light dark;
+  --ink: #0a0a0a;
+  --muted: #737373;
+  --line: #e5e5e5;
+  --paper: #ffffff;
+  --fill: #f5f5f5;
+  --accent: #e5484d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #fafafa;
+    --muted: #a3a3a3;
+    --line: #262626;
+    --paper: #0a0a0a;
+    --fill: #171717;
+    --accent: #ff6369;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 13px/1.5 ui-sans-serif, system-ui, sans-serif;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+button {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover { background: var(--fill); }
+
+.note {
+  margin: 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.note code {
+  color: var(--ink);
+  font-family: ui-monospace, monospace;
+}
+
+/* Shown only where random() isn't supported yet. */
+.unsupported {
+  display: none;
+  margin: 0 0 12px;
+  color: var(--accent);
+}
+
+@supports not (order: random(1, 2)) {
+  .unsupported { display: block; }
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 24px;
+  margin-top: 16px;
+}
+
+figure { margin: 0; }
+
+figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  text-align: center;
+}
+
+figcaption code {
+  color: var(--ink);
+  font-family: ui-monospace, monospace;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 128px;
+  padding-top: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.bar {
+  position: relative;
+  flex: 1;
+  height: 48px;
+  background: var(--ink);
+  border-radius: 3px 3px 0 0;
+}
+
+#loose .bar { height: random(12px, 96px); }
+#stepped .bar { height: random(12px, 96px, 12px); }
+
+/* The JS writes the real computed height in here. */
+.bar span {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50% -4px;
+  color: var(--muted);
+  font: 10px ui-monospace, monospace;
+  white-space: nowrap;
+}
+
+#stepped .bar span { color: var(--accent); }
+```
+
+```js index.js
+import "./styles.css";
+
+function fill(id) {
+  const box = document.getElementById(id);
+  const bars = Array.from({ length: 6 }, () => {
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    bar.append(document.createElement("span"));
+    return bar;
+  });
+  box.replaceChildren(...bars);
+  for (const bar of bars) {
+    const h = parseFloat(getComputedStyle(bar).height);
+    bar.firstChild.textContent = Number.isInteger(h) ? h : h.toFixed(1);
+  }
+}
+
+function both() {
+  fill("loose");
+  fill("stepped");
+}
+
+document.getElementById("again").addEventListener("click", both);
+both();
+```
+</Sandpack>
+
+The left ones come out like `61.7` and `23.4`. That's fine for a bar, but put those numbers into `rotate` or `padding` and they read as "someone forgot to fix this". The right ones are always a multiple of 12, so they look like someone chose them.
+
+### The roll sticks
+
+Now the thing that surprised me, until I thought about the dice. Once a value is picked, it stays. Add a class, hover, change some other style, the roll doesn't change. The browser already wrote it down. You only get a new roll on reload, or on a new element.
+
+Each dot below is `scale: random(0.15, 1)`. Click "Change a class" and notice the dots change color but keep their size. Then click "New elements".
 
 <Sandpack template="vanilla">
 ```html index.html
@@ -180,6 +367,8 @@ I used to hardcode widths with `:nth-child`. Now it's one line:
   width: random(55%, 100%, 5%);
 }
 ```
+
+Hit "Load again" a few times and compare the two sides.
 
 <Sandpack template="vanilla">
 ```html index.html
@@ -340,7 +529,7 @@ load();
 ```
 </Sandpack>
 
-Hit "Load again" a few times. The left one is the same every time. The right one is a little different every time, which is what real content does too.
+The left one is the same every time. The right one is a little different every time, which is what real content does too.
 
 ### Things that pulse shouldn't pulse together
 
@@ -357,6 +546,8 @@ The fix is a random delay and a slightly random duration:
 ```
 
 The delay is negative on purpose. A negative delay starts the animation partway through, so nothing sits still on page load waiting for its turn.
+
+Watch the dots for a few seconds. Then click "Use random()" and notice them drift out of sync.
 
 <Sandpack template="vanilla">
 ```html index.html
@@ -535,6 +726,8 @@ Sticky notes, photos on a wall, stickers on a laptop. These look fake when they'
 
 The two `random()` calls in `translate` get different values, so the notes move both sideways and up or down. And they straighten up on hover and focus, because reading tilted text you are about to click is annoying.
 
+Hover a note, or tab through them, and notice it goes straight. When you leave, it goes back to the same tilt. Same die, same result.
+
 <Sandpack template="vanilla">
 ```html index.html
 <p class="unsupported">Your browser doesn't support <code>random()</code> yet, so this demo won't look random.</p>
@@ -678,7 +871,7 @@ OK, confetti. The nice part here is how little JS there is. It just adds 40 empt
 }
 ```
 
-Since each new element gets a new roll, every click looks different.
+New elements get new dice, so every click looks different. Click it a few times.
 
 <Sandpack template="vanilla">
 ```html index.html
@@ -833,9 +1026,11 @@ document.getElementById("ship").addEventListener("click", () => {
 
 ## Sharing one roll
 
-This is the part that took me a while.
+This is the part that took me a while. Let's go back to the dice.
 
-By default every `random()` is its own roll, even two on the same element. So this gives you rectangles, not squares:
+### Every random() is its own die
+
+Quick quiz before you scroll. What shape do these come out as?
 
 ```css
 .square {
@@ -844,7 +1039,11 @@ By default every `random()` is its own roll, even two on the same element. So th
 }
 ```
 
-To share a roll, you give it a name. And here's the catch. A name on its own shares the roll with *every* element on the page. If you want one roll per element, you have to add `element-scoped` too.
+Rectangles. Two `random()` calls means two dice, even on the same element. The width and height almost never land on the same number.
+
+### A name on its own shares with the whole page
+
+To share a die, you give it a name. My guess was that a name means "one die per element, shared by every property that uses it". Not quite. A name on its own means one die for *every* element on the page. If you want one die per element, you have to add `element-scoped` too.
 
 ```css
 .square {
@@ -853,7 +1052,7 @@ To share a roll, you give it a name. And here's the catch. A name on its own sha
 }
 ```
 
-I expected it to work the other way round. Here are all three:
+Here are all three. Notice the first row is rectangles, the second row is squares of different sizes, and the third row is squares that are all the same size.
 
 <Sandpack template="vanilla">
 ```html index.html
@@ -1001,9 +1200,13 @@ for (const row of document.querySelectorAll(".squares")) {
 ```
 </Sandpack>
 
-There's also `property-scoped`, which gives every element the same value for a property. I haven't found a use for that one yet.
+<Callout title="What about property-scoped?">
 
-### Custom properties don't save a roll
+There's also `property-scoped`, which gives every element the same value for a property, but a different one for each property. I haven't found a use for that one yet.
+
+</Callout>
+
+### var() doesn't save a roll, @property does
 
 The first thing I tried was this:
 
@@ -1015,9 +1218,9 @@ The first thing I tried was this:
 }
 ```
 
-Rectangles again. A normal custom property just stores text. `var(--size)` pastes `random(16px, 56px)` in twice, and that's two rolls.
+Rectangles again. A normal custom property doesn't roll anything. It just stores the text `random(16px, 56px)`, and `var(--size)` pastes that text in twice. Two copies of the text, two dice.
 
-If you register the property with `@property`, the browser works out the value once and stores the result:
+If you register the property with `@property`, the browser has to turn it into a real length. So it rolls once, right there, and stores the number:
 
 ```css
 @property --size {
@@ -1037,7 +1240,7 @@ Now `var(--size)` is the same length everywhere on that element. And because it 
 
 Random styles and screenshot tests don't get along. Every run looks different and every diff fails.
 
-`random()` takes a `fixed` seed between 0 and 1, which always gives the same answer. `fixed 0.5` is always the middle of the range. The seed can come from a variable, so you can flip it for the whole page:
+`random()` takes a `fixed` seed between 0 and 1. That's like a loaded die, it always lands on the same face. `fixed 0.5` is always the middle of the range. The seed can come from a variable, so you can flip it for the whole page:
 
 ```css
 :root {
@@ -1056,6 +1259,230 @@ Random styles and screenshot tests don't get along. Every run looks different an
 `auto` is the default behaviour, a new roll per element. Set `data-test` on `<html>` in your test setup and everything stops moving.
 
 And if anything you randomize is an animation, wrap it in `prefers-reduced-motion`. A page full of slightly different loops is still a page full of loops.
+
+## So, to summarize
+
+- Every `random()` is a die. It's rolled once per element and then it sticks.
+- Use a step so the values look chosen, not leftover.
+- Two `random()` calls are two dice. A name shares one die with the whole page, `element-scoped` makes it one per element.
+- `var()` copies text, so it doesn't share a roll. A registered `@property` rolls once and children inherit the result.
+- `fixed` is a loaded die. Put it behind a variable and you can switch randomness off for tests.
+
+## Putting it all together
+
+Here's a small team board that uses all of it. Each card rolls its tilt once into a registered `--tilt`. The tape on top uses the same `--tilt`, turned the other way, so it always sits level. The status dots get a random delay so they don't blink together. And everything goes through `var(--roll)`.
+
+Click "Test mode" and notice every card straightens and every dot falls into sync. Click it again and the old tilts come back, because the dice were never rerolled.
+
+<Sandpack template="vanilla">
+```html index.html
+<p class="unsupported">Your browser doesn't support <code>random()</code> yet, so this demo won't look random.</p>
+<div class="controls">
+  <button id="test" aria-pressed="false">Test mode: off</button>
+  <button id="again">New cards</button>
+</div>
+<div class="board" id="board"></div>
+<p class="note">Test mode sets <code>--roll: fixed 0.5</code> on the page.</p>
+```
+
+```css styles.css active
+:root {
+  color-scheme: light dark;
+  --ink: #0a0a0a;
+  --muted: #737373;
+  --line: #e5e5e5;
+  --paper: #ffffff;
+  --fill: #f5f5f5;
+  --accent: #e5484d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #fafafa;
+    --muted: #a3a3a3;
+    --line: #262626;
+    --paper: #0a0a0a;
+    --fill: #171717;
+    --accent: #ff6369;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 13px/1.5 ui-sans-serif, system-ui, sans-serif;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+button {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover { background: var(--fill); }
+
+.note {
+  margin: 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.note code {
+  color: var(--ink);
+  font-family: ui-monospace, monospace;
+}
+
+/* Shown only where random() isn't supported yet. */
+.unsupported {
+  display: none;
+  margin: 0 0 12px;
+  color: var(--accent);
+}
+
+@supports not (order: random(1, 2)) {
+  .unsupported { display: block; }
+}
+
+/* Registered, so the roll is stored once per card and inherited. */
+@property --tilt {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+:root {
+  --roll: auto;
+}
+
+:root[data-test] {
+  --roll: fixed 0.5;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 130px));
+  justify-content: center;
+  gap: 22px;
+  margin: 28px 0 20px;
+}
+
+.card {
+  position: relative;
+  padding: 18px 12px 12px;
+  background: var(--fill);
+  border: 1px solid var(--line);
+  box-shadow: 0 6px 12px -8px rgb(0 0 0 / 0.35);
+
+  --tilt: random(var(--roll), -6deg, 6deg, 2deg);
+  rotate: var(--tilt);
+  transition: rotate 0.3s;
+}
+
+/* The tape undoes the card's tilt, so it always sits level. */
+.tape {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 46px;
+  height: 16px;
+  translate: -50% 0;
+  rotate: calc(var(--tilt) * -1);
+  background: color-mix(in srgb, var(--muted) 35%, transparent);
+  transition: rotate 0.3s;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.status {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.status::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: ping 2s ease-out infinite;
+  animation-delay: random(var(--roll), -3s, 0s);
+}
+
+@keyframes ping {
+  to { scale: 3; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status::after { animation: none; }
+}
+
+.card p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+```
+
+```js index.js
+import "./styles.css";
+
+const PEOPLE = [
+  ["Asha", "Reviewing PR"],
+  ["Ben", "In a call"],
+  ["Chen", "Deploying"],
+  ["Dev", "Writing docs"],
+  ["Ema", "On lunch"],
+  ["Farid", "Fixing CI"],
+];
+
+const board = document.getElementById("board");
+
+function fill() {
+  const cards = PEOPLE.map(([name, doing]) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML =
+      '<span class="tape"></span>' +
+      '<div class="who"><span class="status"></span></div><p></p>';
+    card.querySelector(".who").append(name);
+    card.querySelector("p").textContent = doing;
+    return card;
+  });
+  board.replaceChildren(...cards);
+}
+
+const test = document.getElementById("test");
+test.addEventListener("click", () => {
+  const on = document.documentElement.toggleAttribute("data-test");
+  test.textContent = on ? "Test mode: on" : "Test mode: off";
+  test.setAttribute("aria-pressed", String(on));
+});
+document.getElementById("again").addEventListener("click", fill);
+fill();
+```
+</Sandpack>
 
 ## Where I wouldn't use it
 
@@ -1084,6 +1511,12 @@ For bigger chunks, there's `@supports`:
 }
 ```
 
-There's also `random-item()` coming, which picks one item from a list, like `random-item(--pick, red, blue, green)`. Right now only Safari has it, so I'm waiting on that one.
+<Callout title="Coming soon: random-item()">
 
-That's it. CSS finally rolls its own dice. Go make something a little messy.
+`random-item()` picks one item from a list, like `random-item(--pick, red, blue, green)`. Right now only Safari has it, so I'm waiting on that one.
+
+</Callout>
+
+That's it. Once you think of it as one die per element, rolled once, the rest stops being a list of weird rules. Sticking, names, `var()` and `fixed` are all just questions about when the die gets rolled and who shares it.
+
+CSS finally rolls its own dice. Go make something a little messy.
