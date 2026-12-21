@@ -1,1 +1,9 @@
 ErrorDocument 404 /404.html
+
+# The static export writes /blog as blog.html and each post as
+# blog/<slug>.html. Serve those for the clean URLs (with or without a trailing
+# slash) instead of Apache redirecting /blog to the blog/ folder.
+DirectorySlash Off
+RewriteEngine On
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ /$1.html [L]

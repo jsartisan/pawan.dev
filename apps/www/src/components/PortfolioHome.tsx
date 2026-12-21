@@ -1,4 +1,6 @@
 import { home, type TextSegment } from '@/data/home';
+import { getAllPosts } from '@/lib/blog';
+import { PostList } from './PostList';
 import { PronunciationControl } from './PronunciationControl';
 
 function Segments({ segments }: { segments: TextSegment[] }) {
@@ -103,6 +105,11 @@ export function PortfolioHome() {
             </a>
           ))}
         </div>
+      </section>
+
+      <section className="writing-section" aria-labelledby="writing-title">
+        <h2 id="writing-title">{home.writingHeading}</h2>
+        <PostList posts={getAllPosts()} />
       </section>
     </main>
   );
