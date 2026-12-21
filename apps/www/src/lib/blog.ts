@@ -29,12 +29,14 @@ export type DemoFile = {
   /** The file's code, syntax highlighted, as HTML. */
   html: string;
   active: boolean;
+  /** Part of the demo, but not shown as a tab. */
+  hidden: boolean;
 };
 
 export type PostBlock =
   | { type: 'html'; html: string }
   | { type: 'demo'; previewOnly: boolean; files: DemoFile[] }
-  | { type: 'callout'; title?: string; html: string };
+  | { type: 'callout'; title?: string; blocks: PostBlock[] };
 
 export type Post = PostMeta & { blocks: PostBlock[] };
 
@@ -161,6 +163,7 @@ async function parseDemo(inner: string): Promise<DemoFile[]> {
       code: trimmed,
       html: await highlight(trimmed, language),
       active: /\bactive\b/.test(flags),
+      hidden: /\bhidden\b/.test(flags),
     });
   }
   return files;
@@ -169,7 +172,8 @@ async function parseDemo(inner: string): Promise<DemoFile[]> {
 const TAG = /<(Sandpack|Callout)\b([^>]*)>([\s\S]*?)<\/\1>/g;
 
 function attribute(attrs: string, name: string) {
-  return new RegExp(`${name}=["']([^"']*)["']`).exec(attrs)?.[1];
+  const match = new RegExp(`${name}=(?:"([^"]*)"|'([^']*)')`).exec(attrs);
+  return match?.[1] ?? match?.[2];
 }
 
 async function toBlocks(body: string): Promise<PostBlock[]> {
@@ -190,7 +194,8 @@ async function toBlocks(body: string): Promise<PostBlock[]> {
       blocks.push({
         type: 'callout',
         title: attribute(attrs, 'title'),
-        html: await renderMarkdown(inner.trim()),
+        // A callout can hold a demo, so its body is parsed like a post.
+        blocks: await toBlocks(inner.trim()),
       });
     }
     last = match.index + whole.length;
