@@ -1,13 +1,10 @@
 import type { Metadata } from 'next';
 import ScrollReveal from '@/components/scroll-reveal';
 import { siteSettings } from '@/data/site';
-import {
-  BRAND_FONT_ELEMENT_CSS,
-  googleFontsHref,
-  siteThemeStyle,
-} from '@/lib/site-theme';
+import { siteThemeStyle } from '@/lib/site-theme';
 import { linkedInInsightTagScript } from '@/lib/linkedin-insight-tag';
 import { getBaseUrl } from '@/lib/site-url';
+import { fontVariables } from './fonts';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -22,12 +19,9 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // Brand colors + fonts → CSS custom properties on <html>, from `src/data/site.ts`.
-  const { style: htmlStyle, hasFontVars } = siteThemeStyle(
-    siteSettings.colors,
-    siteSettings.fonts,
-  );
-  const fontsHref = googleFontsHref(siteSettings.fonts);
+  // Brand colors → CSS custom properties on <html>, from `src/data/site.ts`.
+  // Fonts come from `./fonts.ts`, as the classes that set their variables.
+  const htmlStyle = siteThemeStyle(siteSettings.colors);
 
   // Pinned when the team connected LinkedIn Ads and injected at build; absent for
   // every other team. Digits only, because the value is inlined into a script.
@@ -43,7 +37,12 @@ export default function RootLayout({
     // iframe host stamp attributes on both before React hydrates (Grammarly
     // marks <body>, Chrome Remote Frame marks <html>); the mismatch is
     // attribute-only and harmless, but would open the dev error overlay.
-    <html lang="en" suppressHydrationWarning style={htmlStyle}>
+    <html
+      lang="en"
+      className={fontVariables}
+      suppressHydrationWarning
+      style={htmlStyle}
+    >
       <head>
         {/* Flags scripting for the scroll-reveal CSS gate (html.js in */}
         {/* globals.css). Inline and first so the class lands before paint — */}
@@ -56,23 +55,6 @@ export default function RootLayout({
             __html: "document.documentElement.classList.add('js');",
           }}
         />
-        {fontsHref ? (
-          <>
-            <link rel="preconnect" href="https://fonts.googleapis.com" />
-            <link
-              rel="preconnect"
-              href="https://fonts.gstatic.com"
-              crossOrigin="anonymous"
-            />
-            <link href={fontsHref} rel="stylesheet" />
-          </>
-        ) : null}
-        {hasFontVars ? (
-          <style
-            id="brand-font-elements"
-            dangerouslySetInnerHTML={{ __html: BRAND_FONT_ELEMENT_CSS }}
-          />
-        ) : null}
         {/* Pirsch analytics. A static <script> (not next/script) so it sits in */}
         {/* the server HTML at parse time — pa.js then auto-tracks the first */}
         {/* pageview and SPA navigations. next/script's afterInteractive injects */}

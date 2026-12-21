@@ -4,12 +4,7 @@
 export const siteSettings = {
   brandName: 'Pawan Kumar',
   colors: { primary: '#000000', accent: '#000000' },
-  fonts: {
-    heading: 'Geist',
-    body: 'Geist',
-    display: 'Noto Serif Devanagari',
-    mono: 'Geist Mono',
-  },
+  // Fonts (Geist, Geist Mono, Noto Serif Devanagari) are in src/app/fonts.ts.
   seo: {
     title: 'Pawan Kumar',
     description:
