@@ -35,7 +35,16 @@ export function PortfolioHome() {
           <span>{home.phoneticName}</span>
           <PronunciationControl audioUrl={home.audioUrl} />
         </div>
-        <h1 className="devanagari-name">{home.name}</h1>
+        <div className="name-row">
+          <h1 className="devanagari-name">{home.name}</h1>
+          <img
+            className="name-face"
+            src="/images/portrait/face.webp"
+            alt="Cartoon drawing of Pawan"
+            width={76}
+            height={76}
+          />
+        </div>
         <div className="intro-copy">
           <p>
             <Segments segments={home.introduction} />
