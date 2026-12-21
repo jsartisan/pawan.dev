@@ -116,6 +116,13 @@ output {
   font-family: ui-monospace, monospace;
 }
 
+/* Wide enough for "100px", so the sentence doesn't shift as the number changes. */
+#r {
+  display: inline-block;
+  min-width: 5ch;
+  text-align: center;
+}
+
 .box {
   position: relative;
   width: 200px;
@@ -267,6 +274,9 @@ output {
 .stage {
   display: grid;
   place-items: center;
+  /* Room for the box at the largest padding (160 + 2 × 40), so the note
+     below stays put while you drag. */
+  min-height: calc(32px + 240px + 24px);
   padding: 32px 0 24px;
 }
 
@@ -435,6 +445,9 @@ output {
 .stage {
   display: grid;
   place-items: center;
+  /* Room for the box at the largest padding (160 + 2 × 40), so the note
+     below stays put while you drag. */
+  min-height: calc(32px + 240px + 24px);
   padding: 32px 0 24px;
 }
 
@@ -464,6 +477,8 @@ output {
 .note code {
   color: var(--ink);
   font-family: ui-monospace, monospace;
+  /* Keeps the padding spaces, so the formula is always the same width. */
+  white-space: pre;
 }
 
 .outer {
@@ -509,7 +524,9 @@ function draw() {
 
   radiusValue.textContent = radius + "px";
   paddingValue.textContent = padding + "px";
-  formula.textContent = `inner = ${radius} − ${padding} = ${innerRadius}px`;
+  // Padded to two digits, so the formula doesn't change width as you drag.
+  const pad = (n) => String(n).padStart(2);
+  formula.textContent = `inner = ${pad(radius)} − ${pad(padding)} = ${pad(innerRadius)}px`;
 
   // Both circles share one center, at (radius, radius).
   overlay.innerHTML =

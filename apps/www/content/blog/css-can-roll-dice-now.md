@@ -362,7 +362,10 @@ The delay is negative on purpose. A negative delay starts the animation partway 
 ```html index.html
 <p class="unsupported">Your browser doesn't support <code>random()</code> yet, so this demo won't look random.</p>
 <div class="controls">
-  <button id="toggle" aria-pressed="false">Use random()</button>
+  <button id="toggle" aria-pressed="false">
+    <span class="off">Use random()</span>
+    <span class="on">Back to in sync</span>
+  </button>
 </div>
 <div class="team" id="team"></div>
 <p class="note" id="status">All in sync. Looks like a screensaver.</p>
@@ -418,6 +421,12 @@ button {
 }
 
 button:hover { background: var(--fill); }
+
+/* Both labels share one cell, so the button keeps its width when it flips. */
+#toggle { display: inline-grid; }
+#toggle > span { grid-area: 1 / 1; }
+#toggle[aria-pressed="true"] .off,
+#toggle[aria-pressed="false"] .on { visibility: hidden; }
 
 .note {
   margin: 0;
@@ -506,7 +515,6 @@ team.innerHTML = '<div class="avatar"><span class="status"></span></div>'.repeat
 toggle.addEventListener("click", () => {
   const on = team.classList.toggle("random");
   toggle.setAttribute("aria-pressed", String(on));
-  toggle.textContent = on ? "Back to in sync" : "Use random()";
   status.textContent = on
     ? "Same animation, random delay and duration."
     : "All in sync. Looks like a screensaver.";
