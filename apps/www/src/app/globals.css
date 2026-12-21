@@ -194,7 +194,165 @@ body {
   .portfolio-shell { padding-top: 96px; padding-bottom: 96px; }
   .devanagari-name { font-size: 60px; line-height: 75px; }
   .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .post-header h1 { font-size: 36px; }
   .experience-item { grid-template-columns: 112px minmax(0, 1fr); gap: 16px; }
+}
+
+/* Writing: the post list (homepage and /blog) and the post pages. */
+.writing-section { margin-top: 48px; }
+.writing-section h2 {
+  margin: 0 0 16px;
+  color: var(--portfolio-fg);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+.post-list { display: grid; margin: 0; padding: 0; list-style: none; }
+.post-list a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--portfolio-border);
+  color: var(--portfolio-fg);
+  text-decoration: none;
+}
+.post-list li:first-child a { border-top: 1px solid var(--portfolio-border); }
+.post-list-title { font-size: 14px; font-weight: 500; line-height: 20px; }
+.post-list a:hover .post-list-title { text-decoration: underline; text-underline-offset: 3px; }
+.post-list time {
+  flex-shrink: 0;
+  color: var(--portfolio-muted);
+  font-family: var(--brand-font-mono, "Geist Mono", ui-monospace, monospace);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.post-back {
+  display: inline-block;
+  margin-bottom: 32px;
+  color: var(--portfolio-muted);
+  font-size: 14px;
+  text-decoration: none;
+}
+.post-back:hover { color: var(--portfolio-fg); }
+.post-header { display: grid; gap: 6px; margin-bottom: 32px; }
+.post-header h1 {
+  margin: 0;
+  color: var(--portfolio-fg);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.post-header time { color: var(--portfolio-muted); font-size: 14px; }
+
+.post-body {
+  color: var(--portfolio-fg);
+  font-size: 16px;
+  line-height: 1.75;
+}
+.post-body > div > :first-child { margin-top: 0; }
+.post-body p, .post-body ul, .post-body ol { margin: 0 0 1.25em; }
+.post-body ul, .post-body ol { padding-left: 1.25em; }
+.post-body li { margin: 0.25em 0; }
+.post-body h2, .post-body h3, .post-body h4 {
+  margin: 2em 0 0.75em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+.post-body h2 { font-size: 22px; }
+.post-body h3 { font-size: 18px; }
+.post-body h4 { font-size: 16px; }
+.post-body a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.post-body a:hover { color: var(--portfolio-muted); }
+.post-body :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border: 1px solid var(--portfolio-border);
+  border-radius: 6px;
+  background: var(--portfolio-stage);
+  font-family: var(--brand-font-mono, "Geist Mono", ui-monospace, monospace);
+  font-size: 0.85em;
+}
+.post-body pre,
+.code-demo-code pre {
+  overflow-x: auto;
+  margin: 0 0 1.25em;
+  padding: 16px 20px;
+  border: 1px solid var(--portfolio-border);
+  border-radius: 12px;
+  font-family: var(--brand-font-mono, "Geist Mono", ui-monospace, monospace);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.shiki, .shiki span { color: var(--shiki-light); background-color: var(--shiki-light-bg); }
+@media (prefers-color-scheme: dark) {
+  .shiki, .shiki span { color: var(--shiki-dark); background-color: var(--shiki-dark-bg); }
+}
+
+.post-callout {
+  margin: 0 0 1.25em;
+  padding: 14px 18px;
+  border: 1px solid var(--portfolio-border);
+  border-radius: 12px;
+  background: var(--portfolio-stage);
+  font-size: 15px;
+}
+.post-callout-title { margin: 0 0 4px !important; font-weight: 600; }
+.post-callout p:last-child { margin-bottom: 0; }
+
+.code-demo {
+  overflow: clip;
+  margin: 0 0 1.5em;
+  border: 1px solid var(--portfolio-border);
+  border-radius: 16px;
+  background: var(--portfolio-card);
+}
+.code-demo iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: #fff;
+  transition: height 150ms var(--ease-portfolio);
+}
+.code-demo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 8px 0 14px;
+  border-top: 1px solid var(--portfolio-border);
+  font-size: 13px;
+}
+.code-demo-label { color: var(--portfolio-muted); }
+.code-demo-tabs { display: flex; gap: 2px; overflow-x: auto; }
+.code-demo button {
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--portfolio-muted);
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.code-demo button:hover,
+.code-demo-tabs button[aria-selected="true"] { color: var(--portfolio-fg); background: var(--portfolio-stage); }
+.code-demo button:focus-visible { outline: 2px solid var(--portfolio-fg); outline-offset: 1px; }
+.code-demo-code pre {
+  max-height: 480px;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--portfolio-border);
+  border-radius: 0;
 }
 
 /* Hide Next.js dev/build indicators and error overlays. `devIndicators: false`

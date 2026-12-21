@@ -95,6 +95,7 @@ export const home = {
     },
   ] satisfies Experience[],
   projectsHeading: 'Projects',
+  writingHeading: 'Writing',
   projects: [
     {
       title: 'Magnus UI',
