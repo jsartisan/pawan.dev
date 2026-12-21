@@ -10,6 +10,7 @@
 //   <Callout title="..." variant="info">...</Callout>   an aside box
 //
 // The tag names match the ones the posts were first written with.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { Marked, type Tokens } from 'marked';
@@ -33,14 +34,44 @@ export type DemoFile = {
   hidden: boolean;
 };
 
+/**
+ * A demo frame's height, measured by `pnpm measure:demos`: at a phone width
+ * (the post column at 342px) and at the full column width (624px).
+ */
+export type DemoHeight = { narrow: number; wide: number };
+
 export type PostBlock =
   | { type: 'html'; html: string }
-  | { type: 'demo'; previewOnly: boolean; files: DemoFile[] }
+  | {
+      type: 'demo';
+      /** Changes whenever the demo's files change. */
+      id: string;
+      previewOnly: boolean;
+      files: DemoFile[];
+      height?: DemoHeight;
+    }
   | { type: 'callout'; title?: string; blocks: PostBlock[] };
 
 export type Post = PostMeta & { blocks: PostBlock[] };
 
 const CONTENT_DIR = path.join(process.cwd(), 'content', 'blog');
+const DEMO_HEIGHTS_FILE = path.join(CONTENT_DIR, 'demo-heights.json');
+
+// A demo's frame only learns its content height once the demo has run in the
+// browser. Measured heights let the server render each frame at that height
+// from the start, so nothing around it moves when it loads. A demo that was
+// changed or added since the last measurement has no entry and falls back to
+// a default height until `pnpm measure:demos` is run again.
+function demoHeights(): Record<string, DemoHeight> {
+  if (!fs.existsSync(DEMO_HEIGHTS_FILE)) return {};
+  return JSON.parse(fs.readFileSync(DEMO_HEIGHTS_FILE, 'utf-8'));
+}
+
+function demoId(previewOnly: boolean, files: DemoFile[]) {
+  const hash = createHash('sha256').update(String(previewOnly));
+  for (const f of files) hash.update(`\0${f.name}\0${f.code}`);
+  return hash.digest('hex').slice(0, 12);
+}
 
 function parseFrontmatter(raw: string) {
   const match = /^---\s*\n([\s\S]*?)\n---\s*\n([\s\S]*)$/.exec(raw);
@@ -176,7 +207,10 @@ function attribute(attrs: string, name: string) {
   return match?.[1] ?? match?.[2];
 }
 
-async function toBlocks(body: string): Promise<PostBlock[]> {
+async function toBlocks(
+  body: string,
+  heights: Record<string, DemoHeight>,
+): Promise<PostBlock[]> {
   const blocks: PostBlock[] = [];
   let last = 0;
   for (const match of body.matchAll(TAG)) {
@@ -185,17 +219,22 @@ async function toBlocks(body: string): Promise<PostBlock[]> {
     if (before.trim())
       blocks.push({ type: 'html', html: await renderMarkdown(before) });
     if (tag === 'Sandpack') {
+      const previewOnly = /\bpreviewOnly\b/.test(attrs);
+      const files = await parseDemo(inner);
+      const id = demoId(previewOnly, files);
       blocks.push({
         type: 'demo',
-        previewOnly: /\bpreviewOnly\b/.test(attrs),
-        files: await parseDemo(inner),
+        id,
+        previewOnly,
+        files,
+        height: heights[id],
       });
     } else {
       blocks.push({
         type: 'callout',
         title: attribute(attrs, 'title'),
         // A callout can hold a demo, so its body is parsed like a post.
-        blocks: await toBlocks(inner.trim()),
+        blocks: await toBlocks(inner.trim(), heights),
       });
     }
     last = match.index + whole.length;
@@ -209,5 +248,8 @@ async function toBlocks(body: string): Promise<PostBlock[]> {
 export async function getPost(slug: string): Promise<Post | null> {
   const parsed = read(slug);
   if (!parsed) return null;
-  return { ...toMeta(slug, parsed.meta), blocks: await toBlocks(parsed.body) };
+  return {
+    ...toMeta(slug, parsed.meta),
+    blocks: await toBlocks(parsed.body, demoHeights()),
+  };
 }

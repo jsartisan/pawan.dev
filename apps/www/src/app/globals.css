@@ -327,6 +327,9 @@ body {
 .code-demo iframe {
   display: block;
   width: 100%;
+  /* Measured heights, set per demo (see lib/blog.ts). The phone value covers
+   * widths up to the full column; a demo's own report corrects the rest. */
+  height: var(--demo-height);
   border: 0;
   background: #fff;
   transition: height 150ms var(--ease-portfolio);
@@ -356,7 +359,23 @@ body {
 .code-demo button:hover,
 .code-demo-tabs button[aria-selected="true"] { color: var(--portfolio-fg); background: var(--portfolio-stage); }
 .code-demo button:focus-visible { outline: 2px solid var(--portfolio-fg); outline-offset: 1px; }
+@media (min-width: 672px) {
+  .code-demo iframe { height: var(--demo-height-wide); }
+}
+/* Both labels share one grid cell, so the button is as wide as the longer one
+ * and doesn't move when its label changes. */
+.code-demo-toggle { display: inline-grid; }
+.code-demo-toggle > span { grid-area: 1 / 1; }
+.code-demo-toggle[aria-expanded="true"] .code-demo-show,
+.code-demo-toggle[aria-expanded="false"] .code-demo-hide { visibility: hidden; }
+/* Every file's panel shares one grid cell, so the panel keeps the height of
+ * the tallest file when you switch tabs. */
+.code-demo-code { display: grid; }
+.code-demo-code > [role="tabpanel"] { grid-area: 1 / 1; min-width: 0; }
+.code-demo-code > [data-active="false"] { visibility: hidden; }
 .code-demo-code pre {
+  height: 100%;
+  box-sizing: border-box;
   max-height: 480px;
   margin: 0;
   border: 0;

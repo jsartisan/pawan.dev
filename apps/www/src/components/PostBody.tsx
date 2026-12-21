@@ -17,8 +17,10 @@ export function PostBody({
           return (
             <CodeDemo
               key={i}
+              id={block.id}
               files={block.files}
               previewOnly={block.previewOnly}
+              height={block.height}
             />
           );
         }
