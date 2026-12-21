@@ -116,5 +116,12 @@ export const home = {
       href: 'https://frontend-challenges.pawan.dev',
       iconUrl: '/frontend-challenges.svg',
     },
+    {
+      title: 'Pokketsync',
+      description:
+        'A desktop app that syncs one retro game library to all your handhelds.',
+      href: 'https://github.com/jsartisan/pokketsync',
+      iconUrl: '/pokketsync.svg',
+    },
   ] satisfies Project[],
 };
