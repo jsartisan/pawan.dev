@@ -1,6 +1,7 @@
 name: Deploy to Hostinger
 
-# Twice a day this builds pawan.dev as static files and copies them to its
+# On every push to main (a merged pull request included), and as a fallback
+# twice a day, this builds pawan.dev as static files and copies them to its
 # website on Hostinger with rsync over SSH, but only when main has commits
 # that are not live yet. The commit that is live is kept on the server in
 # domains/pawan.dev/.deployed-sha, outside public_html.
@@ -10,6 +11,8 @@ name: Deploy to Hostinger
 # (the SSH password of the Hostinger account, hPanel > Advanced > SSH Access)
 # and does nothing until that is set.
 on:
+  push:
+    branches: [main]
   schedule:
     # 03:30 and 15:30 UTC (09:00 and 21:00 IST).
     # The sites on this Hostinger account are staggered, because
