@@ -1,12 +1,14 @@
 ---
 title: "What's the radius in border-radius about"
 date: "2026-02-14"
-description: "The value you pass to border-radius is the radius of an actual circle. Here's what that looks like."
+description: "What the radius in border-radius actually is, and why nested rounded corners look off."
 ---
 
-Have you ever wondered what the *radius* in `border-radius` means?
+I have been writing `border-radius` for years, but I never really thought about what the *radius* part means. Turns out it's quite literal.
 
-The value you pass is the radius of an actual circle that the browser places at each corner. The arc of that circle replaces the sharp edge. `border-radius: 20px` means a 20px-radius circle at every corner.
+When you write `border-radius: 40px`, the browser puts a circle with a 40px radius in each corner of the box and uses its arc as the corner. That's it. That's the radius.
+
+Try the slider below. The dashed circles are the ones the browser uses.
 
 <Sandpack template="vanilla">
 ```html index.html
@@ -180,11 +182,13 @@ draw(Number(slider.value));
 ```
 </Sandpack>
 
-Bigger radius, bigger circle, rounder corner. Set it to half the element's size and the arcs meet — you get a full circle.
+So a bigger radius means a bigger circle, and a rounder corner. If you set the radius to half the size of the box, all four circles touch each other and you get a circle. That's why `border-radius: 50%` turns a square into a circle.
 
 ## Nested corners
 
-This is something I got wrong for a long time. Say you have a rounded container with a rounded child inside it, and you give both the same `border-radius`. It looks fine at first glance, but look at the corners — the gap between the two boxes is uneven. Thicker at the corners, thinner on the sides.
+This is the part I got wrong for a long time.
+
+Let's say you have a card with some padding and a rounded box inside it. The obvious thing to do is to give both of them the same radius. I did this everywhere. But look closely at the corners below. The gap between the two boxes is wider at the corners than on the sides.
 
 <Sandpack template="vanilla">
 ```html index.html
@@ -339,16 +343,15 @@ draw(Number(slider.value));
 ```
 </Sandpack>
 
-Drag the padding up to make it more obvious. Both boxes have `border-radius: 24px`, but the curves don't run parallel. The corner gap bulges outward.
+Increase the padding and it gets more obvious. Both boxes have `border-radius: 24px`, so both corner circles are the same size. But the inner box starts further in, so its circle is pushed in too. Two circles with two different centers will never run parallel.
 
 The fix is simple. The inner radius should be the outer radius minus the padding.
 
 ```
-inner-radius = outer-radius − padding
+inner radius = outer radius - padding
 ```
 
-
-That way both curves share the same center point, and the gap stays uniform everywhere.
+Now both circles share the same center. Play with the sliders, the gap stays the same all the way around.
 
 <Sandpack template="vanilla">
 ```html index.html
@@ -521,4 +524,21 @@ draw();
 ```
 </Sandpack>
 
-Both circles share the same center, so the curves stay concentric and the gap stays even at any size.
+If the padding is bigger than the outer radius, the formula goes negative. In that case just use `0`. A square corner looks fine there.
+
+You don't have to do this math by hand either. CSS can do it for you:
+
+```css
+.card {
+  --radius: 24px;
+  --padding: 16px;
+  padding: var(--padding);
+  border-radius: var(--radius);
+}
+
+.card > * {
+  border-radius: max(0px, var(--radius) - var(--padding));
+}
+```
+
+Change the radius or the padding and the inner corner follows.

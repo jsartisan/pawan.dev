@@ -15,7 +15,16 @@ function buildDocument(files: DemoFile[], frameId: string) {
     .join('\n');
   const js = files
     .filter((f) => f.language === 'js' || f.language === 'ts')
-    .map((f) => f.code.replace(/^\s*import\s+["'][^"']+\.css["'];?\s*$/gm, ''))
+    .map((f) =>
+      f.code
+        // Styles are inlined above, so drop their imports.
+        .replace(/^\s*import\s+["'][^"']+\.css["'];?\s*$/gm, '')
+        // npm packages load from esm.sh, since there is no bundler.
+        .replace(
+          /(from\s+|import\s+)(["'])([^./"'][^"']*)\2/g,
+          '$1$2https://esm.sh/$3$2',
+        ),
+    )
     .join('\n');
 
   // Reports the content height so the frame can grow to fit it: on every
@@ -49,10 +58,10 @@ export function CodeDemo({
   const frameRef = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(previewOnly ? 160 : 320);
   const [showCode, setShowCode] = useState(false);
-  const [active, setActive] = useState(
+  const [active, setActive] = useState(() =>
     Math.max(
       0,
-      files.findIndex((f) => f.active),
+      files.filter((f) => !f.hidden).findIndex((f) => f.active),
     ),
   );
   const srcDoc = useMemo(() => buildDocument(files, frameId), [files, frameId]);
@@ -70,7 +79,8 @@ export function CodeDemo({
     return () => window.removeEventListener('message', onMessage);
   }, [frameId]);
 
-  const file = files[active];
+  const tabs = files.filter((f) => !f.hidden);
+  const file = tabs[active];
 
   return (
     <figure className="code-demo">
@@ -88,7 +98,7 @@ export function CodeDemo({
       <div className="code-demo-bar">
         {showCode ? (
           <div className="code-demo-tabs" role="tablist" aria-label="Files">
-            {files.map((f, i) => (
+            {tabs.map((f, i) => (
               <button
                 key={f.name}
                 type="button"
