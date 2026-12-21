@@ -40,7 +40,7 @@ export function PortfolioHome() {
           <img
             className="name-face"
             src="/images/portrait/face.webp"
-            alt="Goofy anime-style drawing of Pawan's face"
+            alt="Cartoon drawing of Pawan"
             width={76}
             height={76}
           />
