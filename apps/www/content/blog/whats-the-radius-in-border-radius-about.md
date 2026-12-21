@@ -542,3 +542,5 @@ You don't have to do this math by hand either. CSS can do it for you:
 ```
 
 Change the radius or the padding and the inner corner follows.
+
+You'll see this everywhere once you notice it: an image inside a card, a button inside an input, a panel inside a modal. Same fix every time. Take the outer radius, subtract the gap, and that's your inner radius.

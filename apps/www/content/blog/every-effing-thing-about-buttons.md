@@ -4347,4 +4347,488 @@ body {
 ```
 </Sandpack>
 
-Note in the above example, we didn't address what happens after async task is done and how to annouce it to the user. We will leave that for you to figure out  ( Hint: You will need a toast with aria-live attribute )
+## Telling the user it's done
+
+In the last demo, the button tells screen readers that something is happening. But once the task is done, the loader just goes away and nobody says anything. A sighted user can probably guess it worked. A screen reader user gets nothing.
+
+This is where a toast helps. A toast is just a small message that shows up for a few seconds. The important part is not how it looks, it's the `aria-live` attribute on it.
+
+```html index.html
+<div class="toast" role="status" aria-live="polite"></div>
+```
+
+An element with `aria-live` is a live region. When its text changes, screen readers read the new text out loud, even if the focus is somewhere else. We use `polite` here because "Changes saved" is not urgent. The screen reader will wait until the user is idle and then announce it. `role="status"` says the same thing in a different way, and some screen readers like it better, so I add both.
+
+One thing to keep in mind: the live region has to be in the page before you put text in it. If you create the element and add the text at the same time, a lot of screen readers will just skip it. So we keep an empty toast in the HTML and only change its text.
+
+```js index.js
+const showToast = (message) => {
+  toast.textContent = message;
+  toast.setAttribute("data-visible", "");
+
+  setTimeout(() => {
+    toast.removeAttribute("data-visible");
+    toast.textContent = "";
+  }, 3000);
+};
+```
+
+Click the button below. After the loader is done, you will see the toast, and a screen reader will say "Changes saved".
+
+<Sandpack template="vanilla">
+```html index.html
+<!DOCTYPE html>
+<html>
+
+<body>
+  <div class="wrapper">
+    <button id="save-button">
+      <span data-content>Save changes</span>
+      <span data-loader aria-hidden="true">
+        <svg data-icon xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.364 5.63604L16.9497 7.05025C15.683 5.7835 13.933 5 12 5C8.13401 5 5 8.13401 5 12C5 15.866 8.13401 19 12 19C15.866 19 19 15.866 19 12H21C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C14.4853 3 16.7353 4.00736 18.364 5.63604Z"></path></svg>
+      </span>
+      <span class="visually-hidden" aria-live="assertive"></span>
+    </button>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+
+</html>
+```
+
+```js index.js
+import "./demo.css";
+import "./styles.css";
+import "./toast.css";
+
+const toast = document.querySelector(".toast");
+let hideTimer;
+
+const showToast = (message) => {
+  clearTimeout(hideTimer);
+  toast.textContent = message;
+  toast.setAttribute("data-visible", "");
+
+  hideTimer = setTimeout(() => {
+    toast.removeAttribute("data-visible");
+    toast.textContent = "";
+  }, 3000);
+};
+
+const onClick = (e) => {
+  const currentButton = e.currentTarget;
+  if (currentButton.hasAttribute("data-loading")) return;
+
+  currentButton.setAttribute("data-loading", "");
+  currentButton.querySelector("[aria-live]").textContent = "Saving...";
+
+  // Note: We are using setTimeout to simulate the async work
+  setTimeout(() => {
+    currentButton.removeAttribute("data-loading");
+    currentButton.querySelector("[aria-live]").textContent = "";
+    showToast("Changes saved");
+  }, 2000);
+};
+
+document.querySelector("#save-button").addEventListener("click", onClick);
+```
+
+```css styles.css
+button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  block-size: 2em;
+  font-weight: 600;
+  font-size: 0.875rem;
+  justify-content: center;
+  border-radius: 6px;
+  border-width: 1px;
+  padding-inline: 0.6em;
+  border-style: solid;
+  border-color: transparent;
+
+  & [data-icon] {
+    inline-size: 1.2em;
+    block-size: 1.2em;
+  }
+
+  &[data-icon-button] {
+    block-size: 2em;
+    inline-size: 2em;
+    padding: 0;
+  }
+
+  &[data-size="small"] {
+    font-size: 0.75rem;
+  }
+
+  &[data-size="large"] {
+    font-size: 1.25rem;
+  }
+ 
+  &, &[data-color="accent"][data-variant="filled"] {
+    color: var(--color-fg-onaccent);
+    background-color: var(--color-bg-accent);
+
+    &:hover {
+      background-color: var(--color-bg-accent-hover);
+    }
+
+    &:active {
+      background-color: var(--color-bg-accent-active);
+    }
+  }
+
+  &[data-color="accent"][data-variant="outlined"] {
+    background: transparent;
+    color: var(--color-fg-accent);
+    border-color: var(--color-bd-accent);
+
+    &:hover {
+      background-color: var(--color-bg-accent-subtle-hover);
+    }
+
+    &:active {
+      background-color: var(--color-bg-accent-subtle-active);
+    }
+  }
+
+  &[data-color="accent"][data-variant="ghost"] {
+    background: transparent;
+    color: var(--color-fg-accent);
+
+    &:hover {
+      background-color: var(--color-bg-accent-subtle-hover);
+    }
+
+    &:active {
+      background-color: var(--color-bg-accent-subtle-active);
+    }
+  }
+
+  &[data-color="positive"][data-variant="filled"] {
+    color: var(--color-fg-onpositive);
+    background-color: var(--color-bg-positive);
+
+    &:hover {
+      background-color: var(--color-bg-positive-hover);
+    }
+
+    &:active {
+      background-color: var(--color-bg-positive-active);
+    }
+  }
+
+  &[data-color="positive"][data-variant="outlined"] {
+    background: transparent;
+    color: var(--color-fg-positive);
+    border-color: var(--color-bd-positive);
+
+    &:hover {
+      background-color: var(--color-bg-positive-subtle-hover);
+    }
+
+    &:active {
+      background-color: var(--color-bg-positive-subtle-active);
+    }
+  }
+
+  &[data-color="positive"][data-variant="ghost"] {
+    background: transparent;
+    color: var(--color-fg-positive);
+
+    &:hover {
+      background-color: var(--color-bg-positive-subtle-hover);
+    }
+
+    &:active {
+      background-color: var(--color-bg-positive-subtle-active);
+    }
+  }
+
+  &[data-color="negative"][data-variant="filled"] {
+    color: var(--color-fg-onnegative);
+    background-color: var(--color-bg-negative);
+
+    &:hover {
+      background-color: var(--color-bg-negative-hover);
+    }
+
+    &:active {
+      background-color: var(--color-bg-negative-active);
+    }
+  }
+
+  &[data-color="negative"][data-variant="outlined"] {
+    background: transparent;
+    color: var(--color-fg-negative);
+    border-color: var(--color-bd-negative);
+
+    &:hover {
+      background-color: var(--color-bg-negative-subtle-hover);
+    }
+
+    &:active {
+      background-color: var(--color-bg-negative-subtle-active);
+    }
+  }
+
+  &[data-color="negative"][data-variant="ghost"] {
+    background: transparent;
+    color: var(--color-fg-negative);
+
+    &:hover {
+      background-color: var(--color-bg-negative-subtle-hover);
+    }
+
+    &:active {
+      background-color: var(--color-bg-negative-subtle-active);
+    }
+  }
+
+  &[data-color="neutral"][data-variant="filled"] {
+    color: var(--color-fg-onneutral);
+    background-color: var(--color-bg-neutral);
+
+    &:hover {
+      background-color: var(--color-bg-neutral-hover);
+    }
+
+    &:active {
+      background-color: var(--color-bg-neutral-active);
+    }
+  }
+
+  &[data-color="neutral"][data-variant="outlined"] {
+    background: transparent;
+    color: var(--color-fg-neutral);
+    border-color: var(--color-bd-neutral);
+
+    &:hover {
+      background-color: var(--color-bg-neutral-subtle-hover);
+    }
+
+    &:active {
+      background-color: var(--color-bg-neutral-subtle-active);
+    }
+  }
+
+  &[data-color="neutral"][data-variant="ghost"] {
+    background: transparent;
+    color: var(--color-fg-neutral);
+
+    &:hover {
+      background-color: var(--color-bg-neutral-subtle-hover);
+    }
+
+    &:active {
+      background-color: var(--color-bg-neutral-subtle-active);
+    }
+  }
+
+  &[data-color="warning"][data-variant="filled"] {
+    color: var(--color-fg-onwarning);
+    background-color: var(--color-bg-warning);
+
+    &:hover {
+      background-color: var(--color-bg-warning-hover);
+    }
+
+    &:active {
+      background-color: var(--color-bg-warning-active);
+    }
+  }
+
+  &[data-color="warning"][data-variant="outlined"] {
+    background: transparent;
+    color: var(--color-fg-warning);
+    border-color: var(--color-bd-warning);
+
+    &:hover {
+      background-color: var(--color-bg-warning-subtle-hover);
+    }
+
+    &:active {
+      background-color: var(--color-bg-warning-subtle-active);
+    }
+  }
+
+  &[data-color="warning"][data-variant="ghost"] {
+    background: transparent;
+    color: var(--color-fg-warning);
+
+    &:hover {
+      background-color: var(--color-bg-warning-subtle-hover);
+    }
+
+    &:active {
+      background-color: var(--color-bg-warning-subtle-active);
+    }
+  }
+
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #1d83f7;
+    outline-offset: 2px;
+  }
+
+  & [data-loader] {
+    display: none;
+  }
+
+  & [data-loader] [data-icon] {
+    animation: spin .5s linear infinite;
+  }
+
+  &[data-loading]  {
+    & [data-content] {
+      visibility: hidden;
+    }
+
+    & [data-loader] {
+      display: flex;
+      position: absolute;
+      inset: 0;
+      justify-content: center;
+      align-items: center;
+      border-radius: inherit;
+    }
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  clip: rect(0 0 0 0);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+:root {
+  --color-bg-accent: #0d99ff;
+  --color-bg-positive: #14ae5c;
+  --color-bg-negative: #f24822;
+  --color-bg-neutral: #ebebeb;
+  --color-bg-warning: #fc9e24;
+
+  --color-fg-accent: #0d99ff;
+  --color-fg-positive: #14ae5c;
+  --color-fg-negative: #f24822;
+  --color-fg-neutral: #000;
+  --color-fg-warning: #fc9e24;
+  --color-fg-onaccent: white;
+  --color-fg-onpositive: white;
+  --color-fg-onnegative: white;
+  --color-fg-onneutral: #000;
+  --color-fg-onwarning: #4c310e;
+
+  --color-bd-accent: #0d99ff;
+  --color-bd-positive: #14ae5c;
+  --color-bd-negative: #f24822;
+  --color-bd-neutral: #b9b9b9;
+  --color-bd-warning: #fc9e24;
+
+  --color-bg-accent-hover: #0b86e5;
+  --color-bg-accent-active: #0a7ac8;
+  --color-bg-accent-subtle-hover: #e6f4ff;
+  --color-bg-accent-subtle-active: #d9edff;
+  --color-bg-positive-hover: #12a04e;
+  --color-bg-positive-active: #0f8f44;
+  --color-bg-positive-subtle-hover: #e6f7f0;
+  --color-bg-positive-subtle-active: #d9f0e9;
+  --color-bg-negative-hover: #e03a1e;
+  --color-bg-negative-active: #d0311a;
+  --color-bg-negative-subtle-hover: #f9e8e6;
+  --color-bg-negative-subtle-active: #f2dedd;
+  --color-bg-neutral-hover: #d6d6d6;
+  --color-bg-neutral-active: #c9c9c9;
+  --color-bg-neutral-subtle-hover: #f2f2f2;
+  --color-bg-neutral-subtle-active: #e8e8e8;
+  --color-bg-warning-hover: #f98e1e;
+  --color-bg-warning-active: #f57b1e;
+  --color-bg-warning-subtle-hover: #fff5e6;
+  --color-bg-warning-subtle-active: #ffebd9;
+}
+```
+
+```css toast.css active
+.toast {
+  position: fixed;
+  inset-block-end: 1rem;
+  inset-inline-start: 50%;
+  transform: translate(-50%, 0.5rem);
+  padding: 0.5em 0.9em;
+  border-radius: 6px;
+  background: #1e1e1e;
+  color: white;
+  font: 600 0.875rem system-ui, sans-serif;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s, transform 0.15s;
+
+  &[data-visible] {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  &:empty {
+    padding: 0;
+  }
+}
+```
+
+```css demo.css hidden
+html, body {
+ height: 100%;
+ width: 100%;
+ margin: 0;
+}
+
+body {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wrapper {
+  width: 80vw;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+```
+</Sandpack>
+
+## That's it
+
+A button looks like the simplest thing on the page, but there is a lot hiding in it. Here's the list I go through every time I build one:
+
+- Use a real `<button>`. You get focus, Enter and Space for free.
+- Icon-only buttons need an `aria-label`.
+- Show a focus ring with `:focus-visible`, not on every click.
+- Use `aria-disabled` if people still need to find the button with a keyboard.
+- While loading, keep the width the same and tell screen readers what's happening.
+- When the task is done, tell them that too.
+
+If I missed something, let me know.
