@@ -26,7 +26,7 @@ width: random(40px, 120px, 20px);  /* 40, 60, 80, 100 or 120 */
 rotate: random(-6deg, 6deg, 2deg);
 ```
 
-The way I think about it: every `random()` is a die. The first time the browser works out an element's styles, it rolls that element's dice and writes the results down. After that it just reads what it wrote.
+The way I think about it: every `random()` is a dice roll. The first time the browser works out an element's styles, it rolls that element's dice and writes the results down. After that it just reads what it wrote.
 
 That one idea explains almost everything below. Hovering doesn't reroll. Adding a class doesn't reroll. Only a reload or a brand new element gets fresh dice. So whenever a demo has a "Roll again" button, all it does is swap the element for a copy.
 
@@ -44,12 +44,12 @@ That's the whole toolkit. Let's play.
 
 ## Games
 
-### Roll a die
+### Roll the dice
 
-This is the one that made me want to write the post. The die picks its own number in CSS:
+This is the one that made me want to write the post. The dice pick their own numbers in CSS:
 
 ```css
-.die {
+.dice {
   --face: random(1, 6, 1);
 }
 
@@ -58,9 +58,9 @@ This is the one that made me want to write the post. The die picks its own numbe
 }
 ```
 
-All six faces sit in a column inside the die, and the die slides the column up to the face it rolled. The step of `1` makes sure it's a whole number, and `@property` makes sure the die and its faces agree on it.
+All six faces sit in a column inside each dice, and the column slides up to the face it rolled. The step of `1` makes sure it's a whole number, and `@property` makes sure the dice and its faces agree on it.
 
-Click "Roll" a few times and notice each die rolls on its own.
+Click "Roll" a few times and notice each dice rolls on its own.
 
 <Sandpack template="vanilla">
 ```html index.html
@@ -69,7 +69,7 @@ Click "Roll" a few times and notice each die rolls on its own.
   <button id="roll">Roll</button>
 </div>
 <div class="table" id="table">
-  <div class="die">
+  <div class="dice">
     <div class="faces">
       <div class="face"><i class="p5"></i></div>
       <div class="face"><i class="p1"></i><i class="p9"></i></div>
@@ -79,7 +79,7 @@ Click "Roll" a few times and notice each die rolls on its own.
       <div class="face"><i class="p1"></i><i class="p3"></i><i class="p4"></i><i class="p6"></i><i class="p7"></i><i class="p9"></i></div>
     </div>
   </div>
-  <div class="die">
+  <div class="dice">
     <div class="faces">
       <div class="face"><i class="p5"></i></div>
       <div class="face"><i class="p1"></i><i class="p9"></i></div>
@@ -90,7 +90,7 @@ Click "Roll" a few times and notice each die rolls on its own.
     </div>
   </div>
 </div>
-<p class="note">Each die is <code>--face: random(1, 6, 1)</code>. No JS picks the number.</p>
+<p class="note">Each dice is <code>--face: random(1, 6, 1)</code>. No JS picks the number.</p>
 ```
 
 ```css styles.css active
@@ -166,7 +166,7 @@ button:hover { background: var(--fill); }
   .unsupported { display: block; }
 }
 
-/* Registered, so the die rolls once and every child reads the same number. */
+/* Registered, so it rolls once and every child reads the same number. */
 @property --face {
   syntax: "<integer>";
   inherits: true;
@@ -180,7 +180,7 @@ button:hover { background: var(--fill); }
   margin: 28px 0 20px;
 }
 
-.die {
+.dice {
   --face: random(1, 6, 1);
   --size: 88px;
   width: var(--size);
@@ -192,7 +192,7 @@ button:hover { background: var(--fill); }
   animation: tumble 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.2);
 }
 
-/* All six faces sit in a column. The die slides it to its face. */
+/* All six faces sit in a column, which slides to the rolled face. */
 .faces {
   translate: 0 calc((var(--face) - 1) * var(--size) * -1);
 }
@@ -226,7 +226,7 @@ button:hover { background: var(--fill); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .die { animation: none; }
+  .dice { animation: none; }
 }
 ```
 
@@ -237,7 +237,7 @@ import "./styles.css";
 const table = document.getElementById("table");
 
 document.getElementById("roll").addEventListener("click", () => {
-  table.replaceChildren(...[...table.children].map((die) => die.cloneNode(true)));
+  table.replaceChildren(...[...table.children].map((dice) => dice.cloneNode(true)));
 });
 ```
 </Sandpack>
@@ -431,7 +431,7 @@ The trick is `sign()`. It gives `-1` for anything below zero and `1` for anythin
 }
 ```
 
-Then the tier slides a column of labels, like the die. Keep opening chests until you get a legendary. It glows.
+Then the tier slides a column of labels, like the dice. Keep opening chests until you get a legendary. It glows.
 
 <Sandpack template="vanilla">
 ```html index.html
@@ -565,7 +565,7 @@ button:hover { background: var(--fill); }
 
 .roll::after { content: counter(roll); }
 
-/* Same trick as the die: slide a column of labels. */
+/* Same trick as the dice: slide a column of labels. */
 .tiers {
   height: 24px;
   overflow: hidden;
@@ -1779,12 +1779,12 @@ Of everything in this post, this is the one I'd add to a real app tomorrow. It's
 
 ## The rules that bit me
 
-A few things tripped me up while building these. All of them make sense once you think of `random()` as a die that gets rolled once.
+A few things tripped me up while building these. All of them make sense once you think of `random()` as a dice roll that happens once.
 
 - **Two `random()` calls are two dice**, even on the same element. `width: random(…)` and `height: random(…)` give you rectangles, not squares.
-- **A name shares a die.** `random(--size element-scoped, …)` in both `width` and `height` gives squares. A name *without* `element-scoped` shares one die with every element on the page, which surprised me.
+- **A name shares a roll.** `random(--size element-scoped, …)` in both `width` and `height` gives squares. A name *without* `element-scoped` shares one roll with every element on the page, which surprised me.
 - **`var()` rolls again, `@property` doesn't.** An unregistered custom property is just text, so every `var()` pastes in a new `random()`. Register it and it rolls once.
-- **Hover can't reroll.** A `random()` in a `:hover` rule uses the same die as the one in the normal rule, so it lands on the same value. Give the hover one its own name if you want a different roll.
+- **Hover can't reroll.** A `random()` in a `:hover` rule uses the same roll as the one in the normal rule, so it lands on the same value. Give the hover one its own name if you want a different roll.
 - **For screenshot tests, load the dice.** `random()` takes a `fixed` seed, and the seed can come from a variable:
 
 ```css
@@ -1823,7 +1823,7 @@ When the random value goes through a custom property, that trick stops working, 
 
 ## So, to summarize
 
-- Every `random()` is a die, rolled once per element. New element, new roll.
+- Every `random()` is a dice roll, done once per element. New element, new roll.
 - A step gives you whole numbers, and whole numbers can pick a face, a row, a grid line or a tier.
 - `@property` makes a roll stick and lets children share it.
 - `sign()` turns a roll into odds. `sibling-index()` plus a little `random()` turns a diagram into something that looks hand-made.
