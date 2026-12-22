@@ -1,7 +1,7 @@
 ---
 title: "CSS can roll dice now: creative uses of random()"
 date: "2026-12-21"
-description: "CSS has a random() function now. Dice, a lunch picker, loot drops, ransom notes, card hands, generative art and more, with the code for each."
+description: "CSS has a random() function now. Dice, a lunch picker, loot drops, ransom notes, card hands, generative art, confetti and more, with the code for each."
 ---
 
 Every time I wanted something random in CSS, I had three bad options.
@@ -26,7 +26,7 @@ width: random(40px, 120px, 20px);  /* 40, 60, 80, 100 or 120 */
 rotate: random(-6deg, 6deg, 2deg);
 ```
 
-The way I think about it: every `random()` is a die. The first time the browser works out an element's styles, it rolls that element's dice and writes the results down. After that it just reads what it wrote.
+The way I think about it: every `random()` is a dice roll. The first time the browser works out an element's styles, it rolls that element's dice and writes the results down. After that it just reads what it wrote.
 
 That one idea explains almost everything below. Hovering doesn't reroll. Adding a class doesn't reroll. Only a reload or a brand new element gets fresh dice. So whenever a demo has a "Roll again" button, all it does is swap the element for a copy.
 
@@ -44,12 +44,12 @@ That's the whole toolkit. Let's play.
 
 ## Games
 
-### Roll a die
+### Roll the dice
 
-This is the one that made me want to write the post. The die picks its own number in CSS:
+This is the one that made me want to write the post. The dice pick their own numbers in CSS:
 
 ```css
-.die {
+.dice {
   --face: random(1, 6, 1);
 }
 
@@ -58,9 +58,9 @@ This is the one that made me want to write the post. The die picks its own numbe
 }
 ```
 
-All six faces sit in a column inside the die, and the die slides the column up to the face it rolled. The step of `1` makes sure it's a whole number, and `@property` makes sure the die and its faces agree on it.
+All six faces sit in a column inside each dice, and the column slides up to the face it rolled. The step of `1` makes sure it's a whole number, and `@property` makes sure the dice and its faces agree on it.
 
-Click "Roll" a few times and notice each die rolls on its own.
+Click "Roll" a few times and notice each dice rolls on its own.
 
 <Sandpack template="vanilla">
 ```html index.html
@@ -69,7 +69,7 @@ Click "Roll" a few times and notice each die rolls on its own.
   <button id="roll">Roll</button>
 </div>
 <div class="table" id="table">
-  <div class="die">
+  <div class="dice">
     <div class="faces">
       <div class="face"><i class="p5"></i></div>
       <div class="face"><i class="p1"></i><i class="p9"></i></div>
@@ -79,7 +79,7 @@ Click "Roll" a few times and notice each die rolls on its own.
       <div class="face"><i class="p1"></i><i class="p3"></i><i class="p4"></i><i class="p6"></i><i class="p7"></i><i class="p9"></i></div>
     </div>
   </div>
-  <div class="die">
+  <div class="dice">
     <div class="faces">
       <div class="face"><i class="p5"></i></div>
       <div class="face"><i class="p1"></i><i class="p9"></i></div>
@@ -90,7 +90,7 @@ Click "Roll" a few times and notice each die rolls on its own.
     </div>
   </div>
 </div>
-<p class="note">Each die is <code>--face: random(1, 6, 1)</code>. No JS picks the number.</p>
+<p class="note">Each dice is <code>--face: random(1, 6, 1)</code>. No JS picks the number.</p>
 ```
 
 ```css styles.css active
@@ -166,7 +166,7 @@ button:hover { background: var(--fill); }
   .unsupported { display: block; }
 }
 
-/* Registered, so the die rolls once and every child reads the same number. */
+/* Registered, so it rolls once and every child reads the same number. */
 @property --face {
   syntax: "<integer>";
   inherits: true;
@@ -180,7 +180,7 @@ button:hover { background: var(--fill); }
   margin: 28px 0 20px;
 }
 
-.die {
+.dice {
   --face: random(1, 6, 1);
   --size: 88px;
   width: var(--size);
@@ -192,7 +192,7 @@ button:hover { background: var(--fill); }
   animation: tumble 0.6s cubic-bezier(0.2, 0.8, 0.3, 1.2);
 }
 
-/* All six faces sit in a column. The die slides it to its face. */
+/* All six faces sit in a column, which slides to the rolled face. */
 .faces {
   translate: 0 calc((var(--face) - 1) * var(--size) * -1);
 }
@@ -226,7 +226,7 @@ button:hover { background: var(--fill); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .die { animation: none; }
+  .dice { animation: none; }
 }
 ```
 
@@ -237,7 +237,7 @@ import "./styles.css";
 const table = document.getElementById("table");
 
 document.getElementById("roll").addEventListener("click", () => {
-  table.replaceChildren(...[...table.children].map((die) => die.cloneNode(true)));
+  table.replaceChildren(...[...table.children].map((dice) => dice.cloneNode(true)));
 });
 ```
 </Sandpack>
@@ -431,7 +431,7 @@ The trick is `sign()`. It gives `-1` for anything below zero and `1` for anythin
 }
 ```
 
-Then the tier slides a column of labels, like the die. Keep opening chests until you get a legendary. It glows.
+Then the tier slides a column of labels, like the dice. Keep opening chests until you get a legendary. It glows.
 
 <Sandpack template="vanilla">
 ```html index.html
@@ -565,7 +565,7 @@ button:hover { background: var(--fill); }
 
 .roll::after { content: counter(roll); }
 
-/* Same trick as the die: slide a column of labels. */
+/* Same trick as the dice: slide a column of labels. */
 .tiers {
   height: 24px;
   overflow: hidden;
@@ -1228,6 +1228,200 @@ button:hover { background: var(--fill); }
 
 [Schalk Neethling built a version of this](https://schalkneethling.com/posts/throwing-confetti-with-css-random/) too, which is where I got the negative delay idea.
 
+### Confetti on a button click
+
+The no-JS version rains forever. Most of the time you want the other kind: a burst when someone clicks "Ship it" or finishes a form.
+
+Here the JS is tiny. On click it adds 40 empty `<span>`s, and removes each one when its animation ends. Everything else is CSS. Each piece rolls an angle and a distance, and `cos()` and `sin()` turn those into an x and a y:
+
+```css
+@property --angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --dist { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+.bit {
+  --angle: random(0turn, 1turn);
+  --dist: random(60px, 170px);
+  --x: calc(cos(var(--angle)) * var(--dist));
+  --y: calc(sin(var(--angle)) * var(--dist));
+  animation: burst random(0.9s, 1.5s) forwards;
+}
+```
+
+The `@property` part matters here. Both `--x` and `--y` use `--angle` and `--dist`. If those aren't registered, every `var()` pastes in a fresh `random()`, so the x and the y get different angles. The burst stops being a circle and turns into a lumpy square. When I tried it, about one piece in six landed outside the ring.
+
+Click "Ship it" a few times. New pieces get new dice, so no two bursts look the same.
+
+<Sandpack template="vanilla">
+```html index.html
+<p class="unsupported">Your browser doesn't support <code>random()</code> yet, so this demo won't look random.</p>
+<div class="stage" id="stage">
+  <button id="ship" class="ship">Ship it</button>
+</div>
+<p class="note">Click it a few times. Every burst is different.</p>
+```
+
+```css styles.css active
+:root {
+  color-scheme: light dark;
+  --ink: #0a0a0a;
+  --muted: #737373;
+  --line: #e5e5e5;
+  --paper: #ffffff;
+  --fill: #f5f5f5;
+  --accent: #e5484d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #fafafa;
+    --muted: #a3a3a3;
+    --line: #262626;
+    --paper: #0a0a0a;
+    --fill: #171717;
+    --accent: #ff6369;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 13px/1.5 ui-sans-serif, system-ui, sans-serif;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+button {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover { background: var(--fill); }
+
+.note {
+  margin: 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.note code {
+  color: var(--ink);
+  font-family: ui-monospace, monospace;
+}
+
+/* Shown only where random() isn't supported yet. */
+.unsupported {
+  display: none;
+  margin: 0 0 12px;
+  color: var(--accent);
+}
+
+@supports not (order: random(1, 2)) {
+  .unsupported { display: block; }
+}
+
+/* Registered, so each piece rolls once and the keyframes can reuse it. */
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --dist {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 220px;
+  overflow: hidden;
+}
+
+.ship {
+  position: relative;
+  z-index: 1;
+  padding: 8px 18px;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.ship:hover { background: var(--ink); opacity: 0.9; }
+.ship:active { scale: 0.96; }
+
+.bit {
+  --angle: random(0turn, 1turn);
+  --dist: random(60px, 170px);
+  --x: calc(cos(var(--angle)) * var(--dist));
+  --y: calc(sin(var(--angle)) * var(--dist));
+
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: random(4px, 9px);
+  height: random(6px, 12px);
+  margin: -5px 0 0 -3px;
+  background: var(--ink);
+  border-radius: random(0px, 4px);
+  opacity: 0;
+  animation: burst random(0.9s, 1.5s) cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+.bit:nth-child(4n) { background: var(--accent); }
+
+/* Out along the angle, then gravity pulls it down as it fades. */
+@keyframes burst {
+  0% { translate: 0 0; rotate: 0turn; opacity: 1; }
+  55% { translate: var(--x) var(--y); opacity: 1; }
+  100% {
+    translate: var(--x) calc(var(--y) + 70px);
+    rotate: random(-2turn, 2turn);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bit { display: none; }
+}
+```
+
+```js index.js
+import "./styles.css";
+
+const stage = document.getElementById("stage");
+
+// JS only adds empty pieces. Where they fly is all random() in the CSS.
+document.getElementById("ship").addEventListener("click", () => {
+  for (let i = 0; i < 40; i++) {
+    const bit = document.createElement("span");
+    bit.className = "bit";
+    bit.addEventListener("animationend", () => bit.remove());
+    stage.append(bit);
+  }
+});
+```
+</Sandpack>
+
+Because they fly out in a circle and then drop, they look a lot more like real confetti than pieces that just scatter in a box.
+
 ### Pulses that don't pulse together
 
 Online dots, live map pins, "recording" lights. Put twenty on a screen with the same animation and they blink in perfect sync, like a screensaver. A random delay and a slightly random duration fixes it:
@@ -1585,12 +1779,12 @@ Of everything in this post, this is the one I'd add to a real app tomorrow. It's
 
 ## The rules that bit me
 
-A few things tripped me up while building these. All of them make sense once you think of `random()` as a die that gets rolled once.
+A few things tripped me up while building these. All of them make sense once you think of `random()` as a dice roll that happens once.
 
 - **Two `random()` calls are two dice**, even on the same element. `width: random(…)` and `height: random(…)` give you rectangles, not squares.
-- **A name shares a die.** `random(--size element-scoped, …)` in both `width` and `height` gives squares. A name *without* `element-scoped` shares one die with every element on the page, which surprised me.
+- **A name shares a roll.** `random(--size element-scoped, …)` in both `width` and `height` gives squares. A name *without* `element-scoped` shares one roll with every element on the page, which surprised me.
 - **`var()` rolls again, `@property` doesn't.** An unregistered custom property is just text, so every `var()` pastes in a new `random()`. Register it and it rolls once.
-- **Hover can't reroll.** A `random()` in a `:hover` rule uses the same die as the one in the normal rule, so it lands on the same value. Give the hover one its own name if you want a different roll.
+- **Hover can't reroll.** A `random()` in a `:hover` rule uses the same roll as the one in the normal rule, so it lands on the same value. Give the hover one its own name if you want a different roll.
 - **For screenshot tests, load the dice.** `random()` takes a `fixed` seed, and the seed can come from a variable:
 
 ```css
@@ -1629,7 +1823,7 @@ When the random value goes through a custom property, that trick stops working, 
 
 ## So, to summarize
 
-- Every `random()` is a die, rolled once per element. New element, new roll.
+- Every `random()` is a dice roll, done once per element. New element, new roll.
 - A step gives you whole numbers, and whole numbers can pick a face, a row, a grid line or a tier.
 - `@property` makes a roll stick and lets children share it.
 - `sign()` turns a roll into odds. `sibling-index()` plus a little `random()` turns a diagram into something that looks hand-made.
