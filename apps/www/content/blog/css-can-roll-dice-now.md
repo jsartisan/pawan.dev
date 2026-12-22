@@ -1,7 +1,7 @@
 ---
 title: "CSS can roll dice now: creative uses of random()"
 date: "2026-12-21"
-description: "CSS has a random() function now. Dice, a lunch picker, loot drops, ransom notes, card hands, generative art and more, with the code for each."
+description: "CSS has a random() function now. Dice, a lunch picker, loot drops, ransom notes, card hands, generative art, confetti and more, with the code for each."
 ---
 
 Every time I wanted something random in CSS, I had three bad options.
@@ -1227,6 +1227,200 @@ button:hover { background: var(--fill); }
 </Sandpack>
 
 [Schalk Neethling built a version of this](https://schalkneethling.com/posts/throwing-confetti-with-css-random/) too, which is where I got the negative delay idea.
+
+### Confetti on a button click
+
+The no-JS version rains forever. Most of the time you want the other kind: a burst when someone clicks "Ship it" or finishes a form.
+
+Here the JS is tiny. On click it adds 40 empty `<span>`s, and removes each one when its animation ends. Everything else is CSS. Each piece rolls an angle and a distance, and `cos()` and `sin()` turn those into an x and a y:
+
+```css
+@property --angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --dist { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+.bit {
+  --angle: random(0turn, 1turn);
+  --dist: random(60px, 170px);
+  --x: calc(cos(var(--angle)) * var(--dist));
+  --y: calc(sin(var(--angle)) * var(--dist));
+  animation: burst random(0.9s, 1.5s) forwards;
+}
+```
+
+The `@property` part matters here. Both `--x` and `--y` use `--angle` and `--dist`. If those aren't registered, every `var()` pastes in a fresh `random()`, so the x and the y get different angles. The burst stops being a circle and turns into a lumpy square. When I tried it, about one piece in six landed outside the ring.
+
+Click "Ship it" a few times. New pieces get new dice, so no two bursts look the same.
+
+<Sandpack template="vanilla">
+```html index.html
+<p class="unsupported">Your browser doesn't support <code>random()</code> yet, so this demo won't look random.</p>
+<div class="stage" id="stage">
+  <button id="ship" class="ship">Ship it</button>
+</div>
+<p class="note">Click it a few times. Every burst is different.</p>
+```
+
+```css styles.css active
+:root {
+  color-scheme: light dark;
+  --ink: #0a0a0a;
+  --muted: #737373;
+  --line: #e5e5e5;
+  --paper: #ffffff;
+  --fill: #f5f5f5;
+  --accent: #e5484d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #fafafa;
+    --muted: #a3a3a3;
+    --line: #262626;
+    --paper: #0a0a0a;
+    --fill: #171717;
+    --accent: #ff6369;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 13px/1.5 ui-sans-serif, system-ui, sans-serif;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+button {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover { background: var(--fill); }
+
+.note {
+  margin: 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.note code {
+  color: var(--ink);
+  font-family: ui-monospace, monospace;
+}
+
+/* Shown only where random() isn't supported yet. */
+.unsupported {
+  display: none;
+  margin: 0 0 12px;
+  color: var(--accent);
+}
+
+@supports not (order: random(1, 2)) {
+  .unsupported { display: block; }
+}
+
+/* Registered, so each piece rolls once and the keyframes can reuse it. */
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --dist {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 220px;
+  overflow: hidden;
+}
+
+.ship {
+  position: relative;
+  z-index: 1;
+  padding: 8px 18px;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.ship:hover { background: var(--ink); opacity: 0.9; }
+.ship:active { scale: 0.96; }
+
+.bit {
+  --angle: random(0turn, 1turn);
+  --dist: random(60px, 170px);
+  --x: calc(cos(var(--angle)) * var(--dist));
+  --y: calc(sin(var(--angle)) * var(--dist));
+
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: random(4px, 9px);
+  height: random(6px, 12px);
+  margin: -5px 0 0 -3px;
+  background: var(--ink);
+  border-radius: random(0px, 4px);
+  opacity: 0;
+  animation: burst random(0.9s, 1.5s) cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+.bit:nth-child(4n) { background: var(--accent); }
+
+/* Out along the angle, then gravity pulls it down as it fades. */
+@keyframes burst {
+  0% { translate: 0 0; rotate: 0turn; opacity: 1; }
+  55% { translate: var(--x) var(--y); opacity: 1; }
+  100% {
+    translate: var(--x) calc(var(--y) + 70px);
+    rotate: random(-2turn, 2turn);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bit { display: none; }
+}
+```
+
+```js index.js
+import "./styles.css";
+
+const stage = document.getElementById("stage");
+
+// JS only adds empty pieces. Where they fly is all random() in the CSS.
+document.getElementById("ship").addEventListener("click", () => {
+  for (let i = 0; i < 40; i++) {
+    const bit = document.createElement("span");
+    bit.className = "bit";
+    bit.addEventListener("animationend", () => bit.remove());
+    stage.append(bit);
+  }
+});
+```
+</Sandpack>
+
+Because they fly out in a circle and then drop, they look a lot more like real confetti than pieces that just scatter in a box.
 
 ### Pulses that don't pulse together
 
