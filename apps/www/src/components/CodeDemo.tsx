@@ -112,35 +112,38 @@ export function CodeDemo({
         }
         style={frameStyle}
       />
-      <div className="code-demo-bar">
-        {showCode ? (
-          <div className="code-demo-tabs" role="tablist" aria-label="Files">
-            {tabs.map((f, i) => (
-              <button
-                key={f.name}
-                type="button"
-                role="tab"
-                aria-selected={i === active}
-                onClick={() => setActive(i)}
-              >
-                {f.name}
-              </button>
-            ))}
-          </div>
-        ) : (
-          <span className="code-demo-label">Live demo</span>
-        )}
-        <button
-          type="button"
-          className="code-demo-toggle"
-          aria-expanded={showCode}
-          onClick={() => setShowCode((v) => !v)}
-        >
-          {/* Both labels take up space, so the button keeps one width. */}
-          <span className="code-demo-show">Show code</span>
-          <span className="code-demo-hide">Hide code</span>
-        </button>
-      </div>
+      {/* A demo whose files are all hidden is only there to be used. */}
+      {tabs.length ? (
+        <div className="code-demo-bar">
+          {showCode ? (
+            <div className="code-demo-tabs" role="tablist" aria-label="Files">
+              {tabs.map((f, i) => (
+                <button
+                  key={f.name}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === active}
+                  onClick={() => setActive(i)}
+                >
+                  {f.name}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <span className="code-demo-label">Live demo</span>
+          )}
+          <button
+            type="button"
+            className="code-demo-toggle"
+            aria-expanded={showCode}
+            onClick={() => setShowCode((v) => !v)}
+          >
+            {/* Both labels take up space, so the button keeps one width. */}
+            <span className="code-demo-show">Show code</span>
+            <span className="code-demo-hide">Hide code</span>
+          </button>
+        </div>
+      ) : null}
       {showCode && tabs.length ? (
         // Every file is laid out in the same grid cell and only the active
         // one is visible, so the panel is as tall as the tallest file and

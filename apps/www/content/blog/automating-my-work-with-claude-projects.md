@@ -11,7 +11,7 @@ It was a real bug, in the chat of [Kite](https://kite.ai), the product I work on
 Drag the slider to replay it. Notice how early the bug was already reproduced.
 
 <Sandpack template="vanilla">
-```html index.html
+```html index.html hidden
 <label class="scrub">
   <span>Time</span>
   <input id="time" type="range" min="0" max="50" value="0">
@@ -27,7 +27,7 @@ Drag the slider to replay it. Notice how early the bug was already reproduced.
 <p class="me">Messages from me in that thread: <output>0</output></p>
 ```
 
-```css styles.css active
+```css styles.css hidden
 .scrub { display: flex; align-items: center; gap: 12px; color: var(--muted); }
 .scrub input { flex: 1; min-width: 0; }
 .scrub output { width: 8ch; color: var(--ink); text-align: right; }
@@ -72,7 +72,7 @@ li.done::before { border-color: var(--accent); background: var(--accent); }
 .me { margin: 0; padding-top: 12px; border-top: 1px solid var(--line); }
 ```
 
-```js index.js
+```js index.js hidden
 const time = document.querySelector("#time");
 const clock = document.querySelector("#clock");
 const events = document.querySelectorAll("#events li");
@@ -181,7 +181,7 @@ Before you look below, take a guess. Out of 186 Slack checks, how many found som
 Each dot is one run. The red ones did something.
 
 <Sandpack template="vanilla">
-```html index.html
+```html index.html hidden
 <div class="row">
   <button data-runs="186" data-useful="5" data-cost="$122.26" aria-pressed="true">Slack, every 10 min</button>
   <button data-runs="61" data-useful="6" data-cost="$19.15" aria-pressed="false">Linear, every hour</button>
@@ -190,7 +190,7 @@ Each dot is one run. The red ones did something.
 <p aria-live="polite"><output id="useful"></output> of <output id="runs"></output> runs did something. Price for the week: <output id="cost"></output></p>
 ```
 
-```css styles.css active
+```css styles.css hidden
 .row { display: flex; flex-wrap: wrap; gap: 8px; }
 
 #dots {
@@ -210,7 +210,7 @@ p { margin: 0; color: var(--muted); }
 p output { color: var(--ink); }
 ```
 
-```js index.js
+```js index.js hidden
 const dots = document.querySelector("#dots");
 const buttons = document.querySelectorAll("button");
 
@@ -314,7 +314,7 @@ It rings for DMs, mentions, pull request links, new Linear issues assigned to me
 Pick a DM and drag the slider. Notice which one doesn't care about time, and which one never rings.
 
 <Sandpack template="vanilla">
-```html index.html
+```html index.html hidden
 <div class="row">
   <button data-kind="question" aria-pressed="true">Can you check the export bug?</button>
   <button data-kind="short" aria-pressed="false">ok cool</button>
@@ -331,7 +331,7 @@ Pick a DM and drag the slider. Notice which one doesn't care about time, and whi
 </div>
 ```
 
-```css styles.css active
+```css styles.css hidden
 .row { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .scrub { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: var(--muted); }
@@ -353,7 +353,7 @@ Pick a DM and drag the slider. Notice which one doesn't care about time, and whi
 #bell.ringing strong { color: var(--accent); }
 ```
 
-```js index.js
+```js index.js hidden
 const wait = document.querySelector("#wait");
 const bell = document.querySelector("#bell");
 const buttons = document.querySelectorAll("button");
@@ -450,18 +450,7 @@ The 20 minutes give me a chance to answer first. Nobody wants a robot racing the
 
 You might be wondering why the script doesn't pass the message along, since it has already seen it. I keep it out on purpose. The script sends ids, names and links, and Claude goes and reads the message itself, under its own rules. The doorbell tells you someone's there. It doesn't shout what they want through the letterbox.
 
-One more thing I'd copy into any version of this. Write an item down as handled only *after* the wake worked:
-
-```python
-# Simplified, but this is the order that matters.
-for item in find_new_items():
-    if item.id in handled:
-        continue
-    if wake_claude(item.link):  # only true if the call went through
-        handled.add(item.id)
-```
-
-Write it down before the wake instead, and one failed request means a message nobody ever sees. This way it just tries again on the next check.
+One more thing I'd copy into any version of this. The script writes an item down as handled only *after* the wake worked. If it did that before, one failed request would mean a message nobody ever sees. This way it just tries again on the next check.
 
 <Callout title="How does a script wake Claude?">
 The project has a scheduled task with no clock. It only starts when something calls its API. The task opens a tiny session that's allowed to do one thing: post a line in the project chat with the links. The front desk sees the line and takes over. The step in the middle is there because an API start always opens a new session, so the script can't talk to the front desk directly.
@@ -514,7 +503,7 @@ The obvious fix is to write "please wait for the proof" in bigger letters. The b
 Try to merge this one without the proof.
 
 <Sandpack template="vanilla">
-```html index.html
+```html index.html hidden
 <div class="pr">
   <div class="head">
     <strong>Fix the message box hiding replies</strong>
@@ -531,7 +520,7 @@ Try to merge this one without the proof.
 </div>
 ```
 
-```css styles.css active
+```css styles.css hidden
 .pr { max-width: 420px; margin: 0 auto; padding: 16px; border: 1px solid var(--line); border-radius: 12px; }
 
 .head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
@@ -557,7 +546,7 @@ fieldset:disabled { color: var(--muted); opacity: 0.6; }
 #next { margin: 12px 0 0; min-height: 40px; color: var(--muted); }
 ```
 
-```js index.js
+```js index.js hidden
 const proof = document.querySelector("#proof");
 const review = document.querySelector("#review");
 const checks = [...review.querySelectorAll("input")];
@@ -715,7 +704,7 @@ The first four steps are useful on their own, even if you never build the rest.
 Here's the whole office. Send something in and watch who ends up doing the work. Notice that only two of the five turn into work for a thread.
 
 <Sandpack template="vanilla">
-```html index.html
+```html index.html hidden
 <div class="row">
   <button data-item="bug">A Linear bug assigned to me</button>
   <button data-item="question">A DM: "Where do we set the timeout?"</button>
@@ -731,7 +720,7 @@ Here's the whole office. Send something in and watch who ends up doing the work.
 </ol>
 ```
 
-```css styles.css active
+```css styles.css hidden
 .row { display: flex; flex-wrap: wrap; gap: 8px; }
 
 ol { display: grid; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
@@ -759,7 +748,7 @@ li {
 li.busy { border-left-color: var(--accent); color: var(--ink); }
 ```
 
-```js index.js
+```js index.js hidden
 // What each stop does: [doorbell, front desk, thread, me]. null = nothing to do.
 const paths = {
   bug: [
