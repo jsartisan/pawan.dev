@@ -1,10 +1,10 @@
 ---
 title: "Poteto projects: how I automate my engineering work"
 date: "2026-12-23"
-description: "A bug assigned to me got fixed, reviewed and merged in 50 minutes, and I wrote nothing in the thread that did it. The idea is Poteto Mode plus Claude projects. How it works, what broke, and how to build a small one."
+description: "A bug assigned to me got fixed, reviewed and merged in 50 minutes, without me telling Claude to fix anything. The idea is Poteto Mode plus Claude projects. How it works, what broke, and how to build a small one."
 ---
 
-On 23 December, a bug assigned to me was fixed, reviewed and merged in about 50 minutes. I didn't write a single message in the thread that did it.
+On 23 December, a bug assigned to me was fixed, reviewed and merged in about 50 minutes, without me telling Claude to fix anything.
 
 It was a real bug, in the chat of [Kite](https://kite.ai), the product I work on. If you typed a tall message, the message box grew and hid the newest reply.
 
@@ -102,6 +102,8 @@ Whatever the script sends arrives marked as untrusted, in a block called `routin
 </Callout>
 
 On the first night, a real DM reached the chat in 23 seconds.
+
+The next morning at 8:31, a colleague sent me a DM. One of our tests was failing at random, and it was getting in the way of other people's pull requests. At 9:02 they had a reply from me, with a link to the pull request that fixed it.
 
 ## A message is a request, not an order
 
