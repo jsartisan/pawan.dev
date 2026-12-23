@@ -298,6 +298,21 @@ body {
 .post-body h2 { font-size: 22px; }
 .post-body h3 { font-size: 18px; }
 .post-body h4 { font-size: 16px; }
+.post-body table {
+  width: 100%;
+  margin: 0 0 1.25em;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.post-body th, .post-body td {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--portfolio-border);
+  text-align: left;
+  vertical-align: baseline;
+}
+.post-body th { font-weight: 600; }
+.post-body td code { white-space: nowrap; }
 .post-body a {
   color: inherit;
   text-decoration-line: underline;
