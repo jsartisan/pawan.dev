@@ -11,17 +11,37 @@
     "narrow": 160,
     "wide": 160
   },
+  "12b23fa4ce1a": {
+    "narrow": 280,
+    "wide": 207
+  },
   "13c2368bcf30": {
     "narrow": 160,
     "wide": 160
+  },
+  "17182e56365e": {
+    "narrow": 350,
+    "wide": 350
   },
   "28aabcb2fb10": {
     "narrow": 320,
     "wide": 320
   },
+  "2cea1d925e65": {
+    "narrow": 331,
+    "wide": 312
+  },
+  "377f3e7e142c": {
+    "narrow": 409,
+    "wide": 409
+  },
   "3bc01dcf40bd": {
     "narrow": 160,
     "wide": 160
+  },
+  "442705f28dd1": {
+    "narrow": 488,
+    "wide": 401
   },
   "4912ddd1d6cd": {
     "narrow": 160,
@@ -31,13 +51,13 @@
     "narrow": 320,
     "wide": 320
   },
-  "4c544b2b6610": {
-    "narrow": 229,
-    "wide": 269
-  },
   "4fe36e1a3fe7": {
     "narrow": 229,
     "wide": 229
+  },
+  "52132a1ca5f6": {
+    "narrow": 286,
+    "wide": 174
   },
   "53b817692645": {
     "narrow": 404,
@@ -47,17 +67,17 @@
     "narrow": 320,
     "wide": 320
   },
+  "5c65b34d71cf": {
+    "narrow": 324,
+    "wide": 324
+  },
+  "708897ca4d2c": {
+    "narrow": 249,
+    "wide": 229
+  },
   "73c7ced26710": {
     "narrow": 395,
     "wide": 376
-  },
-  "7a497f9acd45": {
-    "narrow": 279,
-    "wide": 260
-  },
-  "85bf487dd619": {
-    "narrow": 323,
-    "wide": 323
   },
   "86ae0031b849": {
     "narrow": 160,
@@ -67,13 +87,33 @@
     "narrow": 355,
     "wide": 336
   },
+  "91289417b1ed": {
+    "narrow": 455,
+    "wide": 260
+  },
   "91809c7973ef": {
     "narrow": 320,
     "wide": 320
   },
+  "92083c1afe5d": {
+    "narrow": 298,
+    "wide": 298
+  },
+  "93632ba0d5d4": {
+    "narrow": 294,
+    "wide": 414
+  },
+  "a3218eedf0c0": {
+    "narrow": 352,
+    "wide": 352
+  },
   "a446b6816456": {
     "narrow": 513,
     "wide": 293
+  },
+  "a5ea04a0093b": {
+    "narrow": 236,
+    "wide": 292
   },
   "aa30712c3292": {
     "narrow": 320,
@@ -91,9 +131,25 @@
     "narrow": 160,
     "wide": 160
   },
+  "b7f3ff23737c": {
+    "narrow": 332,
+    "wide": 222
+  },
+  "b8038fa51b88": {
+    "narrow": 230,
+    "wide": 230
+  },
   "ba796b07bf21": {
     "narrow": 320,
     "wide": 320
+  },
+  "bc938d127d6f": {
+    "narrow": 642,
+    "wide": 327
+  },
+  "c41a1f510195": {
+    "narrow": 393,
+    "wide": 365
   },
   "c5ad1fb4f948": {
     "narrow": 320,
@@ -103,6 +159,10 @@
     "narrow": 160,
     "wide": 160
   },
+  "d028c3582d1d": {
+    "narrow": 264,
+    "wide": 264
+  },
   "d84d8f80032f": {
     "narrow": 320,
     "wide": 320
@@ -111,12 +171,24 @@
     "narrow": 320,
     "wide": 320
   },
+  "e1732e097733": {
+    "narrow": 239,
+    "wide": 239
+  },
   "e271740ba84b": {
     "narrow": 320,
     "wide": 320
   },
-  "f4bf430bd9ce": {
-    "narrow": 305,
-    "wide": 350
+  "ea97ab13f276": {
+    "narrow": 351,
+    "wide": 332
+  },
+  "ec6c06cc1760": {
+    "narrow": 280,
+    "wide": 280
+  },
+  "fc38d1c6d571": {
+    "narrow": 389,
+    "wide": 215
   }
 }
