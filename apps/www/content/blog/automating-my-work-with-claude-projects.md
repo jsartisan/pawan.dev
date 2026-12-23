@@ -1,10 +1,10 @@
 ---
-title: "How I automate my engineering work with Claude projects"
+title: "Poteto projects: how I automate my engineering work"
 date: "2026-12-23"
-description: "A bug assigned to me got fixed, reviewed and merged in 50 minutes, and I wrote nothing in the thread that did it. How the setup works, what broke, and how to build a small one."
+description: "A bug assigned to me got fixed, reviewed and merged in 50 minutes, without me telling Claude to fix anything. The idea is Poteto Mode plus Claude projects. How it works, what broke, and how to build a small one."
 ---
 
-On 23 December, a bug assigned to me was fixed, reviewed and merged in about 50 minutes. I didn't write a single message in the thread that did it.
+On 23 December, a bug assigned to me was fixed, reviewed and merged in about 50 minutes, without me telling Claude to fix anything.
 
 It was a real bug, in the chat of [Kite](https://kite.ai), the product I work on. If you typed a tall message, the message box grew and hid the newest reply.
 
@@ -13,6 +13,12 @@ It was a real bug, in the chat of [Kite](https://kite.ai), the product I work on
 A script spotted the new issue at 8:48 AM. By 8:56 a Claude thread had reproduced the bug. It opened a pull request at 9:26, our review bot approved it at 9:37, and the thread merged it a minute later.
 
 The pull request came with a test that fails without the fix, and with before and after proof from the running app. The thread also filed a separate issue for an accessibility problem it noticed on the way.
+
+The idea behind it is short: **Poteto Mode + Claude projects**. I call it *poteto projects*.
+
+<img class="post-art" src="/images/blog/claude-projects/equation.webp" width="1248" height="338" alt="A picture equation. A potato with a red headband and a checklist, labelled Poteto Mode, plus an office with a robot in every window, labelled Claude project, equals the same office with a potato in every window, labelled Poteto projects.">
+
+A Claude project gives me many workers at once. [Poteto Mode](https://github.com/cursor/plugins/tree/main/pstack), a skill from a set called pstack, gives every one of them the same careful way of working. You need both. Many workers without a process make a mess faster, and a good process with one worker is still one bug at a time.
 
 I started this setup on 29 September. Since then it has gone through 492 threads and 293 merged pull requests in our main repo. It also burned through my usage limit, merged things too early and went quiet on me without an error. We'll get to all of that.
 
@@ -97,6 +103,8 @@ Whatever the script sends arrives marked as untrusted, in a block called `routin
 
 On the first night, a real DM reached the chat in 23 seconds.
 
+The next morning at 8:31, a colleague sent me a DM. One of our tests was failing at random, and it was getting in the way of other people's pull requests. At 9:02 they had a reply from me, with a link to the pull request that fixed it.
+
 ## A message is a request, not an order
 
 The front desk follows a rules file. It's plain Markdown, so I change how it behaves by editing a sentence.
@@ -155,7 +163,7 @@ This is another reason I like one thread per bug. The thread works without long 
 
 A good model knows how to fix a bug. But left alone, it improvises, and a slightly different process every time is hard to trust.
 
-So the first line of my project instructions tells every thread to load a skill called poteto-mode. It matches the task to a playbook and copies the steps into a checklist. A step can be skipped, but it stays on the list with a written reason.
+So the first line of my project instructions tells every thread to load Poteto Mode. That one line is the plus sign in poteto projects. The skill matches the task to a playbook and copies the steps into a checklist. A step can be skipped, but it stays on the list with a written reason.
 
 The bug fix one goes roughly like this:
 
@@ -165,7 +173,31 @@ The bug fix one goes roughly like this:
 4. Run the same steps again and see them pass.
 5. Commit the failing test before the fix, then open the pull request.
 
-I didn't write poteto-mode. It's part of [pstack](https://github.com/cursor/plugins/tree/main/pstack), a set of skills published as a Cursor plugin, and I use a [Claude Code port](https://github.com/michael-denyer/pstack-claude) of it. We keep a copy in our repo, plus one file that says where our own conventions win.
+## pstack is where the process comes from
+
+I didn't write Poteto Mode. It's part of [pstack](https://github.com/cursor/plugins/tree/main/pstack), a free set of skills by [poteto](https://x.com/poteto) (Lauren Tan), who works at Cursor and is on the React core team. They say these are the skills they use every day.
+
+<img class="post-art" src="/images/blog/claude-projects/playbook.webp" width="1248" height="579" alt="A shelf with three big books called Bug fix, Feature and Refactor. A robot reads a red book from the shelf, next to a board with a checklist where the first two boxes are ticked.">
+
+Poteto Mode is the front door. It has 22 playbooks, for things like a bug fix, a feature, a refactor, a slow page or a pull request that needs babysitting. You don't pick one. You describe the task, and it picks the playbook and brings in the other skills when a step needs them.
+
+A few of them do work you'll see later in this post:
+
+| Skill | What it does |
+| --- | --- |
+| `poteto-mode` | Picks the playbook and opens the checklist |
+| `create-verification-skill` | Makes a skill that can prove your app works |
+| `maintain-verification-skill` | Keeps that skill in step with the app |
+| `maintain-formal-verification-skill` | Does the same for a formal model |
+| `unslop` | Removes the AI tells from writing |
+
+It also comes with 24 short principles, and a few of them explain this whole setup. Check the real thing, not a sign that it probably works. Don't wait for a person unless the step can't be undone. Turn a lesson into a script or a lint rule, not into more text.
+
+You can install pstack in Claude Code from the `cursor/plugins` marketplace. I use a [port made for Claude Code](https://github.com/michael-denyer/pstack-claude). We keep a copy in our repo, plus one file that says where our own conventions win.
+
+<Callout title="Do you need pstack for this?">
+No. Any playbook your threads follow every time will do. But I'd start with pstack and change it, instead of starting from an empty file. It even has a skill, `automate-me`, that reads how you've worked and drafts your own version of the mode.
+</Callout>
 
 ## Passing tests aren't proof
 
@@ -177,7 +209,7 @@ The obvious fix is to write "please wait for the proof" in bigger letters. The b
 
 <img class="post-art" src="/images/blog/claude-projects/proof.webp" width="1248" height="606" alt="A robot carrying a sheet marked Draft reaches a closed barrier with a sign that says Proof first. A guard holds out a hand. The door marked Merge is behind the barrier.">
 
-Proof here means something specific. Someone used the change through the real app, and the screenshots and video are in the pull request. A repo skill called `verify` starts the app, drives it with Playwright and saves the evidence.
+Proof here means something specific. Someone used the change through the real app, and the screenshots and video are in the pull request. A skill in our repo called `verify` starts the app, drives it with Playwright and saves the evidence.
 
 If you take one thing from this post, take this one. When a step keeps getting skipped, don't ask louder. Move it to a place where it can't be skipped.
 
@@ -247,7 +279,7 @@ I don't see this list as the part I haven't automated yet. It's the job.
 It's tempting to start with the doorbell, because it's the fun part. I'd add it close to last. Picking up work automatically is only useful once you trust what happens after it's picked up.
 
 1. **Create one project with one repo.** Give each piece of work its own thread.
-2. **Add a playbook skill.** Install pstack or write your own, and tell every thread to load it first.
+2. **Add Poteto Mode.** Install pstack, and tell every thread to load it first. Now you have a poteto project.
 3. **Make your app run in the cloud container.** Put the slow installs in the setup script. Then add a skill that starts the app, drives it and saves screenshots.
 4. **Write the pull request rules.** Draft until the proof is in, and exactly when a thread may merge.
 5. **Ask for memory notes.** One subject each, with a short index.
@@ -259,6 +291,7 @@ The first four steps are useful on their own, even if you never build the rest.
 
 ## So, to summarize
 
+- Poteto projects = Poteto Mode + Claude projects. Many workers, one careful process.
 - Don't pay a model to check for work. Let a script ring the bell.
 - Give every bug its own machine, and make sure your app runs on it.
 - Keep a thread on one job, so it stays in its cache.
