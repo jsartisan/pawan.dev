@@ -31,9 +31,17 @@
     "narrow": 331,
     "wide": 312
   },
+  "319836c11d0d": {
+    "wide": 281,
+    "narrow": 301
+  },
   "377f3e7e142c": {
     "narrow": 409,
     "wide": 409
+  },
+  "3a6d43e1a59e": {
+    "wide": 449,
+    "narrow": 631
   },
   "3bc01dcf40bd": {
     "narrow": 160,
@@ -159,9 +167,17 @@
     "narrow": 160,
     "wide": 160
   },
+  "cb9595c77e6b": {
+    "wide": 324,
+    "narrow": 338
+  },
   "d028c3582d1d": {
     "narrow": 264,
     "wide": 264
+  },
+  "d4eeb08b6ec5": {
+    "wide": 310,
+    "narrow": 330
   },
   "d84d8f80032f": {
     "narrow": 320,
@@ -186,6 +202,10 @@
   "ec6c06cc1760": {
     "narrow": 280,
     "wide": 280
+  },
+  "f195fc870b22": {
+    "wide": 220,
+    "narrow": 261
   },
   "fc38d1c6d571": {
     "narrow": 389,
