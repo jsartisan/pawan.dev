@@ -1,26 +1,28 @@
 ---
 title: "Poteto projects: how I automate my engineering work"
 date: "2026-12-23"
-description: "A bug assigned to me got fixed, reviewed and merged in 50 minutes, without me telling Claude to fix anything. The idea is Poteto Mode plus Claude projects. How it works, what broke, and how to build a small one."
+description: "A bug assigned to me got fixed, verified end to end, reviewed and merged in 50 minutes, without me telling Claude to fix anything. The idea is Poteto Mode plus Claude projects. How it works, what broke, and how to build a small one."
 ---
 
-On 23 December, a bug assigned to me was fixed, reviewed and merged in about 50 minutes, without me telling Claude to fix anything.
+On 23 December, a bug assigned to me was fixed, verified end to end, reviewed and merged in about 50 minutes, without me telling Claude to fix anything.
 
 It was a real bug, in the chat of [Kite](https://kite.ai), the product I work on. If you typed a tall message, the message box grew and hid the newest reply.
 
 <img class="post-art" src="/images/blog/claude-projects/timeline.webp" width="1248" height="932" alt="A five panel comic. 8:48, a doorbell rings. 8:56, a robot finds a bug with a magnifying glass. 9:26, it hands over a checklist. 9:37, a second robot with glasses stamps it. 9:38, the first robot drops it in a box and cheers.">
 
-A script spotted the new issue at 8:48 AM. By 8:56 a Claude thread had reproduced the bug. It opened a pull request at 9:26, our review bot approved it at 9:37, and the thread merged it a minute later.
-
 The pull request came with a test that fails without the fix, and with before and after proof from the running app. The thread also filed a separate issue for an accessibility problem it noticed on the way.
+
+<img class="post-shot" src="/images/blog/claude-projects/pull-request.webp" width="1296" height="828" alt="The merged pull request on GitHub, called keep the newest reply in view while the message box grows. Its description shows before and after screenshots of the chat side by side, and the review bot has approved it.">
 
 The idea behind it is short: **Poteto Mode + Claude projects**. I call it *poteto projects*.
 
+## Poteto Projects
+
 <img class="post-art" src="/images/blog/claude-projects/equation.webp" width="1248" height="338" alt="A picture equation. A potato with a red headband and a checklist, labelled Poteto Mode, plus an office with a robot in every window, labelled Claude project, equals the same office with a potato in every window, labelled Poteto projects.">
 
-A Claude project gives me many workers at once. [Poteto Mode](https://github.com/cursor/plugins/tree/main/pstack), a skill from a set called pstack, gives every one of them the same careful way of working. You need both. Many workers without a process make a mess faster, and a good process with one worker is still one bug at a time.
+A Claude project lets me spin up many threads at once, and each one has its own computer. [Poteto Mode](https://github.com/cursor/plugins/tree/main/pstack), a skill from a set called pstack, gives every thread the same careful way of working. You need both. Many threads without a process make a mess faster, and a good process with one thread is still one bug at a time.
 
-I started this setup on 29 September. Since then it has gone through 492 threads and 293 merged pull requests in our main repo. It also burned through my usage limit, merged things too early and went quiet on me without an error. We'll get to all of that.
+I started this setup on 29 September. Since then it has gone through more than 490 threads and 357 merged pull requests in our main repo.
 
 This post is for you if you already use an AI coding agent and you're tired of being the one who copies tasks into it. By the end you'll know what the parts are, which ones matter, and in what order to build them.
 
@@ -32,7 +34,7 @@ It's easy to think automating your work means writing one really good prompt. It
 
 | In the office | What it really is | Its one job |
 | --- | --- | --- |
-| The doorbell | A Python script | Notice that something arrived |
+| The doorbell | A Python script running on Railway | Notice that something arrived |
 | The front desk | The project chat, run by a Claude I call the coordinator | Decide what to do with it |
 | The workers | Claude threads, each in its own cloud container | Do one piece of work from start to merge |
 | The filing cabinet | Project memory and files | Remember things after a worker leaves |
@@ -41,23 +43,21 @@ A Claude project gives you the last three. One chat where I ask for things, a se
 
 The front desk doesn't write code. It can't even see our company repos. That sounds like a limitation, but it keeps the roles clean: anything that touches code goes to a thread.
 
-Work can also start without the doorbell. I can ask for it in the chat, or a schedule can start it. But the doorbell is what lets work start without me, so let's begin there.
+Work can also start without the doorbell. I can ask for it in the chat, or a schedule can start it. But the doorbell is what lets work start without me, so let's begin there. This is how it all fits together:
 
-## Don't send a model to check the door
+<img class="post-art" src="/images/blog/claude-projects/flow.webp" width="1248" height="687" alt="A flow diagram. Slack and Linear both point to the doorbell, a box with an eye and a red bell. The doorbell points to a robot at the front desk, and so do I. The front desk points to three threads, each a robot with its own laptop, and each thread points to a finished pull request.">
+
+## The doorbell
 
 My first version had no doorbell. Every 10 minutes a Claude session woke up, looked at Slack, and went back to sleep. Another one checked Linear every hour.
 
-My weekly retro added it up. Out of 186 Slack runs, 5 did anything, and the week would have cost $122.26. Linear did a little better: 6 out of 61 runs, for $19.15.
+My weekly retro added it up. Out of the 186 Slack runs it read, 5 did anything, and at API prices they would have cost $122.26. Linear did a little better: 6 out of 61 runs, for $19.15.
 
 That's paying someone to walk to the front door every 10 minutes and look outside.
 
 <img class="post-art" src="/images/blog/claude-projects/polling.webp" width="1248" height="609" alt="Before: a tired robot opens the front door again and finds nobody there. After: the same robot sleeps in an armchair next to a closed door with a bell.">
 
-<Callout title="Was that a real bill?">
-No. The prices are what the week of 14 to 21 December would have cost at API rates. It counts against my plan, so I didn't pay it separately. But the account did hit its weekly limit on 17 December, so it wasn't free either. And 186 is only the runs I could read, not every run that week.
-</Callout>
-
-Checking for new messages isn't a thinking job. A plain script can do it for almost nothing. So now the script watches the door, and Claude wakes up only when someone's there.
+Checking for new messages isn't a thinking job. A plain script can do it for almost nothing. So now a small script is the doorbell, and Claude wakes up only when someone's there.
 
 ## The doorbell decides when, not what
 
@@ -203,19 +203,41 @@ You can install pstack in Claude Code from the `cursor/plugins` marketplace. I u
 No. Any playbook your threads follow every time will do. But I'd start with pstack and change it, instead of starting from an empty file. It even has a skill, `automate-me`, that reads how you've worked and drafts your own version of the mode.
 </Callout>
 
-## Passing tests aren't proof
+## Verification is the most important step
 
-This is the part the setup got wrong first.
+An agent will happily tell you it's done. The code compiles, the tests are green, and the button still does nothing.
 
-An audit on 17 December looked at 72 recent pull requests. 8 of them had merged while the proof was still pending, most within minutes of the review bot's approval.
+So this is the most important step in pstack. It has a principle for it, called *Prove It Works*: check the real thing. Run the feature and look at what it does. "It compiles" doesn't count, and neither does the agent saying it's fixed.
+
+For a bug, that means using the app twice. This is how it went for the one at the top of this post:
+
+1. **Before the fix,** the thread opened a long chat, typed eight lines, and the newest reply disappeared behind the message box.
+2. **After the fix,** it did the same thing again, and the reply stayed in view.
+
+The first run matters as much as the second. If you never saw the bug happen, a clean run afterwards doesn't tell you much. And if the result is unclear, it isn't a pass.
+
+But a thread can only do this if it knows how to use your app. That's what `create-verification-skill` is for. It reads your repo and writes a skill for your app, with these parts:
+
+| Part | What it answers |
+| --- | --- |
+| Launch | How do I start the app, and how do I know it's ready? |
+| Doctor | Is this copy healthy enough to test on? |
+| Drive | How do I click, type and move around like a user? |
+| Evidence | What do I save to show that it worked? |
+| Cleanup | How do I stop what I started, and keep the evidence? |
+| Feature map | Where is each feature, and what does "working" look like? |
+
+It also has to follow its own steps once before it's finished. A skill that nobody has run is only a draft.
+
+Ours is called `verify`. It starts the app, drives it with Playwright, and saves the evidence. The screenshots and video go in the pull request, so I can see the change working without running anything.
+
+Having the skill wasn't enough, though. An audit on 17 December looked at 72 recent pull requests. 8 of them had merged while the proof was still pending, most within minutes of the review bot's approval.
 
 The obvious fix is to write "please wait for the proof" in bigger letters. The better one is to change the order. A pull request now stays a **draft** until the proof is in. A draft doesn't get reviewed, so there's nothing to approve early.
 
 <img class="post-art" src="/images/blog/claude-projects/proof.webp" width="1248" height="606" alt="A robot carrying a sheet marked Draft reaches a closed barrier with a sign that says Proof first. A guard holds out a hand. The door marked Merge is behind the barrier.">
 
-Proof here means something specific. Someone used the change through the real app, and the screenshots and video are in the pull request. A skill in our repo called `verify` starts the app, drives it with Playwright and saves the evidence.
-
-If you take one thing from this post, take this one. When a step keeps getting skipped, don't ask louder. Move it to a place where it can't be skipped.
+When a step keeps getting skipped, don't ask louder. Move it to a place where it can't be skipped.
 
 <Callout title="What proof doesn't cover">
 It covers only the path the thread chose to run. The fix at the top of this post was tested only in Chromium, for example. And the review bot is a model too, so its approval isn't the same as a person reading the code. I haven't solved either of these.
@@ -228,7 +250,7 @@ When a thread ends, everything it learned goes with it. The next one starts from
 So threads write things down, in two kinds of places:
 
 - **Memory** is a short index and more than 200 small notes. One subject per note: a rule I gave, a recipe that worked, a trap somebody fell into.
-- **Ledgers** are plain files that list what was already handled. The same item can arrive twice, once from an event and once from the timer, and the ledger is how the second one gets dropped.
+- **The done list** is a plain text file. Every message, issue or pull request the front desk has dealt with gets a line in it. The same Slack message can arrive twice, once from the event and once from the 2 minute timer. If it's already on the list, the front desk drops it.
 
 Keep the index short. It's loaded into every session, so you pay for its size every time. Mine had grown to about 26 KB, and moving finished work into archive notes cut it to 9 KB.
 
@@ -264,7 +286,7 @@ Loud failures are easy. Something's red, you fix it. These three weren't red:
 
 - **The timer that never started.** I first ran the script on a GitHub Actions schedule, every 10 minutes. After an hour it hadn't started once. I moved it to Railway the same evening.
 - **The tasks that looked fine.** Several scheduled tasks stopped running and still showed as enabled. I think it's because I had resolved the threads they belonged to, but I only worked that out from the timing. Now I look at when a task *last ran*, not at whether it's switched on.
-- **The item that came back.** In the first version, the tiny session that got the wake also decided what to do. It couldn't see the ledger, so it raised something that was already handled. Now it only passes the line on, and the front desk decides.
+- **The item that came back.** In the first version, the tiny session that got the wake also decided what to do. It couldn't see the done list, so it raised something that was already handled. Now it only passes the line on, and the front desk decides.
 
 ## What still comes to me
 
