@@ -297,6 +297,14 @@ body {
 @media (prefers-color-scheme: dark) {
   .post-art { filter: invert(1) hue-rotate(180deg); }
 }
+.post-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1.5em 0;
+  border: 1px solid var(--portfolio-border);
+  border-radius: 12px;
+}
 .post-body blockquote {
   margin: 0 0 1.25em;
   padding-left: 1em;
