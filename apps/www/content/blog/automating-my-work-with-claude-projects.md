@@ -61,7 +61,11 @@ Checking for new messages isn't a thinking job. A plain script can do it for alm
 
 ## The doorbell decides when, not what
 
-The script is about 400 lines of Python in three files, with no packages. When I set it up on Railway, the estimate was about $0.30 a month.
+The script is about 400 lines of Python in three files, with no packages.
+
+It runs on [Railway](https://railway.com), because a doorbell has to be on all the time. Slack sends an event the moment something happens, so there has to be a public address that answers. A laptop goes to sleep, and a cloud session ends when its work is done.
+
+Railway asks for very little. It builds the script from a small Dockerfile, and every push to `main` deploys the new version. A small disk, called a volume, remembers which items were already handled, so a new deploy doesn't ring for all of them again. The tokens live in Railway's settings, not in the repo. When I set it up, the estimate was about $0.30 a month.
 
 It rings for DMs, mentions, pull request links, new Linear issues assigned to me, and Linear comments that need me. The rules are small and boring, which is what I want from a doorbell.
 
